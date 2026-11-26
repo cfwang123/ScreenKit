@@ -52,6 +52,20 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - [v1.0.1 (2026-08-07)](#v101-2026-08-07)
 - [v1.0.0 (2026-08-01)](#v100-2026-08-01)
 
+## unreleased
+
+### English
+
+#### Added
+
+- SQL dialect converter: each dialect ships a sample script, loaded with the new Sample SQL button (the sample matches the current source dialect)
+
+### 中文
+
+#### 新增
+
+- SQL 方言转换：每个方言都内置一份示例脚本，点「示例SQL」按钮直接载入（按当前源方言取对应的那份）
+
 ## v1.0.42 (2026-11-25)
 
 ### English

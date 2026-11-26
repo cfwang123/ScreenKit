@@ -50,6 +50,8 @@ public partial class SqlConvWindow : Window {
 		lbprev.Text = Loc.T("sqlconv.preview");
 		bconvert.Content = Loc.T("sqlconv.convert");
 		bsave.Content = Loc.T("sqlconv.save");
+		ToolBtnUi.Set(bsample, ToolBtnUi.Read, Loc.T("sqlconv.sample"));
+		bsample.ToolTip = Loc.T("sqlconv.sample.tip");
 		ToolBtnUi.Set(bbrowse, ToolBtnUi.Browse, Loc.T("sqlconv.browse"));
 		cbdrop.Content = Loc.T("sqlconv.drop");
 		cbcomment.Content = Loc.T("sqlconv.comments");
@@ -62,6 +64,7 @@ public partial class SqlConvWindow : Window {
 		bbrowse.Click += (_, _) => browse();
 		bconvert.Click += (_, _) => convert();
 		bsave.Click += (_, _) => save();
+		bsample.Click += (_, _) => loadsample();
 		// 源脚本框可以直接输入/粘贴/删除：停下打字后再重新识别引擎和版本
 		esrc.TextChanged += (_, _) => {
 			if (loading) return;
@@ -205,6 +208,25 @@ public partial class SqlConvWindow : Window {
 		enableui(true);
 		redetect();
 		convert();
+	}
+
+	/// <summary>载入当前源方言的示例脚本：源引擎手动指定了就按它取，否则取上次识别的方言。</summary>
+	void loadsample() {
+		var eng = srcmanual() || LastDetect != null ? srce() : SqlEngine.Mysql;
+		var sql = SqlSamples.Of(eng);
+		if (sql.Length == 0) return;
+		path = "";
+		efile.Text = "";
+		sourceText = sql;
+		loading = true;
+		// 手动指定过的源引擎保持不变，示例正好是这个方言的写法
+		if (!srcmanual()) esrceng.SelectedIndex = 0;
+		esrc.Text = sourceText;
+		loading = false;
+		enableui(true);
+		redetect();
+		convert();
+		lbstat.Text = Loc.T("sqlconv.sample.loaded", SqlEngines.Name(eng)) + "\r\n" + lbstat.Text;
 	}
 
 	/// <summary>源脚本框被编辑后：重新识别引擎与版本，再转一次刷新结果框。</summary>

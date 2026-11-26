@@ -2052,6 +2052,13 @@ static class SqlScript {
 		return "(" + t + ")";
 	}
 
+	/// <summary>参数是字符串字面量就返回里面的内容（小写），否则空串</summary>
+	static string nestring(string s) {
+		var t = (s ?? "").Trim();
+		if (t.Length < 2 || t[0] != '\'' || t[^1] != '\'') return "";
+		return t.Substring(1, t.Length - 2).Trim().ToLowerInvariant();
+	}
+
 	/// <summary>日期部分名统一成 SQL Server 的写法；认不出的返回空串</summary>
 	static string datepart(string p) {
 		var s = (p ?? "").Trim().ToLowerInvariant().Trim('\'', '"');
@@ -2163,6 +2170,7 @@ static class SqlScript {
 		SqlEngine.Mssql => dateonly ? "CAST(GETDATE() AS date)" : "GETDATE()",
 		SqlEngine.Oracle => dateonly ? "TRUNC(SYSDATE)" : "SYSDATE",
 		SqlEngine.Mysql => dateonly ? "CURDATE()" : "NOW()",
+		SqlEngine.Postgres => dateonly ? "CURRENT_DATE" : "CURRENT_TIMESTAMP",
 		_ => dateonly ? "date('now','localtime')" : "datetime('now','localtime')",
 	};
 
@@ -2171,6 +2179,7 @@ static class SqlScript {
 		SqlEngine.Mssql => $"CAST({sqlnest(x)} AS date)",
 		SqlEngine.Oracle => $"TRUNC({sqlnest(x)})",
 		SqlEngine.Mysql => $"DATE({sqlnest(x)})",
+		SqlEngine.Postgres => $"CAST({sqlnest(x)} AS date)",
 		_ => $"date({sqlnest(x)})",
 	};
 
@@ -2471,7 +2480,13 @@ static class SqlScript {
 			if (a.Count != 2) return null;
 			return formatval(fmtin(a[1]), a[0], dst);
 		case "datetime":
-			// SQLite 的 datetime(x) 只是把值规范成时间戳写法，不是取日期
+			// SQLite 的 datetime('now','localtime') 是取当前本地时间，datetime(x) 只是把值规范成时间戳写法
+			if (a.Count == 2 && nestring(a[0]) == "now") {
+				var mod = nestring(a[1]);
+				if (mod == "localtime") return localval(false, dst);
+				if (mod == "utc") return utcval(0, dst, ver);
+				return null;
+			}
 			if (a.Count != 1) return null;
 			return dst switch {
 				SqlEngine.Sqlite => $"datetime({a[0]})",
@@ -2687,6 +2702,7 @@ static class SqlScript {
 			|| type.StartsWith("char", StringComparison.Ordinal) || type.StartsWith("nchar", StringComparison.Ordinal)) {
 			var style = a.Count > 2 ? a[2].Trim() : "0";
 			var strf = style switch {
+				"23" or "10" => "%Y-%m-%d",
 				"112" => "%Y%m%d",
 				"120" or "121" or "0" => "%Y-%m-%d %H:%M:%S",
 				"108" => "%H:%M:%S",

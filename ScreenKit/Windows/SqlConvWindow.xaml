@@ -72,8 +72,10 @@
 		<WrapPanel Grid.Row="3" Margin="0,0,0,8">
 			<Button x:Name="bconvert" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,0"
 			        AutomationProperties.AutomationId="sqlconv.convert"/>
-			<Button x:Name="bsave" Style="{StaticResource ToolBtn}"
+			<Button x:Name="bsave" Style="{StaticResource ToolBtn}" Margin="0,0,8,0"
 			        AutomationProperties.AutomationId="sqlconv.save"/>
+			<Button x:Name="bsample" Style="{StaticResource ToolBtn}"
+			        AutomationProperties.AutomationId="sqlconv.sample"/>
 		</WrapPanel>
 
 		<!-- 源脚本 ⇄ 结果 -->
