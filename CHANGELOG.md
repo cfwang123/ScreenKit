@@ -66,6 +66,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 
 - Japanese i-adjectives: はやい now yields はっや, since a geminate can precede や
 - Japanese i-adjectives: つよい now yields つっよ, since a geminate can also precede よ
+- Japanese i-adjectives: the emphatic row also lists the ー and small ぇ spellings (やべー, やべぇ) and now sits right after the o- + u gozaimasu row
 
 ### 中文
 
@@ -79,6 +80,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 
 - 日语词形变化：促音后面可以接「や」，はやい 现在出 はっや
 - 日语词形变化：促音后面也可以接「よ」，つよい 现在出 つっよ
+- 日语词形变化：强调形一并列出「ー」和小写「ぇ」的写法（やべー、やべぇ），并挪到「お＋うございます」后面
 
 ## v1.0.42 (2026-11-25)
 

@@ -869,11 +869,17 @@ static class JpConj {
 	static JpConjPacked iadj(string word, JpConjLabels L, string read = null) {
 		if (word.Length < 2 || last(word) != "い") return fail(L.badai);
 		var s = iadjstem(word);
+		// 口语强调形：やばい→やっば／やべえ／やべー／やべぇ／やっべえ…
+		// 汉字词干也按假名读法算，结果只写假名。紧接在美化语后面。
+		var ems = emps(read, word);
 		var rows = new List<ConjRow> {
 			row(L.dict, word),
 			row(L.pol, word + "です"),
 			row(L.ugoza, ugov(word, s)),
 			row(L.ogoza, ogov(word, s)),
+		};
+		if (ems.Count > 0) rows.Add(new ConjRow(L.emph, string.Join("、", ems), L.rough));
+		rows.AddRange(new List<ConjRow> {
 			row(L.nai, s + "くない、" + s + "くねえ"),
 			row(L.polneg, s + "くありません、" + s + "くないです"),
 			row(L.ta, s + "かった"),
@@ -895,7 +901,7 @@ static class JpConj {
 			row(L.tarou, s + "かったろう、" + s + "くなかったろう"),
 			row(L.nda, word + "んだ、" + s + "くないんだ"),
 			row(L.tte, word + "って、" + word + "んだって、" + s + "くないって、" + s + "くないんだって"),
-		};
+		});
 		var k = new JpConjForms {
 			plain = word, pred = word, drop = word, attrib = word, attribn = word,
 			ren = s + "く", ta = s + "かった", stem = s,
@@ -903,10 +909,6 @@ static class JpConj {
 		};
 		// 高い→高め（偏高）、少ない→少なめ，是 な形容词化的程度说法；いい 类没有这一形。
 		if (!irri(word)) rows.Add(new ConjRow(L.ume, s + "め、" + s + "めだ、" + s + "めな"));
-		// 口语强调形：やばい→やっば／やべえ／やっべえ，あぶない→あぶねえ，すごい→すっご／すげえ／すっげえ。
-		// 汉字词干也按假名读法算，结果只写假名。
-		var ems = emps(read, word);
-		if (ems.Count > 0) rows.Add(new ConjRow(L.emph, string.Join("、", ems), L.rough));
 		rows.AddRange(evidrows(L, k));
 		rows.AddRange(patternrows(L, k, "ai"));
 		rows.AddRange(naihaseirows(L, s + "くない"));
@@ -962,6 +964,8 @@ static class JpConj {
 	//           やばい→やべえ、すごい→すげえ、あぶない→あぶねえ、たかい→たけえ、こわい→こええ。
 	//           末音がイ段・ウ段（まずい、きつい）のは融和不成立，不出。
 	//   促音＋ええ：3 拍的词再叠一层，すごい→すっげえ、やばい→やっべえ、あぶない は6拍なので出ない。
+	// ええ 末尾的 [eː] 还有两种表记：长音符「ー」（やべー）和小写「ぇ」（やべぇ），读音一样，
+	// 只是漫画、网络、SNS 的写法，两种都列。促音形后面也同样补。
 	// 汉字词干看不出读音，用词条的假名读法算，结果也只写假名：甘い→あっま、あっめえ（不出 甘っま）。
 	// 读法没给时，整词是假名的才自己算。这是强调，不是活用，只在随便的口语里说。
 	static List<string> emps(string read, string word) {
@@ -973,21 +977,27 @@ static class JpConj {
 			if (c < '\u3041' || c > '\u3096') return outs;
 		var stem = cut(r, 1);
 		if (stem.Length == 0) return outs;
-		// 促音形：只有 3 拍，且第 2 拍能接促音（はっや 可，あっお・つっよ 不可）。
-		if (r.Length == 3 && qok(r[1])) {
+		// 促音形：只有 3 拍，且第 2 拍能接促音（はっや 可，あっお・つっゆ 不可）。
+		if (r.Length == 3 && qok(r[1]))
 			outs.Add(stem.Substring(0, 1) + "っ" + stem.Substring(1));
-		}
-		// ええ形：词干末音换成え段再加「え」。
+		// ええ形：词干末音换成え段再加「え」。长音符和小写「ぇ」是同一长音的另两种写法。
 		var k = last(stem);
 		if (E2E.TryGetValue(k, out var e)) {
 			var ee = cut(stem, 1) + e + "え";
-			outs.Add(ee);
+			AddEe(outs, ee);
 			// 促音＋ええ：3 拍，且融合后的第 2 拍有辅音。こわい→こええ 的第 2 拍是元音，
 			// 促音接不上，所以不出 こっええ；すごい→すっげえ、いたい→いってえ 可以。
 			if (r.Length == 3 && qok(ee[1]))
-				outs.Add(ee.Substring(0, 1) + "っ" + ee.Substring(1));
+				AddEe(outs, ee.Substring(0, 1) + "っ" + ee.Substring(1));
 		}
 		return outs;
+	}
+
+	// ええ形连同表记变体：やべえ、やべー、やべぇ。
+	static void AddEe(List<string> outs, string ee) {
+		outs.Add(ee);
+		outs.Add(cut(ee, 1) + "ー");
+		outs.Add(cut(ee, 1) + "ぇ");
 	}
 
 	// 促音后面要接辅音：元音、ん、促音本身、ゆ 前面不能加（や・よ 可以：はっや、つっよ）。
