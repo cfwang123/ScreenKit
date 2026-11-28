@@ -65,6 +65,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 #### Fixed
 
 - Japanese i-adjectives: はやい now yields はっや, since a geminate can precede や
+- Japanese i-adjectives: つよい now yields つっよ, since a geminate can also precede よ
 
 ### 中文
 
@@ -77,6 +78,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 #### 修复
 
 - 日语词形变化：促音后面可以接「や」，はやい 现在出 はっや
+- 日语词形变化：促音后面也可以接「よ」，つよい 现在出 つっよ
 
 ## v1.0.42 (2026-11-25)
 
