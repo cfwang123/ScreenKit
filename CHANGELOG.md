@@ -62,12 +62,14 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Japanese IME: type small kana with x-prefix romaji (xa, xtu, xya, ...)
 - Japanese i-adjectives list the colloquial emphatic forms (やっば, やべえ, やっべえ) for 3-mora words and the ええ fusion
 - Japanese i-adjectives: added colloquial ttara/tteba, remember-kke, garu, kutte, kunee and te-tamaranai rows
+- Japanese conjugation: っす and っしょ also take the past and past negative, and i-adjectives list the くちゃ / くなきゃ contractions
 
 #### Fixed
 
 - Japanese i-adjectives: はやい now yields はっや, since a geminate can precede や
 - Japanese i-adjectives: つよい now yields つっよ, since a geminate can also precede よ
 - Japanese i-adjectives: the emphatic row also lists the ー and small ぇ spellings (やべー, やべぇ) and now sits right after the o- + u gozaimasu row
+- Japanese conjugation: the past negative after っす / っしょ was formed from cut(nai,2), producing 食べかった for 食べなかった
 
 ### 中文
 
@@ -77,12 +79,14 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 日语输入法：支持 x 前缀罗马字输入小假名（xa/xtu/xya 等），片假名候选自动包含小片假名
 - 日语词形变化：い形容词列出话し言葉的强调形（促音 やっば／ええ やべえ／促音＋ええ やっべえ），汉字词条按假名读法计算
 - 日语词形变化：い形容词补口语的 ったら／ってば、っけ、がる、くって、くねえ、てたまらない
+- 日语词形变化：っす、っしょ 也接过去和过去否定，い形容词补 くちゃ／くなきゃ 缩略
 
 #### 修复
 
 - 日语词形变化：促音后面可以接「や」，はやい 现在出 はっや
 - 日语词形变化：促音后面也可以接「よ」，つよい 现在出 つっよ
 - 日语词形变化：强调形一并列出「ー」和小写「ぇ」的写法（やべー、やべぇ），并挪到「お＋うございます」后面
+- 日语词形变化：っす／っしょ 的过去否定曾按 cut(nai,2) 拼成 食べかった，正确是 食べなかった
 
 ## v1.0.42 (2026-11-25)
 

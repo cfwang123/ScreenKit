@@ -40,7 +40,7 @@ sealed class JpConjLabels {
 	public string nainodesu;
 	public string adv, naru, rentai, ume;
 	public string emph, tteba, kune, kutte;
-	public string garu, tamaranai;
+	public string garu, tamaranai, kucha;
 	public string darou, karou, deshou, tarou, dearu;
 	public string nda, nanda, tte;
 	public string evid, tasouda, rashii, youda;
@@ -560,6 +560,7 @@ static class JpConj {
 		L.kutte = "くって（＝くて）";
 		L.garu = "がる（别人的感觉）";
 		L.tamaranai = "てたまらない（程度）";
+		L.kucha = "くちゃ／くなきゃ（口语缩略）";
 			L.polpast = "丁宁过去";
 			L.polpastneg = "丁宁过去否定";
 			L.adv = "副词形";
@@ -791,6 +792,7 @@ static class JpConj {
 		L.kutte = "kutte (= kute)";
 		L.garu = "garu (someone else's feeling)";
 		L.tamaranai = "te tamaranai (extreme degree)";
+		L.kucha = "kucha / kunakya (colloquial contractions)";
 		L.polpast = "polite past";
 		L.polpastneg = "polite past negative";
 		L.adv = "adverbial";
@@ -942,11 +944,14 @@ static class JpConj {
 			rows.Add(new ConjRow(L.garu, s + "がる、" + s + "がっている、" + s + "がらない"));
 		// 程度到了极点的口语说法：高くてたまらない／しょうがない／ならない／かなわない。
 		rows.Add(new ConjRow(L.tamaranai, s + "くてたまらない、" + s + "くてしょうがない、" + s + "くてならない、" + s + "くてかなわない"));
+		// 口语缩略：なくちゃ→なくちゃ（保留）／なきゃ、くては→くちゃ、くなければ→くなきゃ。
+		// い形容词这边常见的是一组「〜くちゃ」「〜くなきゃ」「〜くなくちゃ」，和动词的 ちゃう 同层。
+		rows.Add(new ConjRow(L.kucha, s + "くちゃ、" + s + "くちゃいけない、" + s + "くちゃだめ、" + s + "くなきゃ、" + s + "くなくちゃ"));
 		rows.AddRange(evidrows(L, k));
 		rows.AddRange(patternrows(L, k, "ai"));
 		rows.AddRange(naihaseirows(L, s + "くない"));
 		rows.AddRange(dialectiadj(L, word, s));
-		rows.AddRange(endrows(L, word, "", "i", s + "くない", s + "くないです"));
+		rows.AddRange(endrows(L, word, "", "i", s + "くない", s + "くないです", s + "かった"));
 			return new JpConjPacked { plain = word, rows = rows, tail = JpGrammar.PosRows(L.zh, "i", word) };
 	}
 
@@ -1111,7 +1116,7 @@ static class JpConj {
 		rows.AddRange(patternrows(L, k, "an"));
 		rows.AddRange(naihaseirows(L, word + "じゃない"));
 		rows.AddRange(copularows(L, word));
-		rows.AddRange(endrows(L, word, "", "a", word + "じゃない", word + "じゃないです"));
+		rows.AddRange(endrows(L, word, "", "a", word + "じゃない", word + "じゃないです", word + "だった"));
 		rows.AddRange(dialectnounrows(L, word, true));
 			return new JpConjPacked { plain = word, rows = rows, tail = JpGrammar.PosRows(L.zh, "a", word) };
 	}
@@ -1151,7 +1156,7 @@ static class JpConj {
 		rows.AddRange(patternrows(L, k, "n"));
 		rows.AddRange(naihaseirows(L, word + "じゃない"));
 		rows.AddRange(copularows(L, word));
-		rows.AddRange(endrows(L, word, "", "n", word + "じゃない", word + "じゃないです"));
+		rows.AddRange(endrows(L, word, "", "n", word + "じゃない", word + "じゃないです", word + "だった"));
 		rows.AddRange(dialectnounrows(L, word, false));
 			return new JpConjPacked { plain = word, rows = rows, tail = JpGrammar.PosRows(L.zh, "n", word) };
 	}
@@ -1199,7 +1204,7 @@ static class JpConj {
 		rows.AddRange(patternrows(L, verbforms(plain, masu, nai, te, ta), "v"));
 		rows.AddRange(naihaseirows(L, nai));
 		rows.AddRange(keigo(plain, masu, pas, L, te));
-		rows.AddRange(endrows(L, plain, masu, "v", nai, cut(masu, 2) + "ません"));
+		rows.AddRange(endrows(L, plain, masu, "v", nai, cut(masu, 2) + "ません", ta));
 		// N5~N0 的句型放到整张表的最后，由 Build 在方言之后拼接。
 		var tail = JpGrammar.Rows(L.zh, jpforms(plain, masu, nai, te, ta, ba, cau, vol));
 		return new JpConjPacked { plain = plain, masu = masu, te = te, ta = ta, nai = nai, vol = vol, rows = rows, tail = tail };
@@ -1382,10 +1387,14 @@ static class JpConj {
 	// 句尾的语气助词：中性（よ・ね・よね）、女性（わよ・の・こと）、男性（ぞ・ぜ・さ・わ）、
 	// 武士・古风（のじゃ・でござる・でそうろう・なり・でおじゃる）、角色语（にゃ・っす・っしょ）合成一组，
 	// 都带肯定和否定两式。最后是口语和网络上的说法（じゃん・じゃね・んじゃね・かよ・ｗ）。
-	static List<ConjRow> endrows(JpConjLabels L, string plain, string masu, string kind, string nai, string polneg) {
+	static List<ConjRow> endrows(JpConjLabels L, string plain, string masu, string kind, string nai, string polneg, string ta = "") {
 		var dan = kind == "v" || kind == "i" ? "" : "だ";
 		var na = kind == "a" || kind == "n" ? "な" : "";
 		var pol = kind == "v" ? masu : plain + "です";
+		// なかった：nai 都以「ない」结尾，把末尾的「ない」整个换成「なかった」。
+		// 不能用 cut(nai, 2) + かった：那样 たかくない→たかくかった、食べない→食べかった 会拼错。
+		var negta = nai.EndsWith("ない", StringComparison.Ordinal) ? cut(nai, 2) + "なかった" : nai;
+		if (ta.Length == 0) ta = negta.Length > 2 ? negta : plain;
 		// だとの接续：动词和い形容词接 んだと，な形容词和名词接 だと。
 		var dato = kind == "v" || kind == "i" ? plain + "んだと" : plain + "だと";
 		var rows = new List<ConjRow> {
@@ -1413,8 +1422,8 @@ static class JpConj {
 			new(L.jnanoda, plain + na + "のだ、" + nai + "のだ", L.end),
 			// ですわ 只接名词和形容词；动词要先变ます（食べますわ），不能接辞书形。
 			new(L.jdesuwa, kind == "v" ? masu + "わ、" + cut(masu, 2) + "ませんわ" : plain + "ですわ、" + nai + "ですわ", L.end),
-			new(L.jssu, plain + "っす、" + nai + "っす", L.end),
-			new(L.jssho, plain + "っしょ、" + nai + "っしょ", L.end),
+			new(L.jssu, plain + "っす、" + ta + "っす、" + nai + "っす、" + negta + "っす", L.end),
+			new(L.jssho, plain + "っしょ、" + ta + "っしょ、" + nai + "っしょ、" + negta + "っしょ", L.end),
 			// 口语的断定・反问：じゃん（＝じゃないか）、じゃね、んじゃね（な形容词和名词是 なんじゃね）。
 			// 否定接在 ない 后面：行かないじゃん、行かないんじゃね？、学生じゃなくね？
 			new(L.jjan, plain + "じゃん、" + plain + "じゃんね、" + plain + "じゃんか、" + nai + "じゃん", L.end),
