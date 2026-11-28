@@ -903,7 +903,8 @@ static class JpConj {
 			row(L.ugoza, ugov(word, s)),
 			row(L.ogoza, ogov(word, s)),
 		};
-		if (ems.Count > 0) rows.Add(new ConjRow(L.emph, string.Join("、", ems), L.rough));
+		// 紧接在美化语后面，归基础组，不单独起「粗俗・男性语」大分类。
+		if (ems.Count > 0) rows.Add(new ConjRow(L.emph, string.Join("、", ems)));
 		rows.AddRange(new List<ConjRow> {
 			row(L.nai, s + "くない、" + s + "くねえ"),
 			row(L.polneg, s + "くありません、" + s + "くないです"),
@@ -1384,6 +1385,13 @@ static class JpConj {
 		return rows;
 	}
 
+	// 断定旧说法（でござる・でそうろう・でおじゃる・であります）的接续。
+	// 和 だ 一样：动词、い形容词先接「の」（行くのでござる、高いのでござる），な形容词、名词直接接。
+	static string Cops(string cop, string kind, string plain, string nai) {
+		var no = kind == "v" || kind == "i" ? "の" : "";
+		return plain + no + cop + "、" + nai + no + cop;
+	}
+
 	// 句尾的语气助词：中性（よ・ね・よね）、女性（わよ・の・こと）、男性（ぞ・ぜ・さ・わ）、
 	// 武士・古风（のじゃ・でござる・でそうろう・なり・でおじゃる）、角色语（にゃ・っす・っしょ）合成一组，
 	// 都带肯定和否定两式。最后是口语和网络上的说法（じゃん・じゃね・んじゃね・かよ・ｗ）。
@@ -1413,11 +1421,14 @@ static class JpConj {
 			new(L.sa, plain + dan + "さ、" + nai + "さ", L.end),
 			new(L.wa, plain + dan + "わ、" + nai + "わ", L.end),
 			new(L.jnoja, plain + na + "のじゃ、" + nai + "のじゃ", L.end),
-			new(L.jdegozaru, plain + "でござる、" + nai + "でござる", L.end),
-			new(L.jdesourou, plain + "でそうろう、" + nai + "でそうろう", L.end),
-			new(L.jojaru, plain + "でおじゃる、" + nai + "でおじゃる", L.end),
+			// 断定（だ・です）的旧说法：でござる・でそうろう・でおじゃる・であります。
+			// 接续和 だ 一样，动词和い形容词要先加「の」（行くのでござる、高いのでござる），
+			// な形容词和名词直接接（静かでござる、学生でござる）。否定也走这一套。
+			new(L.jdegozaru, Cops("でござる", kind, plain, nai), L.end),
+			new(L.jdesourou, Cops("でそうろう", kind, plain, nai), L.end),
+			new(L.jojaru, Cops("でおじゃる", kind, plain, nai), L.end),
 			// 角色语：军队、猫语、解说、大小姐、体育会、辣妹。
-			new(L.jdearimasu, plain + "であります、" + nai + "であります", L.end),
+			new(L.jdearimasu, Cops("であります", kind, plain, nai), L.end),
 			new(L.jnya, plain + "にゃ、" + nai + "にゃ", L.end),
 			new(L.jnanoda, plain + na + "のだ、" + nai + "のだ", L.end),
 			// ですわ 只接名词和形容词；动词要先变ます（食べますわ），不能接辞书形。
@@ -1458,10 +1469,10 @@ static class JpConj {
 		if (kind == "n") rows.Add(new ConjRow(L.me, plain + "め", L.end));
 		return rows;
 	}
-	// だ・です的敬语说法：丁重的 でござる、尊敬的 でいらっしゃる。な形容词和名词都能接。
+	// だ・です的敬语说法：丁重的 でございます、尊敬的 でいらっしゃる。な形容词和名词都能接。
+	// でござる 本体在 endrows 里（那里知道词性，动词和い形容词要接「の」），不在这里重复列。
 	static List<ConjRow> copularows(JpConjLabels L, string word) {
 		return new List<ConjRow> {
-			new(L.degozaru, word + "でござる", L.cop),
 			new(L.degozaimasu, word + "でございます、" + word + "ではございません", L.cop),
 			new(L.degozaimashita, word + "でございました、" + word + "ではございませんでした", L.cop),
 			new(L.degozaimashou, word + "でございましょう", L.cop),

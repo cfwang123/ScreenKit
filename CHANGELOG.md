@@ -65,12 +65,17 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Japanese conjugation: っす and っしょ also take the past and past negative, and i-adjectives list the くちゃ / くなきゃ contractions
 - Japanese conjugation: the causative-passive row also shows the negative (食べさせられない), like the potential, passive and causative rows
 
+#### Changed
+
+- Japanese i-adjectives: the emphatic colloquial row now sits inside the base group instead of opening its own rough / masculine heading
+
 #### Fixed
 
 - Japanese i-adjectives: はやい now yields はっや, since a geminate can precede や
 - Japanese i-adjectives: つよい now yields つっよ, since a geminate can also precede よ
 - Japanese i-adjectives: the emphatic row also lists the ー and small ぇ spellings (やべー, やべぇ) and now sits right after the o- + u gozaimasu row
 - Japanese conjugation: the past negative after っす / っしょ was formed from cut(nai,2), producing 食べかった for 食べなかった
+- Japanese conjugation: でござる and the other classical copulas take の after verbs and i-adjectives (食べるのでござる), and でござる is no longer listed twice
 
 ### 中文
 
@@ -83,12 +88,17 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 日语词形变化：っす、っしょ 也接过去和过去否定，い形容词补 くちゃ／くなきゃ 缩略
 - 日语词形变化：使役受身一格也列出否定形（食べさせられない），与可能、受身、使役一致
 
+#### 变更
+
+- 日语词形变化：i形容词的强调（口语）不再单起「粗俗・男性语」分类，直接并入基础组
+
 #### 修复
 
 - 日语词形变化：促音后面可以接「や」，はやい 现在出 はっや
 - 日语词形变化：促音后面也可以接「よ」，つよい 现在出 つっよ
 - 日语词形变化：强调形一并列出「ー」和小写「ぇ」的写法（やべー、やべぇ），并挪到「お＋うございます」后面
 - 日语词形变化：っす／っしょ 的过去否定曾按 cut(nai,2) 拼成 食べかった，正确是 食べなかった
+- 日语词形变化：でござる 等断定旧说法在动词、い形容词后要接「の」（食べるのでござる），且 でござる 不再重复列两行
 
 ## v1.0.42 (2026-11-25)
 
