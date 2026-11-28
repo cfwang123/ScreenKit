@@ -1192,7 +1192,7 @@ static class JpConj {
 		rows.Add(row(L.pot, potv + "、" + naineg(potv)));
 		rows.Add(row(L.pas, pas + "、" + naineg(pas)));
 		rows.Add(row(L.cau, cau + "、" + naineg(cau)));
-		rows.Add(row(L.cap, cap));
+		rows.Add(row(L.cap, cap + "、" + naineg(cap)));
 		rows.Add(row(L.tai + " / " + L.takatta + " / " + L.takunai, tai + "、" + cut(tai, 2) + "たかった、" + cut(tai, 2) + "たくない"));
 		rows.Add(row(L.nda, plain + "んだ、" + nai + "んだ"));
 		rows.Add(row(L.tte, plain + "って、" + plain + "んだって、" + nai + "って、" + nai + "んだって"));
