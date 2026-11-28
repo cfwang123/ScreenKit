@@ -68,6 +68,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 #### Changed
 
 - Japanese i-adjectives: the emphatic colloquial row now sits inside the base group instead of opening its own rough / masculine heading
+- Japanese i-adjectives: ったら/ってば, っけ, がる, てたまらない and the くちゃ/くなきゃ contractions moved out of the base group into the graded grammar groups
 
 #### Fixed
 
@@ -92,6 +93,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 #### 变更
 
 - 日语词形变化：i形容词的强调（口语）不再单起「粗俗・男性语」分类，直接并入基础组
+- 日语词形变化：i形容词的 ったら／ってば、っけ、がる、てたまらない、くちゃ／くなきゃ 从基础组移到 N5~N1 句型分组
 
 #### 修复
 

@@ -39,8 +39,7 @@ sealed class JpConjLabels {
 	public string pol, polneg, polpast, polpastneg, ugoza, ogoza;
 	public string nainodesu;
 	public string adv, naru, rentai, ume;
-	public string emph, tteba, kune, kutte;
-	public string garu, tamaranai, kucha;
+	public string emph, kune, kutte;
 	public string darou, karou, deshou, tarou, dearu;
 	public string nda, nanda, tte;
 	public string evid, tasouda, rashii, youda;
@@ -555,12 +554,8 @@ static class JpConj {
 			L.ogoza = "美化语（お＋うございます）";
 			L.ume = "め（程度）";
 		L.emph = "强调（口语）";
-		L.tteba = "ってば／ったら（主题强调）";
 		L.kune = "くねえ（＝くない）";
 		L.kutte = "くって（＝くて）";
-		L.garu = "がる（别人的感觉）";
-		L.tamaranai = "てたまらない（程度）";
-		L.kucha = "くちゃ／くなきゃ（口语缩略）";
 			L.polpast = "丁宁过去";
 			L.polpastneg = "丁宁过去否定";
 			L.adv = "副词形";
@@ -787,12 +782,8 @@ static class JpConj {
 			L.ogoza = "polite o- (-o ... -u gozaimasu)";
 			L.ume = "-me (rather, on the ... side)";
 		L.emph = "Emphatic (colloquial)";
-		L.tteba = "tteba / ttara (topic, emphatic)";
 		L.kune = "kunee (= kunai)";
 		L.kutte = "kutte (= kute)";
-		L.garu = "garu (someone else's feeling)";
-		L.tamaranai = "te tamaranai (extreme degree)";
-		L.kucha = "kucha / kunakya (colloquial contractions)";
 		L.polpast = "polite past";
 		L.polpastneg = "polite past negative";
 		L.adv = "adverbial";
@@ -935,19 +926,6 @@ static class JpConj {
 		};
 		// 高い→高め（偏高）、少ない→少なめ，是 な形容词化的程度说法；いい 类没有这一形。
 		if (!irri(word)) rows.Add(new ConjRow(L.ume, s + "め、" + s + "めだ、" + s + "めな"));
-		// 口语的主题强调：高いったら／高いってば（「高いったら、もう！」），也接否定。
-		rows.Add(new ConjRow(L.tteba, word + "ったら、" + word + "ってば、" + s + "くないったら、" + s + "くないってば"));
-		// 回忆・确认的「〜かったっけ／〜いっけ」：高かったっけ、高いっけ。
-		rows.Add(new ConjRow(L.kke, word + "っけ、" + s + "かったっけ、" + s + "くなかったっけ、" + s + "くないっけ"));
-		// 感情、生理的形容词的「〜がる」：寒い→寒がる、嬉しい→嬉しがる（说别人的感觉）。
-		// 高い・広い 这类客观属性不接（たかがる×），按白名单判断；いい 类固定接 よがる。
-		if (irri(word) || GARU.Contains(word))
-			rows.Add(new ConjRow(L.garu, s + "がる、" + s + "がっている、" + s + "がらない"));
-		// 程度到了极点的口语说法：高くてたまらない／しょうがない／ならない／かなわない。
-		rows.Add(new ConjRow(L.tamaranai, s + "くてたまらない、" + s + "くてしょうがない、" + s + "くてならない、" + s + "くてかなわない"));
-		// 口语缩略：なくちゃ→なくちゃ（保留）／なきゃ、くては→くちゃ、くなければ→くなきゃ。
-		// い形容词这边常见的是一组「〜くちゃ」「〜くなきゃ」「〜くなくちゃ」，和动词的 ちゃう 同层。
-		rows.Add(new ConjRow(L.kucha, s + "くちゃ、" + s + "くちゃいけない、" + s + "くちゃだめ、" + s + "くなきゃ、" + s + "くなくちゃ"));
 		rows.AddRange(evidrows(L, k));
 		rows.AddRange(patternrows(L, k, "ai"));
 		rows.AddRange(naihaseirows(L, s + "くない"));
@@ -1091,6 +1069,12 @@ static class JpConj {
 		if (kanaonly(e.Reading ?? "")) return e.Reading.Trim();
 		if (kanaonly(e.Pron ?? "")) return e.Pron.Trim();
 		return "";
+	}
+
+	/// <summary>这个词形能不能接「がる」：感情、生理形容词，以及 いい 类（よがる）。</summary>
+	public static bool HasGaru(string word) {
+		var w = norm(word);
+		return irri(w) || GARU.Contains(w);
 	}
 
 	static bool kanaonly(string s) {

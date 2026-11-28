@@ -299,9 +299,18 @@ static class JpGrammar {
 			if (!i && !na) return;
 			foreach (var c in JpGrammarCatalog.Adj) {
 				if (!string.Equals(c[0], grp, StringComparison.OrdinalIgnoreCase)) continue;
+				// 第 7 段是词形过滤：给的时候只有条件成立的词形才生成这一行。
+				if (c.Length > 6 && c[6].Length > 0) {
+					if (c[6] == "garu" && !JpConj.HasGaru(word)) continue;
+				}
 				string pre, suf;
 				if (i) {
-					pre = c[1] == "ta" ? ta : (c[1] == "ku" ? s + "く" : word);
+					// te 在い形容词是「〜くて」（高くてたまらない）；stem 是词干（寒がる、よがる）。
+					pre = c[1] == "ta" ? ta
+						: c[1] == "ku" ? s + "く"
+						: c[1] == "te" ? te
+						: c[1] == "stem" ? s
+						: word;
 					suf = c[2];
 				} else {
 					pre = c[3] == "da" ? word + "だ" : (c[3] == "na" ? word + "な" : (c[3] == "ta" ? word + "だった" : word));
