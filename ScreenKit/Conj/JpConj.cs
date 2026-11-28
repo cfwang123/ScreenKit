@@ -39,7 +39,8 @@ sealed class JpConjLabels {
 	public string pol, polneg, polpast, polpastneg, ugoza, ogoza;
 	public string nainodesu;
 	public string adv, naru, rentai, ume;
-	public string emph;
+	public string emph, tteba, kune, kutte;
+	public string garu, tamaranai;
 	public string darou, karou, deshou, tarou, dearu;
 	public string nda, nanda, tte;
 	public string evid, tasouda, rashii, youda;
@@ -117,6 +118,18 @@ static class JpConj {
 
 	/// <summary>直接接 う 的末音：ウ段・オ段（く＋う＝くう、よ＋う＝よう）。</summary>
 	const string UODAN = "うくすつぬふむゆるぐずづぶぷ" + "おこそとのほもよろどごぞぼぽ";
+
+	/// <summary>能接「がる」的い形容词：感情・感觉・生理这一类（说别人的感觉）。客观属性（高い・広い・新しい）、
+	/// 评价（いい・悪い）不接，所以用白名单，宁可少列也不出错。汉字、假名写法都列。</summary>
+	static readonly HashSet<string> GARU = new() {
+		"うれしい", "嬉しい", "かなしい", "悲しい", "さびしい", "寂しい", "さみしい",
+		"こわい", "怖い", "恐い", "はずかしい", "恥ずかしい", "くやしい", "悔しい",
+		"ねむい", "眠い", "いたい", "痛い", "かゆい", "痒い", "だるい",
+		"さむい", "寒い", "あつい", "暑い", "うるさい", "喧しい", "やかましい",
+		"たのしい", "楽しい", "おかしい", "おもしろい", "面白い", "なつかしい", "懐かしい",
+		"つめたい", "冷たい", "うまい", "おいしい", "まずい",
+		"いや", "嫌", "きもちわるい", "気持ち悪い", "うざい",
+	};
 
 	/// <summary>不接美化语「お」的い形容词：客观属性（大小・多少・広狭・遠近・長短・太細・重軽・厚薄・深浅・新旧）、
 	/// かわいい 这类词，以及 いい・ありがたい・よろしい 这些已固化成寒暄的说法。汉字、假名写法都列。</summary>
@@ -542,6 +555,11 @@ static class JpConj {
 			L.ogoza = "美化语（お＋うございます）";
 			L.ume = "め（程度）";
 		L.emph = "强调（口语）";
+		L.tteba = "ってば／ったら（主题强调）";
+		L.kune = "くねえ（＝くない）";
+		L.kutte = "くって（＝くて）";
+		L.garu = "がる（别人的感觉）";
+		L.tamaranai = "てたまらない（程度）";
 			L.polpast = "丁宁过去";
 			L.polpastneg = "丁宁过去否定";
 			L.adv = "副词形";
@@ -768,6 +786,11 @@ static class JpConj {
 			L.ogoza = "polite o- (-o ... -u gozaimasu)";
 			L.ume = "-me (rather, on the ... side)";
 		L.emph = "Emphatic (colloquial)";
+		L.tteba = "tteba / ttara (topic, emphatic)";
+		L.kune = "kunee (= kunai)";
+		L.kutte = "kutte (= kute)";
+		L.garu = "garu (someone else's feeling)";
+		L.tamaranai = "te tamaranai (extreme degree)";
 		L.polpast = "polite past";
 		L.polpastneg = "polite past negative";
 		L.adv = "adverbial";
@@ -909,6 +932,16 @@ static class JpConj {
 		};
 		// 高い→高め（偏高）、少ない→少なめ，是 な形容词化的程度说法；いい 类没有这一形。
 		if (!irri(word)) rows.Add(new ConjRow(L.ume, s + "め、" + s + "めだ、" + s + "めな"));
+		// 口语的主题强调：高いったら／高いってば（「高いったら、もう！」），也接否定。
+		rows.Add(new ConjRow(L.tteba, word + "ったら、" + word + "ってば、" + s + "くないったら、" + s + "くないってば"));
+		// 回忆・确认的「〜かったっけ／〜いっけ」：高かったっけ、高いっけ。
+		rows.Add(new ConjRow(L.kke, word + "っけ、" + s + "かったっけ、" + s + "くなかったっけ、" + s + "くないっけ"));
+		// 感情、生理的形容词的「〜がる」：寒い→寒がる、嬉しい→嬉しがる（说别人的感觉）。
+		// 高い・広い 这类客观属性不接（たかがる×），按白名单判断；いい 类固定接 よがる。
+		if (irri(word) || GARU.Contains(word))
+			rows.Add(new ConjRow(L.garu, s + "がる、" + s + "がっている、" + s + "がらない"));
+		// 程度到了极点的口语说法：高くてたまらない／しょうがない／ならない／かなわない。
+		rows.Add(new ConjRow(L.tamaranai, s + "くてたまらない、" + s + "くてしょうがない、" + s + "くてならない、" + s + "くてかなわない"));
 		rows.AddRange(evidrows(L, k));
 		rows.AddRange(patternrows(L, k, "ai"));
 		rows.AddRange(naihaseirows(L, s + "くない"));
@@ -1003,6 +1036,10 @@ static class JpConj {
 	// 促音后面要接辅音：元音、ん、促音本身、ゆ 前面不能加（や・よ 可以：はっや、つっよ）。
 
 	static bool qok(char c) => NOQ.IndexOf(c) < 0;
+
+	// い形容词的「词干＋く」：从 nai 形（高くない／高くねえ）取「高く」，再接 くねえ／くって／くさ。
+	// 传进来的 nai 都是「〜くない」，去掉末 3 字就是「〜く」。
+	static string AiStem(string nai) => cut(nai, 3);
 
 	/// <summary>ai・oi 融合成ええ：ア段・オ段（含浊音、半浊音）换成对应的エ段。
 	/// ア段・オ段の母音そのもの（あ・お）は落とす。あおい→あええ のような形を作らないため。</summary>
@@ -1387,6 +1424,11 @@ static class JpConj {
 			new(L.njane, plain + na + "んじゃね？、" + plain + na + "んじゃねえか、" + nai + "んじゃね？、" + nai + "んじゃねえか", L.end),
 			// 「〜なくね？」＝「〜ないよね？」：高くなくね、行かなくね、学生じゃなくね。
 			new(L.nakune, cut(nai, 1) + "くね？、" + cut(nai, 1) + "くねえか", L.end),
+			// い形容词的「〜くねえ」句尾（＝高くない）：高くねえ、すごくねえ、うるさくねえ。
+			// 表记也同ええ形：ー／ぇ。只有い形容词能这样直接收句。
+			new(L.kune, kind == "i" ? AiStem(nai) + "くねえ、" + AiStem(nai) + "くねー、" + AiStem(nai) + "くねぇ" : "", L.end),
+			// 口语的「〜くって」（＝高くて），句尾也能收：高くって、うるさくって。
+			new(L.kutte, kind == "i" ? AiStem(nai) + "くって" : "", L.end),
 			// 网络上的玩笑说法：句尾加笑（ｗ／草），否定同样接。
 			new(L.jnet, plain + "ｗ、" + plain + "草、" + nai + "ｗ、" + nai + "草", L.end),
 			// 传闻・引用：行くんだと、学生だと（「〜だと思う／〜だと言う」的省略）。否定接 ない：
