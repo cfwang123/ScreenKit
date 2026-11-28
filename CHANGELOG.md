@@ -76,6 +76,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Japanese i-adjectives: the emphatic row also lists the ー and small ぇ spellings (やべー, やべぇ) and now sits right after the o- + u gozaimasu row
 - Japanese conjugation: the past negative after っす / っしょ was formed from cut(nai,2), producing 食べかった for 食べなかった
 - Japanese conjugation: でござる and the other classical copulas take の after verbs and i-adjectives (食べるのでござる), and でござる is no longer listed twice
+- Japanese i-adjectives: kanji headwords now get the emphatic forms too, by looking the kana reading up in the dictionary (高い -> たっか)
 
 ### 中文
 
@@ -99,6 +100,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 日语词形变化：强调形一并列出「ー」和小写「ぇ」的写法（やべー、やべぇ），并挪到「お＋うございます」后面
 - 日语词形变化：っす／っしょ 的过去否定曾按 cut(nai,2) 拼成 食べかった，正确是 食べなかった
 - 日语词形变化：でござる 等断定旧说法在动词、い形容词后要接「の」（食べるのでござる），且 でござる 不再重复列两行
+- 日语词形变化：汉字词条也出强调形，读音改为查词典取得（高い → たっか）
 
 ## v1.0.42 (2026-11-25)
 

@@ -8936,6 +8936,8 @@ INSERT INTO ja_word(reading,text,rank) VALUES('きょう','今日',1);";
 	/// <summary>打印一张变形表的全部分组、标签和结果，核对覆盖面用。</summary>
 	static int testdictconj(string word, string kind, string read = null) {
 		if (string.IsNullOrWhiteSpace(word)) word = "食べる";
+		// 强调形要查词典取假名读法（高い→たかい），先把库打开；打不开也不影响其它行。
+		DictDb.Init(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "dict3.bin"));
 		var k = string.IsNullOrWhiteSpace(kind)
 			? JpConj.Guess(word)
 			: new JpConjKind { Kind = kind };

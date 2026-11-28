@@ -1006,10 +1006,12 @@ static class JpConj {
 	// ええ 末尾的 [eː] 还有两种表记：长音符「ー」（やべー）和小写「ぇ」（やべぇ），读音一样，
 	// 只是漫画、网络、SNS 的写法，两种都列。促音形后面也同样补。
 	// 汉字词干看不出读音，用词条的假名读法算，结果也只写假名：甘い→あっま、あっめえ（不出 甘っま）。
-	// 读法没给时，整词是假名的才自己算。这是强调，不是活用，只在随便的口语里说。
+	// 读法没给时，查日语词典取假名读法：高い -> 高価い, たかい 里的「たかい」。
+	// 词典没装、查不到，再看整词是不是假名。这是强调，不是活用，只在随便的口语里说。
 	static List<string> emps(string read, string word) {
 		var outs = new List<string>();
 		var r = hira((read ?? "").Trim());
+		if (r.Length == 0) r = hira(dictread(word));
 		if (r.Length == 0 && kanaonly(word)) r = hira(word);
 		if (r.Length < 3 || last(r) != "い") return outs;
 		foreach (var c in r)
@@ -1057,6 +1059,39 @@ static class JpConj {
 		["ほ"] = "へ", ["も"] = "め", ["よ"] = "え", ["ろ"] = "れ",
 		["ご"] = "げ", ["ぞ"] = "ぜ", ["ど"] = "で", ["ぼ"] = "べ", ["ぽ"] = "ぺ",
 	};
+
+	// 从一个词条里取假名读法。词条可能是「高い：高い, 高価い, たかい」，取里面全是假名、
+	// 且和查询词形对得上的那一段；找不到就用 Reading / Pron。取不到返回空串。
+	// 词典没装或查询出错都当空，不影响其它行。
+	static string dictread(string word) {
+		try {
+			if (!DictDb.Ready) return "";
+			var ids = DictDb.SearchIds(word, "ja");
+			if (ids == null) return "";
+			foreach (var id in ids) {
+				var e = DictDb.Get(id);
+				if (e == null) continue;
+				var r = kanaform(e);
+				if (r.Length > 0) return r;
+			}
+		}
+		catch { }
+		return "";
+	}
+
+	// 词条的假名读法：Kanji 段里纯假名的写法（高い → 高価い, たかい）优先，其次 Reading / Pron。
+	static string kanaform(DictEntry e) {
+		if (e == null) return "";
+		foreach (var raw in (e.Kanji ?? "").Split(',', '，')) {
+			var s = (raw ?? "").Trim();
+			var at = s.IndexOf('\'');
+			if (at >= 0) s = s.Substring(0, at).Trim();
+			if (kanaonly(s)) return s;
+		}
+		if (kanaonly(e.Reading ?? "")) return e.Reading.Trim();
+		if (kanaonly(e.Pron ?? "")) return e.Pron.Trim();
+		return "";
+	}
 
 	static bool kanaonly(string s) {
 		if (string.IsNullOrEmpty(s)) return false;
