@@ -51,7 +51,7 @@ class Kana {
 				return;
 			}
 			if (prefix.Contains(roma)) return;
-			if (roma.Length >= 2 && roma[0] == roma[1] && cons(roma[0]) && roma[0] != 'n') {
+			if (roma.Length >= 2 && roma[0] == roma[1] && cons(roma[0]) && roma[0] != 'n' && roma[0] != 'x') {
 				chunks.Add("っ");
 				roma = roma.Substring(1);
 				continue;
@@ -103,6 +103,10 @@ class Kana {
 		add(d, "pya", "ぴゃ"); add(d, "pyu", "ぴゅ"); add(d, "pyo", "ぴょ");
 		add(d, "mya", "みゃ"); add(d, "myu", "みゅ"); add(d, "myo", "みょ");
 		add(d, "rya", "りゃ"); add(d, "ryu", "りゅ"); add(d, "ryo", "りょ");
+		add(d, "xa", "ぁ"); add(d, "xi", "ぃ"); add(d, "xu", "ぅ"); add(d, "xe", "ぇ"); add(d, "xo", "ぉ");
+		add(d, "xtu", "っ"); add(d, "xtsu", "っ");
+		add(d, "xya", "ゃ"); add(d, "xyu", "ゅ"); add(d, "xyo", "ょ");
+		add(d, "xwa", "ゎ"); add(d, "xka", "ゕ"); add(d, "xke", "ゖ");
 		return d;
 	}
 

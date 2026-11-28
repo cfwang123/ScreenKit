@@ -59,12 +59,14 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 #### Added
 
 - SQL dialect converter: each dialect ships a sample script, loaded with the new Sample SQL button (the sample matches the current source dialect)
+- Japanese IME: type small kana with x-prefix romaji (xa, xtu, xya, ...)
 
 ### 中文
 
 #### 新增
 
 - SQL 方言转换：每个方言都内置一份示例脚本，点「示例SQL」按钮直接载入（按当前源方言取对应的那份）
+- 日语输入法：支持 x 前缀罗马字输入小假名（xa/xtu/xya 等），片假名候选自动包含小片假名
 
 ## v1.0.42 (2026-11-25)
 
