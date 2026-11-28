@@ -39,6 +39,7 @@ sealed class JpConjLabels {
 	public string pol, polneg, polpast, polpastneg, ugoza, ogoza;
 	public string nainodesu;
 	public string adv, naru, rentai, ume;
+	public string emph;
 	public string darou, karou, deshou, tarou, dearu;
 	public string nda, nanda, tte;
 	public string evid, tasouda, rashii, youda;
@@ -206,6 +207,8 @@ static class JpConj {
 		new[] { "ai", "新しい", "あたらしい", "ai", "", "", "新", "new" },
 		new[] { "ai", "暑い", "あつい", "ai", "", "", "热", "hot" },
 		new[] { "ai", "かわいい", "かわいい", "ai", "", "", "可爱 · 规则变化", "cute · regular" },
+		new[] { "ai", "やばい", "やばい", "ai", "", "", "糟了 · 强调＝やっば", "awful · emphatic=yabba" },
+		new[] { "ai", "すごい", "すごい", "ai", "", "", "厉害 · 强调＝すっご", "amazing · emphatic=suggo" },
 		new[] { "an", "静か", "しずか", "an", "", "", "安静", "quiet" },
 		new[] { "an", "便利", "べんり", "an", "", "", "方便", "convenient" },
 		new[] { "an", "きれい", "きれい", "an", "", "", "漂亮 · 不是い形容词", "pretty · not i-adj" },
@@ -267,8 +270,8 @@ static class JpConj {
 		["できる"] = "できる", ["しぬ"] = "しぬ",
 	};
 
-	/// <summary>入口，对应 JS 的 build(word, kind, flag, sub, lang)。</summary>
-	public static ConjResult Build(string word, string kind, string flag, string sub, string uiLang) {
+	/// <summary>入口，对应 JS 的 build(word, kind, flag, sub, lang)。read 是词典给的假名读法，可空。</summary>
+	public static ConjResult Build(string word, string kind, string flag, string sub, string uiLang, string read = null) {
 		var ob = splitobj(word);
 		word = norm(ob.core);
 		kind = kind ?? "";
@@ -276,7 +279,7 @@ static class JpConj {
 		sub = sub ?? "";
 		var L = labs(uiLang);
 		JpConjPacked pk;
-		if (kind == "ai") pk = iadj(word, L);
+		if (kind == "ai") pk = iadj(word, L, read);
 		else if (kind == "an") pk = naadj(word, L);
 		else if (kind == "n") pk = nounrows(word, L);
 		else if (kind == "2") pk = iszuru(word) ? zuru(word, L) : ichidan(word, L);
@@ -538,6 +541,7 @@ static class JpConj {
 			L.ugoza = "丁重（うございます）";
 			L.ogoza = "美化语（お＋うございます）";
 			L.ume = "め（程度）";
+		L.emph = "强调（口语）";
 			L.polpast = "丁宁过去";
 			L.polpastneg = "丁宁过去否定";
 			L.adv = "副词形";
@@ -763,6 +767,7 @@ static class JpConj {
 			L.ugoza = "deferential (-u gozaimasu)";
 			L.ogoza = "polite o- (-o ... -u gozaimasu)";
 			L.ume = "-me (rather, on the ... side)";
+		L.emph = "Emphatic (colloquial)";
 		L.polpast = "polite past";
 		L.polpastneg = "polite past negative";
 		L.adv = "adverbial";
@@ -861,7 +866,7 @@ static class JpConj {
 	// ───────── 形容词、名词 ─────────
 
 	// い形容词：高くない、高かった。いい（良い）和 かっこいい 的活用按「よ」走。
-	static JpConjPacked iadj(string word, JpConjLabels L) {
+	static JpConjPacked iadj(string word, JpConjLabels L, string read = null) {
 		if (word.Length < 2 || last(word) != "い") return fail(L.badai);
 		var s = iadjstem(word);
 		var rows = new List<ConjRow> {
@@ -898,6 +903,10 @@ static class JpConj {
 		};
 		// 高い→高め（偏高）、少ない→少なめ，是 な形容词化的程度说法；いい 类没有这一形。
 		if (!irri(word)) rows.Add(new ConjRow(L.ume, s + "め、" + s + "めだ、" + s + "めな"));
+		// 口语强调形：やばい→やっば／やべえ／やっべえ，あぶない→あぶねえ，すごい→すっご／すげえ／すっげえ。
+		// 汉字词干也按假名读法算，结果只写假名。
+		var ems = emps(read, word);
+		if (ems.Count > 0) rows.Add(new ConjRow(L.emph, string.Join("、", ems), L.rough));
 		rows.AddRange(evidrows(L, k));
 		rows.AddRange(patternrows(L, k, "ai"));
 		rows.AddRange(naihaseirows(L, s + "くない"));
@@ -941,6 +950,65 @@ static class JpConj {
 		if (UODAN.IndexOf(k, StringComparison.Ordinal) >= 0) return s + "う";
 		if (A2O.TryGetValue(k, out var o)) return cut(s, 1) + o + "う";
 		return s + "う";
+	}
+
+	/// <summary>促音不能出现在元音、や行和促音后面。</summary>
+	const string NOQ = "あいうえおやゆよっんぁぃぅぇぉゃゅょ";
+
+	// い形容词的口语强调形（只写假名）。三种说法：
+	//   促音形：第 1 拍后插促音，去掉句尾的「い」。やばい→やっば、すごい→すっご、あつい→あっつ。
+	//           只有 2 假名＋い 这种 3 拍的词才出；うるさい、かわいい 这类长词不出。
+	//   ええ形：词干末音是ア段・オ段时，ai・oi 融成ええ，词尾的「い」也并进去：
+	//           やばい→やべえ、すごい→すげえ、あぶない→あぶねえ、たかい→たけえ、こわい→こええ。
+	//           末音がイ段・ウ段（まずい、きつい）のは融和不成立，不出。
+	//   促音＋ええ：3 拍的词再叠一层，すごい→すっげえ、やばい→やっべえ、あぶない は6拍なので出ない。
+	// 汉字词干看不出读音，用词条的假名读法算，结果也只写假名：甘い→あっま、あっめえ（不出 甘っま）。
+	// 读法没给时，整词是假名的才自己算。这是强调，不是活用，只在随便的口语里说。
+	static List<string> emps(string read, string word) {
+		var outs = new List<string>();
+		var r = hira((read ?? "").Trim());
+		if (r.Length == 0 && kanaonly(word)) r = hira(word);
+		if (r.Length < 3 || last(r) != "い") return outs;
+		foreach (var c in r)
+			if (c < '\u3041' || c > '\u3096') return outs;
+		var stem = cut(r, 1);
+		if (stem.Length == 0) return outs;
+		// 促音形：只有 3 拍，且第 2 拍不是元音、や行、促音（こっわ は可，あっお 不可）。
+		if (r.Length == 3 && qok(r[1])) {
+			outs.Add(stem.Substring(0, 1) + "っ" + stem.Substring(1));
+		}
+		// ええ形：词干末音换成え段再加「え」。
+		var k = last(stem);
+		if (E2E.TryGetValue(k, out var e)) {
+			var ee = cut(stem, 1) + e + "え";
+			outs.Add(ee);
+			// 促音＋ええ：3 拍，且融合后的第 2 拍有辅音。こわい→こええ 的第 2 拍是元音，
+			// 促音接不上，所以不出 こっええ；すごい→すっげえ、いたい→いってえ 可以。
+			if (r.Length == 3 && qok(ee[1]))
+				outs.Add(ee.Substring(0, 1) + "っ" + ee.Substring(1));
+		}
+		return outs;
+	}
+
+	// 促音后面要接无声或浊的辅音，元音、や行、ん、促音本身前面不能再加促音。
+	static bool qok(char c) => NOQ.IndexOf(c) < 0;
+
+	/// <summary>ai・oi 融合成ええ：ア段・オ段（含浊音、半浊音）换成对应的エ段。
+	/// ア段・オ段の母音そのもの（あ・お）は落とす。あおい→あええ のような形を作らないため。</summary>
+	static readonly Dictionary<string, string> E2E = new() {
+		["か"] = "け", ["さ"] = "せ", ["た"] = "て", ["な"] = "ね",
+		["は"] = "へ", ["ま"] = "め", ["や"] = "え", ["ら"] = "れ", ["わ"] = "え",
+		["が"] = "げ", ["ざ"] = "ぜ", ["だ"] = "で", ["ば"] = "べ", ["ぱ"] = "ぺ",
+		["こ"] = "け", ["そ"] = "せ", ["と"] = "て", ["の"] = "ね",
+		["ほ"] = "へ", ["も"] = "め", ["よ"] = "え", ["ろ"] = "れ",
+		["ご"] = "げ", ["ぞ"] = "ぜ", ["ど"] = "で", ["ぼ"] = "べ", ["ぽ"] = "ぺ",
+	};
+
+	static bool kanaonly(string s) {
+		if (string.IsNullOrEmpty(s)) return false;
+		foreach (var c in s)
+			if (c < '\u3041' || c > '\u30F6') return false;
+		return true;
 	}
 
 	static string iadjstem(string word) {

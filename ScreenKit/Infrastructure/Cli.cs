@@ -549,7 +549,8 @@ static class Cli {
 				case "--test-dict-conj": {
 					var cw = Next();
 					var ck = i + 1 < args.Length && args[i + 1].Length > 0 && args[i + 1][0] != '-' ? Next() : null;
-					return testdictconj(cw, ck);
+					var cr = i + 1 < args.Length && args[i + 1].Length > 0 && args[i + 1][0] != '-' ? Next() : null;
+					return testdictconj(cw, ck, cr);
 				}
 				case "--conj-json": {
 					var jl = "ja";
@@ -8933,7 +8934,7 @@ INSERT INTO ja_word(reading,text,rank) VALUES('きょう','今日',1);";
 	}
 
 	/// <summary>打印一张变形表的全部分组、标签和结果，核对覆盖面用。</summary>
-	static int testdictconj(string word, string kind) {
+	static int testdictconj(string word, string kind, string read = null) {
 		if (string.IsNullOrWhiteSpace(word)) word = "食べる";
 		var k = string.IsNullOrWhiteSpace(kind)
 			? JpConj.Guess(word)
@@ -8942,7 +8943,7 @@ INSERT INTO ja_word(reading,text,rank) VALUES('きょう','今日',1);";
 			Out("cannot guess kind: " + word);
 			return 2;
 		}
-		var r = JpConj.Build(word, k.Kind, k.Flag, k.Sub, "zh");
+		var r = JpConj.Build(word, k.Kind, k.Flag, k.Sub, "zh", read);
 		if (r == null || !r.Ok) {
 			Out("build fail: " + (r?.Err ?? ""));
 			return 1;

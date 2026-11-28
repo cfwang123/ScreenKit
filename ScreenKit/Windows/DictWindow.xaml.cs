@@ -1209,7 +1209,7 @@ public partial class DictWindow : UserControl {
 		var g = ++conjgen;
 		pane.Cnt.Text = "";
 		Task.Run(() => {
-			try { return ConjApi.Build(lang, word, ja ? cat.Kind : "", "", ja ? cat.Sub : "", ja ? "" : cat.Cat, Loc.Lang, o1, o2); }
+			try { return ConjApi.Build(lang, word, ja ? cat.Kind : "", "", ja ? cat.Sub : "", ja ? "" : cat.Cat, Loc.Lang, o1, o2, ja ? curspeak : ""); }
 			catch { return null; }
 		}).ContinueWith(t => Dispatcher.BeginInvoke(new Action(() => {
 			if (g != conjgen) return;

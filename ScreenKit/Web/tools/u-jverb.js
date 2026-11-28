@@ -122,6 +122,8 @@
 		["ai", "新しい", "あたらしい", "ai", "", "", "新", "new"],
 		["ai", "暑い", "あつい", "ai", "", "", "热", "hot"],
 		["ai", "かわいい", "かわいい", "ai", "", "", "可爱 · 规则变化", "cute · regular"],
+		["ai", "やばい", "やばい", "ai", "", "", "糟了 · 强调＝やっば", "awful · emphatic=yabba"],
+		["ai", "すごい", "すごい", "ai", "", "", "厉害 · 强调＝すっご", "amazing · emphatic=suggo"],
 		["an", "静か", "しずか", "an", "", "", "安静", "quiet"],
 		["an", "便利", "べんり", "an", "", "", "方便", "convenient"],
 		["an", "きれい", "きれい", "an", "", "", "漂亮 · 不是い形容词", "pretty · not i-adj"],
@@ -378,7 +380,7 @@
 			// 释义：示例词用示例里那条，其它词查词典。
 			SK.verbmean("ja", word, pre ? SK.verbmeanrow(pre, 6, 7) : "", function(mean){
 			var t1 = ui.now();
-			conjreq({ lang: "ja", q: full, kind: use.kind, flag: use.flag, sub: use.sub, ui: langcode() }, function(d){
+			conjreq({ lang: "ja", q: full, kind: use.kind, flag: use.flag, sub: use.sub, read: readkana(res && res.entry), ui: langcode() }, function(d){
 				var tcalc = ui.now() - t1;
 				if (!d) {
 					ui.paint("", "", []);
@@ -496,6 +498,17 @@
 		}
 		e = first(function(it){ var k = poskind(it.pos); return k && k.kind; });
 		return e || exact[0];
+	}
+
+	// 词条给的假名读法，只给口语强调形用（甘い→あっま、あっめえ）。
+	function readkana(e){
+		if (!e) return "";
+		var a = [e.reading, e.pron], i, s;
+		for (i = 0; i < a.length; i++) {
+			s = String(a[i] || "").trim();
+			if (s) return s;
+		}
+		return "";
 	}
 
 	function entryforms(e){
