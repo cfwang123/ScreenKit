@@ -168,6 +168,8 @@ public partial class MainWindow : Window {
 	volatile bool trayawaitfg;
 	/// <summary>前台变成任务栏/托盘时的 TickCount，用来忽略点托盘瞬间对本窗的激活。</summary>
 	volatile int lasttrayfg;
+	/// <summary>托盘刚唤出主窗的 TickCount：这段时间内结果 Tab 切换不自动识别上次截图。</summary>
+	volatile int lasttrayshow;
 	WinEventDelegate fgproc;
 	IntPtr fghook;
 
@@ -1379,6 +1381,7 @@ public partial class MainWindow : Window {
 			if (fromTray) {
 				trayshown = true;
 				trayawaitfg = true;
+				lasttrayshow = Environment.TickCount;
 			}
 		}
 		catch (Exception ex) {
@@ -1866,6 +1869,8 @@ public partial class MainWindow : Window {
 			if (!ReferenceEquals(e.Source, tabresult)) return;
 			syncresultmetafromtab();
 			drawoverlay();
+			//托盘弹出主窗会带出一次 Tab 切换，别让上次截图的图被自动识别
+			if (unchecked(Environment.TickCount - lasttrayshow) < 1000) return;
 			await ensureactivetabasync();
 		};
 		updatehotkeymenutext();
