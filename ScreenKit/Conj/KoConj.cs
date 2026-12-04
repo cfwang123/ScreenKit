@@ -173,7 +173,7 @@ static class KoConj {
 		["cmd"] = new[] { "命令", "명령", "Imperative" },
 		["prop"] = new[] { "提议", "청유", "Suggest" },
 		["neg"] = new[] { "能力", "능력", "Ability" },
-		["hon"] = new[] { "尊敬", "존칭", "Honorific" },
+		["hon"] = new[] { "主体敬语", "주체 높임", "Subject honorific" },
 		["con"] = new[] { "连接", "연결", "Connective" },
 		["mod"] = new[] { "定语", "관형", "Modifier" },
 		["wrt"] = new[] { "书面", "문어", "Written" },
@@ -224,60 +224,60 @@ static class KoConj {
 
 	private static readonly Dictionary<string, string[]> LBL = new() {
 		["dict"] = new[] { "词典", "사전", "dictionary" },
-		["hap"] = new[] { "敬语", "높임", "formal" },
-		["hey"] = new[] { "半敬语", "해요체", "polite" },
-		["ban"] = new[] { "非敬语", "반말", "casual" },
-		["plain"] = new[] { "书面", "해라체", "plain" },
-		["qhap"] = new[] { "敬语疑问", "높임 질문", "formal question" },
-		["qplain"] = new[] { "非敬语疑问", "반말 질문", "casual question" },
-		["phap"] = new[] { "敬语", "높임", "formal" },
-		["phey"] = new[] { "半敬语", "해요체", "polite" },
-		["pban"] = new[] { "非敬语", "반말", "casual" },
-		["pplain"] = new[] { "书面", "해라체", "plain" },
-		["pqhap"] = new[] { "敬语疑问", "높임 질문", "formal question" },
-		["pqplain"] = new[] { "非敬语疑问", "반말 질문", "casual question" },
-		["fhap"] = new[] { "敬语", "높임", "formal" },
-		["fhey"] = new[] { "半敬语", "해요체", "polite" },
-		["fban"] = new[] { "非敬语", "반말", "casual" },
-		["fplain"] = new[] { "书面", "해라체", "plain" },
-		["ghap"] = new[] { "敬语推测", "높임 추측", "formal guess" },
-		["ghey"] = new[] { "半敬语推测", "해요 추측", "polite guess" },
-		["gban"] = new[] { "非敬语推测", "반말 추측", "casual guess" },
-		["gplain"] = new[] { "书面推测", "해라 추측", "plain guess" },
-		["lge"] = new[] { "半敬语承诺", "해요 약속", "polite promise" },
-		["lkk"] = new[] { "半敬语商量", "해요 의향", "polite suggestion" },
-		["prh"] = new[] { "敬语", "높임", "formal" },
-		["pry"] = new[] { "半敬语", "해요체", "polite" },
-		["prb"] = new[] { "非敬语", "반말", "casual" },
-		["prp"] = new[] { "书面", "해라체", "plain" },
-		["prpy"] = new[] { "半敬语过去", "해요 과거", "polite past" },
-		["prph"] = new[] { "敬语过去", "높임 과거", "formal past" },
-		["prpp"] = new[] { "书面过去", "해라 과거", "plain past" },
-		["sip"] = new[] { "敬语", "높임", "formal" },
-		["seyo"] = new[] { "半敬语", "해요체", "polite" },
-		["era"] = new[] { "书面", "해라체", "plain" },
-		["cban"] = new[] { "非敬语", "반말", "casual" },
-		["jima"] = new[] { "半敬语禁止", "해요 금지", "polite don't" },
-		["jimah"] = new[] { "敬语禁止", "높임 금지", "formal don't" },
-		["bsida"] = new[] { "敬语", "높임", "formal" },
-		["ja"] = new[] { "非敬语", "반말", "casual" },
-		["mothap"] = new[] { "敬语", "높임", "formal" },
-		["mothey"] = new[] { "半敬语", "해요체", "polite" },
-		["motban"] = new[] { "非敬语", "반말", "casual" },
-		["motplain"] = new[] { "书面", "해라체", "plain" },
-		["motpast"] = new[] { "半敬语过去", "해요 과거", "polite past" },
-		["motphap"] = new[] { "敬语过去", "높임 과거", "formal past" },
-		["motpban"] = new[] { "非敬语过去", "반말 과거", "casual past" },
-		["motpplain"] = new[] { "书面过去", "해라 과거", "plain past" },
+		["hap"] = new[] { "尊敬阶", "높임", "formal" },
+		["hey"] = new[] { "准敬阶", "해요체", "polite" },
+		["ban"] = new[] { "平语", "반말", "casual" },
+		["plain"] = new[] { "卑阶", "해라체", "plain" },
+		["qhap"] = new[] { "尊敬阶疑问", "높임 질문", "formal question" },
+		["qplain"] = new[] { "平语疑问", "반말 질문", "casual question" },
+		["phap"] = new[] { "尊敬阶", "높임", "formal" },
+		["phey"] = new[] { "准敬阶", "해요체", "polite" },
+		["pban"] = new[] { "平语", "반말", "casual" },
+		["pplain"] = new[] { "卑阶", "해라체", "plain" },
+		["pqhap"] = new[] { "尊敬阶疑问", "높임 질문", "formal question" },
+		["pqplain"] = new[] { "平语疑问", "반말 질문", "casual question" },
+		["fhap"] = new[] { "尊敬阶", "높임", "formal" },
+		["fhey"] = new[] { "准敬阶", "해요체", "polite" },
+		["fban"] = new[] { "平语", "반말", "casual" },
+		["fplain"] = new[] { "卑阶", "해라체", "plain" },
+		["ghap"] = new[] { "尊敬阶推测", "높임 추측", "formal guess" },
+		["ghey"] = new[] { "准敬阶推测", "해요 추측", "polite guess" },
+		["gban"] = new[] { "平语推测", "반말 추측", "casual guess" },
+		["gplain"] = new[] { "卑阶推测", "해라 추측", "plain guess" },
+		["lge"] = new[] { "准敬阶承诺", "해요 약속", "polite promise" },
+		["lkk"] = new[] { "准敬阶商量", "해요 의향", "polite suggestion" },
+		["prh"] = new[] { "尊敬阶", "높임", "formal" },
+		["pry"] = new[] { "准敬阶", "해요체", "polite" },
+		["prb"] = new[] { "平语", "반말", "casual" },
+		["prp"] = new[] { "卑阶", "해라체", "plain" },
+		["prpy"] = new[] { "准敬阶过去", "해요 과거", "polite past" },
+		["prph"] = new[] { "尊敬阶过去", "높임 과거", "formal past" },
+		["prpp"] = new[] { "卑阶过去", "해라 과거", "plain past" },
+		["sip"] = new[] { "尊敬阶", "높임", "formal" },
+		["seyo"] = new[] { "准敬阶", "해요체", "polite" },
+		["era"] = new[] { "卑阶", "해라체", "plain" },
+		["cban"] = new[] { "平语", "반말", "casual" },
+		["jima"] = new[] { "准敬阶禁止", "해요 금지", "polite don't" },
+		["jimah"] = new[] { "尊敬阶禁止", "높임 금지", "formal don't" },
+		["bsida"] = new[] { "尊敬阶", "높임", "formal" },
+		["ja"] = new[] { "平语", "반말", "casual" },
+		["mothap"] = new[] { "尊敬阶", "높임", "formal" },
+		["mothey"] = new[] { "准敬阶", "해요체", "polite" },
+		["motban"] = new[] { "平语", "반말", "casual" },
+		["motplain"] = new[] { "卑阶", "해라체", "plain" },
+		["motpast"] = new[] { "准敬阶过去", "해요 과거", "polite past" },
+		["motphap"] = new[] { "尊敬阶过去", "높임 과거", "formal past" },
+		["motpban"] = new[] { "平语过去", "반말 과거", "casual past" },
+		["motpplain"] = new[] { "卑阶过去", "해라 과거", "plain past" },
 		["motprog"] = new[] { "进行", "진행", "progressive" },
 		["motfut"] = new[] { "将来", "미래", "future" },
-		["honh"] = new[] { "敬语", "높임", "formal" },
-		["hony"] = new[] { "半敬语", "해요체", "polite" },
-		["honpy"] = new[] { "半敬语过去", "해요 과거", "polite past" },
-		["honph"] = new[] { "敬语过去", "높임 과거", "formal past" },
-		["honpp"] = new[] { "书面过去", "해라 과거", "plain past" },
-		["honpl"] = new[] { "书面", "해라체", "plain" },
-		["honf"] = new[] { "半敬语将来", "해요 미래", "polite future" },
+		["honh"] = new[] { "尊敬阶", "높임", "formal" },
+		["hony"] = new[] { "准敬阶", "해요체", "polite" },
+		["honpy"] = new[] { "准敬阶过去", "해요 과거", "polite past" },
+		["honph"] = new[] { "尊敬阶过去", "높임 과거", "formal past" },
+		["honpp"] = new[] { "卑阶过去", "해라 과거", "plain past" },
+		["honpl"] = new[] { "卑阶", "해라체", "plain" },
+		["honf"] = new[] { "准敬阶将来", "해요 미래", "polite future" },
 		["go"] = new[] { "并列", "나열", "and" },
 		["ase"] = new[] { "然后", "순서", "and then" },
 		["ase2"] = new[] { "接着做", "이어서", "do then" },
@@ -286,14 +286,14 @@ static class KoConj {
 		["nikka"] = new[] { "原因", "이유", "because" },
 		["nikka2"] = new[] { "因为忙着", "느라고", "because busy" },
 		["ryeo"] = new[] { "打算", "의도", "intend" },
-		["wanty"] = new[] { "半敬语想", "해요 싶다", "polite want" },
-		["wanth"] = new[] { "敬语想", "높임 싶다", "formal want" },
-		["wantb"] = new[] { "非敬语想", "반말 싶다", "casual want" },
-		["ayay"] = new[] { "半敬语必须", "해요 해야", "polite must" },
-		["aya"] = new[] { "书面必须", "해라 해야", "plain must" },
-		["suy"] = new[] { "半敬语可以", "해요 가능", "polite can" },
-		["su"] = new[] { "书面可以", "해라 가능", "plain can" },
-		["sun"] = new[] { "半敬语不行", "해요 불가", "polite cannot" },
+		["wanty"] = new[] { "准敬阶想", "해요 싶다", "polite want" },
+		["wanth"] = new[] { "尊敬阶想", "높임 싶다", "formal want" },
+		["wantb"] = new[] { "平语想", "반말 싶다", "casual want" },
+		["ayay"] = new[] { "准敬阶必须", "해요 해야", "polite must" },
+		["aya"] = new[] { "卑阶必须", "해라 해야", "plain must" },
+		["suy"] = new[] { "准敬阶可以", "해요 가능", "polite can" },
+		["su"] = new[] { "卑阶可以", "해라 가능", "plain can" },
+		["sun"] = new[] { "准敬阶不行", "해요 불가", "polite cannot" },
 		["ado"] = new[] { "让步", "양보", "even if" },
 		["modn"] = new[] { "现在", "현재", "present" },
 		["modp"] = new[] { "过去", "과거", "past" },
@@ -301,11 +301,11 @@ static class KoConj {
 		["deon"] = new[] { "回想", "회상", "retrospective" },
 		["deon2"] = new[] { "过去回想·敬", "회상 존대", "retrospective polite" },
 		["atd"] = new[] { "经历", "경험", "experienced" },
-		["neyo"] = new[] { "半敬语感叹", "해요 감탄", "polite reaction" },
+		["neyo"] = new[] { "准敬阶感叹", "해요 감탄", "polite reaction" },
 		["atne"] = new[] { "过去感叹", "과거 감탄", "past reaction" },
-		["jan"] = new[] { "半敬语提醒", "해요 상기", "polite reminder" },
-		["jyo"] = new[] { "半敬语确认", "해요 확인", "polite confirm" },
-		["jiyo"] = new[] { "半敬语详述", "해요 지요", "polite full confirm" },
+		["jan"] = new[] { "准敬阶提醒", "해요 상기", "polite reminder" },
+		["jyo"] = new[] { "准敬阶确认", "해요 확인", "polite confirm" },
+		["jiyo"] = new[] { "准敬阶详述", "해요 지요", "polite full confirm" },
 		["hyeo"] = new[] { "书面连接", "문어 연결", "written link" },
 		["hyeot"] = new[] { "书面过去", "문어 과거", "written past" },
 		["hyeos"] = new[] { "书面然后", "문어 순서", "written then" },
@@ -314,9 +314,9 @@ static class KoConj {
 		["qwh"] = new[] { "疑问词疑问", "의문사 의문", "wh-question" },
 		["qlight"] = new[] { "轻问", "가벼운 의문", "light question" },
 		["cpast"] = new[] { "确认过去", "확인 과거", "confirming past" },
-		["fcmd"] = new[] { "敬语命令", "높임 명령", "formal command" },
+		["fcmd"] = new[] { "尊敬阶命令", "높임 명령", "formal command" },
 		["cmd"] = new[] { "命令", "명령", "command" },
-		["cfut"] = new[] { "非敬语将来", "반말 미래", "casual future" },
+		["cfut"] = new[] { "平语将来", "반말 미래", "casual future" },
 		["must"] = new[] { "必须", "필수", "must" },
 		["proh"] = new[] { "禁止", "금지", "prohibition" },
 		["peq"] = new[] { "平语", "평대", "familiar" },
@@ -341,15 +341,15 @@ static class KoConj {
 		["cond"] = new[] { "前提", "전제", "given that" },
 		["neunde"] = new[] { "过去转折", "과거 대조", "but (past)" },
 		["atda"] = new[] { "回想", "회상", "retrospective" },
-		["nayo"] = new[] { "半敬语疑问", "해요 의문", "polite question" },
+		["nayo"] = new[] { "准敬阶疑问", "해요 의문", "polite question" },
 		["plup"] = new[] { "过去完成", "과거 완료", "pluperfect" },
 		["state"] = new[] { "状态", "상태", "state" },
 		["pass"] = new[] { "被动", "수동", "passive" },
-		["hao"] = new[] { "准敬语", "하오체", "semi-formal" },
-		["haq"] = new[] { "准敬语疑问", "하오체 의문", "semi-formal question" },
-		["hage"] = new[] { "对等语", "하게체", "familiar" },
-		["hagecmd"] = new[] { "对等语命令", "하게체 명령", "familiar command" },
-		["hagesug"] = new[] { "对等语劝诱", "하게체 청유", "familiar suggestion" },
+		["hao"] = new[] { "平阶", "하오체", "semi-formal" },
+		["haq"] = new[] { "平阶疑问", "하오체 의문", "semi-formal question" },
+		["hage"] = new[] { "准平阶", "하게체", "familiar" },
+		["hagecmd"] = new[] { "准平阶命令", "하게체 명령", "familiar command" },
+		["hagesug"] = new[] { "准平阶劝诱", "하게체 청유", "familiar suggestion" },
 		["hearsay"] = new[] { "传闻", "전언", "hearsay" },
 		["hearsays"] = new[] { "传闻缩略", "전언 준말", "short hearsay" },
 		["conj"] = new[] { "推量", "추량", "conjecture" },
@@ -367,47 +367,47 @@ static class KoConj {
 		["promise"] = new[] { "约定", "약속", "arrangement" },
 		["excl"] = new[] { "感叹", "감탄", "exclamation" },
 		["confirm"] = new[] { "确认", "확인", "confirming" },
-		["kp.hap"] = new[] { "敬语 ㅂ네다", "ㅂ네다", "honorific -pneda" },
-		["kp.qhap"] = new[] { "敬语疑问 ㅂ네까", "ㅂ네까", "honorific question -pnekka" },
-		["kp.ne"] = new[] { "随意敬语 ㅂ네", "ㅂ네", "mild honorific -pne" },
+		["kp.hap"] = new[] { "尊敬阶 ㅂ네다", "ㅂ네다", "honorific -pneda" },
+		["kp.qhap"] = new[] { "尊敬阶疑问 ㅂ네까", "ㅂ네까", "honorific question -pnekka" },
+		["kp.ne"] = new[] { "随意尊敬阶 ㅂ네", "ㅂ네", "mild honorific -pne" },
 		["kp.qna"] = new[] { "旧式疑问 ㅂ나", "ㅂ나", "old question -pna" },
 		["kp.deda"] = new[] { "亲历 ㅂ데다", "ㅂ데다", "witnessed -pdeda" },
 		["kp.degga"] = new[] { "亲历疑问 ㅂ데까", "ㅂ데까", "witnessed question -pdekka" },
 		["kp.seda"] = new[] { "劝诱 ㅂ세다", "ㅂ세다", "let us -pseda" },
 		["kp.ninda"] = new[] { "断言 습닌다", "습닌다", "assertive -pningda" },
-		["kp.sira"] = new[] { "敬语命令 시라", "시라", "honorific imperative -sira" },
-		["kp.rayo"] = new[] { "敬语命令 라요", "라요", "honorific imperative -rayo" },
+		["kp.sira"] = new[] { "尊敬阶命令 시라", "시라", "honorific imperative -sira" },
+		["kp.rayo"] = new[] { "尊敬阶命令 라요", "라요", "honorific imperative -rayo" },
 		["kp.giyo"] = new[] { "亲近约定 기요", "기요", "familiar promise -giyo" },
 		["kp.soeda"] = new[] { "过去 쇠다", "쇠다", "past -soeda" },
 		["kp.soda"] = new[] { "过去 소다", "소다", "past -soda" },
 		["kp.gojeo"] = new[] { "-고저 하다", "-고저 하다", "-gojeo hada" },
 		["kp.pass"] = new[] { "强调被动 우다", "우다", "emphatic passive -uda" },
-		["kp.chap"] = new[] { "敬语 임네다", "임네다", "copula -imneda" },
-		["kp.cqhap"] = new[] { "敬语疑问 임네까", "임네까", "copula question -imnekka" },
-		["kp.cne"] = new[] { "随意敬语 임네", "임네", "copula mild -imne" },
+		["kp.chap"] = new[] { "尊敬阶 임네다", "임네다", "copula -imneda" },
+		["kp.cqhap"] = new[] { "尊敬阶疑问 임네까", "임네까", "copula question -imnekka" },
+		["kp.cne"] = new[] { "随意尊敬阶 임네", "임네", "copula mild -imne" },
 		["kp.cdeda"] = new[] { "亲历 임데다", "임데다", "copula witnessed -imdeda" },
 		["kp.cdegga"] = new[] { "亲历疑问 임데까", "임데까", "copula witnessed question -imdekka" },
 		["kp.cseda"] = new[] { "劝诱 임세다", "임세다", "copula let us -imseda" },
 		["kp.cninda"] = new[] { "强陈 임닌다", "임닌다", "copula assertive -imninda" },
 		["kp.cpast"] = new[] { "过去 이였습니다", "이였습니다", "copula past -iyeotseumnida" },
 		["kp.cpast2"] = new[] { "过去 이였다", "이였다", "copula past -iyeotda" },
-		["kp.cyayo"] = new[] { "敬语 이야요", "이야요", "copula -iyayo" },
+		["kp.cyayo"] = new[] { "尊敬阶 이야요", "이야요", "copula -iyayo" },
 		["kpb.hon"] = new[] { "尊称过去 시였습니다", "시였습니다", "honorific past -siyeotseumnida" },
-		["yb.hap"] = new[] { "敬语 ㅁ다", "ㅁ다", "honorific -mda" },
-		["yb.qhap"] = new[] { "敬语疑问 ㅁ까", "ㅁ까", "honorific question -mkka" },
+		["yb.hap"] = new[] { "尊敬阶 ㅁ다", "ㅁ다", "honorific -mda" },
+		["yb.qhap"] = new[] { "尊敬阶疑问 ㅁ까", "ㅁ까", "honorific question -mkka" },
 		["yb.ndai"] = new[] { "하오 ㄴ다이", "ㄴ다이", "familiar -ndai" },
 		["yb.bso"] = new[] { "命令 ㅂ소", "ㅂ소", "imperative -pso" },
 		["yb.bseda"] = new[] { "劝诱 ㅂ세다", "ㅂ세다", "let us -pseda" },
 		["yb.giyo"] = new[] { "约定 기요", "기요", "promise -giyo" },
-		["yb.chap"] = new[] { "敬语 임다", "임다", "copula -imda" },
-		["yb.cqhap"] = new[] { "敬语疑问 임까", "임까", "copula question -imkka" },
+		["yb.chap"] = new[] { "尊敬阶 임다", "임다", "copula -imda" },
+		["yb.cqhap"] = new[] { "尊敬阶疑问 임까", "임까", "copula question -imkka" },
 		["yb.cndai"] = new[] { "하오 인다이", "인다이", "copula familiar -indai" },
-		["kpa.hap"] = new[] { "敬语 아닙네다", "아닙네다", "not -apneda" },
-		["kpa.qhap"] = new[] { "敬语疑问 아닙네까", "아닙네까", "not question -apnekka" },
+		["kpa.hap"] = new[] { "尊敬阶 아닙네다", "아닙네다", "not -apneda" },
+		["kpa.qhap"] = new[] { "尊敬阶疑问 아닙네까", "아닙네까", "not question -apnekka" },
 		["kpa.past"] = new[] { "过去 아니였습니다", "아니였습니다", "not past -aniyeotseumnida" },
-		["kpa.yayo"] = new[] { "敬语 아니야요", "아니야요", "not -aniyayo" },
-		["yba.hap"] = new[] { "敬语 아님다", "아님다", "not -amda" },
-		["yba.qhap"] = new[] { "敬语疑问 아님까", "아님까", "not question -amkka" },
+		["kpa.yayo"] = new[] { "尊敬阶 아니야요", "아니야요", "not -aniyayo" },
+		["yba.hap"] = new[] { "尊敬阶 아님다", "아님다", "not -amda" },
+		["yba.qhap"] = new[] { "尊敬阶疑问 아님까", "아님까", "not question -amkka" },
 		["wasgo"] = new[] { "本来要", "할 예정이었음", "was going to" },
 		["pguess"] = new[] { "过去推测", "과거 추측", "past guess" },
 		["ifpast"] = new[] { "当时如果", "과거 가정", "if (past)" },
@@ -443,9 +443,9 @@ static class KoConj {
 		["cquote"] = new[] { "命令引用", "라고", "quoted command" },
 		["squote"] = new[] { "劝诱引用", "자고", "quoted suggestion" },
 		["dquote"] = new[] { "定语引用", "다는", "quoted modifier" },
-		["jana"] = new[] { "非敬语提醒", "반말 잖아", "casual reminder" },
-		["geodeun"] = new[] { "非敬语解释", "반말 거든", "casual reason" },
-		["lgeban"] = new[] { "非敬语承诺", "반말 약속", "casual promise" },
+		["jana"] = new[] { "平语提醒", "반말 잖아", "casual reminder" },
+		["geodeun"] = new[] { "平语解释", "반말 거든", "casual reason" },
+		["lgeban"] = new[] { "平语承诺", "반말 약속", "casual promise" },
 		["geojyo"] = new[] { "就是", "거죠", "you know" },
 		["geonde"] = new[] { "情况是", "건데요", "the thing is" },
 		["result"] = new[] { "结果状态", "결과", "resulting state" },
@@ -591,8 +591,8 @@ static class KoConj {
 		["ginareum"] = new[] { "取决于", "나름이다", "depends on" },
 		["gising"] = new[] { "容易", "십상이다", "liable to" },
 		["gijjak"] = new[] { "极其", "짝이 없다", "extremely" },
-		["honset"] = new[] { "敬语推测", "시겠", "honorific conjecture" },
-		["honsideol"] = new[] { "敬语回想", "시더", "honorific retrospective" },
+		["honset"] = new[] { "尊敬阶推测", "시겠", "honorific conjecture" },
+		["honsideol"] = new[] { "尊敬阶回想", "시더", "honorific retrospective" },
 		["neundaero"] = new[] { "按照/一…就", "대로", "as soon as" },
 		["neuntong"] = new[] { "因为…过程中", "통에", "because of" },
 		["deonji"] = new[] { "过去疑问", "던지", "retrospective question" },
@@ -1229,18 +1229,18 @@ static class KoConj {
 			add("cban", "해", ba, jn(syls) + "지 마");
 			add("jima", "지 마세요", jn(syls) + "지 마세요");
 			add("jimah", "지 마십시오", jn(syls) + "지 마십시오");
-			// 能力：同一时体、敬语等级下并列「ㄹ 수 있다 / 못 / 지 못하다」。
+			// 能力：同一时体、尊敬阶等级下并列「ㄹ 수 있다 / 못 / 지 못하다」。
 			// 三个都是完整说法，不让 compose 再叠一次 안／지 않。
 			cur = g("neg");
 			var able = rl + " 수 있";
-			add("mothap", "敬语", able + "습니다 / " + wrapneg(stem, irr, hapsho(syls), "못") + " / " + jn(syls) + "지 못합니다");
-			add("mothey", "半敬语", able + "어요 / " + wrapneg(stem, irr, hey, "못") + " / " + jn(syls) + "지 못해요");
-			add("motban", "非敬语", able + "어 / " + wrapneg(stem, irr, ba, "못") + " / " + jn(syls) + "지 못해");
-			add("motplain", "书面", able + "다 / " + wrapneg(stem, irr, plainnow, "못") + " / " + jn(syls) + "지 못한다");
-			add("motphap", "敬语过去", able + "었습니다 / " + wrapneg(stem, irr, past + "습니다", "못") + " / " + jn(syls) + "지 못했습니다");
-			add("motpast", "半敬语过去", able + "었어요 / " + wrapneg(stem, irr, past + "어요", "못") + " / " + jn(syls) + "지 못했어요");
-			add("motpban", "非敬语过去", able + "었어 / " + wrapneg(stem, irr, past + "어", "못") + " / " + jn(syls) + "지 못했어");
-			add("motpplain", "书面过去", able + "었다 / " + wrapneg(stem, irr, past + "다", "못") + " / " + jn(syls) + "지 못했다");
+			add("mothap", "尊敬阶", able + "습니다 / " + wrapneg(stem, irr, hapsho(syls), "못") + " / " + jn(syls) + "지 못합니다");
+			add("mothey", "准敬阶", able + "어요 / " + wrapneg(stem, irr, hey, "못") + " / " + jn(syls) + "지 못해요");
+			add("motban", "平语", able + "어 / " + wrapneg(stem, irr, ba, "못") + " / " + jn(syls) + "지 못해");
+			add("motplain", "卑阶", able + "다 / " + wrapneg(stem, irr, plainnow, "못") + " / " + jn(syls) + "지 못한다");
+			add("motphap", "尊敬阶过去", able + "었습니다 / " + wrapneg(stem, irr, past + "습니다", "못") + " / " + jn(syls) + "지 못했습니다");
+			add("motpast", "准敬阶过去", able + "었어요 / " + wrapneg(stem, irr, past + "어요", "못") + " / " + jn(syls) + "지 못했어요");
+			add("motpban", "平语过去", able + "었어 / " + wrapneg(stem, irr, past + "어", "못") + " / " + jn(syls) + "지 못했어");
+			add("motpplain", "卑阶过去", able + "었다 / " + wrapneg(stem, irr, past + "다", "못") + " / " + jn(syls) + "지 못했다");
 			add("motfut", "将来", rl + " 수 있을 거예요 / " + wrapneg(stem, irr, rl + " 거예요", "못") + " / " + jn(syls) + "지 못할 거예요");
 			add("motprog", "进行", "지금 " + able + "어요 / " + wrapneg(stem, irr, jn(syls) + "고 있어요", "못") + " / " + jn(syls) + "지 못하고 있어요");
 			cur = g("prop");
@@ -1760,7 +1760,7 @@ static class KoConj {
 		add("jj", "qhap", jj + "수꽈?");
 		add("jj", "must", ba + "사");
 		add("jj", "proh", jn(syls) + "지 말앙");
-		// 함경도：敬语过去 -슴다、平语过去 -슴메、确认过去 -지비、劝诱 -기요、敬语命令 -ㅂ소
+		// 함경도：尊敬阶过去 -슴다、平语过去 -슴메、确认过去 -지비、劝诱 -기요、尊敬阶命令 -ㅂ소
 		add("hg", "prph", past + "슴다" + " / 안 " + past + "슴다");
 		add("hg", "peqp", past + "슴메" + " / 안 " + past + "슴메");
 		add("hg", "cpast", past + "지비");
@@ -1768,7 +1768,7 @@ static class KoConj {
 			add("hg", "sug", jn(syls) + "기요");
 			add("hg", "fcmd", hapn(syls, "소"));
 		}
-		// 평안도：敬语 -ㅂ네다/-ㅂ네까、劝诱 -ㅂ세다、命令 -라우、敬语过去 -수다
+		// 평안도：尊敬阶 -ㅂ네다/-ㅂ네까、劝诱 -ㅂ세다、命令 -라우、尊敬阶过去 -수다
 		add("pg", "hap", hapn(syls, "네다") + " / " + jn(syls) + "지 않네다");
 		add("pg", "qhap", hapn(syls, "네까?"));
 		if (verbonly) {
@@ -2259,13 +2259,13 @@ static class KoConj {
 		add("nya", "냐", "아니냐? / 아니었냐?");
 		add("llla", "ㄹ라", "아닐라");
 		cur = g("kp");
-		add("kpa.hap", "敬语 아닙네다", "아닙네다");
-		add("kpa.qhap", "敬语疑问 아닙네까", "아닙네까?");
+		add("kpa.hap", "尊敬阶 아닙네다", "아닙네다");
+		add("kpa.qhap", "尊敬阶疑问 아닙네까", "아닙네까?");
 		add("kpa.past", "过去 아니였습니다", "아니였습니다");
-		add("kpa.yayo", "敬语 아니야요", "아니야요");
+		add("kpa.yayo", "尊敬阶 아니야요", "아니야요");
 		cur = g("yb");
-		add("yba.hap", "敬语 아님다", "아님다");
-		add("yba.qhap", "敬语疑问 아님까", "아님까?");
+		add("yba.hap", "尊敬阶 아님다", "아님다");
+		add("yba.qhap", "尊敬阶疑问 아님까", "아님까?");
 		return rows;
 	}
 }
