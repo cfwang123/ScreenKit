@@ -168,8 +168,9 @@ public partial class MainWindow : Window {
 	volatile bool trayawaitfg;
 	/// <summary>前台变成任务栏/托盘时的 TickCount，用来忽略点托盘瞬间对本窗的激活。</summary>
 	volatile int lasttrayfg;
-	/// <summary>托盘刚唤出主窗的 TickCount：这段时间内结果 Tab 切换不自动识别上次截图。</summary>
-	volatile int lasttrayshow;
+	/// <summary>结果子 Tab 刚被用户自己切换（点 Tab 头 / 键盘）的 TickCount，只有这类切换才自动识别。</summary>
+	int lastresultpick;
+	bool resultpick;
 	WinEventDelegate fgproc;
 	IntPtr fghook;
 
@@ -1381,7 +1382,6 @@ public partial class MainWindow : Window {
 			if (fromTray) {
 				trayshown = true;
 				trayawaitfg = true;
-				lasttrayshow = Environment.TickCount;
 			}
 		}
 		catch (Exception ex) {
@@ -1864,13 +1864,27 @@ public partial class MainWindow : Window {
 		// 结果区快捷复制 / 识别中取消
 		bcopy.Click += (_, _) => copytext();
 		bcancelocrpanel.Click += (_, _) => cancelocr();
-		// 结果子 Tab：进入时若该图尚未识别过则识别 1 次
+		// 结果子 Tab：进入时若该图尚未识别过则识别 1 次。
+		// 只认用户自己点 Tab 头或用键盘切：窗口显隐时 TabControl 会重放 SelectionChanged（选择可能为空或跳变），不能据此识别
+		tabresult.PreviewMouseLeftButtonDown += (_, e) => {
+			if (!pickontabheader(e.OriginalSource)) return;
+			resultpick = true;
+			lastresultpick = Environment.TickCount;
+		};
+		tabresult.PreviewKeyDown += (_, e) => {
+			if (Keyboard.FocusedElement is not TabItem) return;
+			if (e.Key is not (Key.Left or Key.Right or Key.Up or Key.Down or Key.Home or Key.End)) return;
+			resultpick = true;
+			lastresultpick = Environment.TickCount;
+		};
 		tabresult.SelectionChanged += async (_, e) => {
 			if (!ReferenceEquals(e.Source, tabresult)) return;
 			syncresultmetafromtab();
 			drawoverlay();
-			//托盘弹出主窗会带出一次 Tab 切换，别让上次截图的图被自动识别
-			if (unchecked(Environment.TickCount - lasttrayshow) < 1000) return;
+			if (tabresult.SelectedItem == null) return;
+			var pick = resultpick && unchecked(Environment.TickCount - lastresultpick) < 1000;
+			resultpick = false;
+			if (!pick) return;
 			await ensureactivetabasync();
 		};
 		updatehotkeymenutext();
@@ -2912,6 +2926,31 @@ public partial class MainWindow : Window {
 		catch { return false; }
 	}
 
+	/// <summary>点的是结果 Tab 头部（不是识别结果内容区）才算用户切换 Tab。</summary>
+	static bool pickontabheader(object src) {
+		if (src is not DependencyObject node) return false;
+		var item = ancestor<TabItem>(node);
+		if (item == null) return false;
+		return item.Content is not DependencyObject content || !hasancestor(content, node);
+	}
+
+	static T ancestor<T>(DependencyObject node) where T : DependencyObject {
+		for (var cur = node; cur != null; cur = parentof(cur)) {
+			if (cur is T hit) return hit;
+		}
+		return null;
+	}
+
+	static bool hasancestor(DependencyObject outer, DependencyObject node) {
+		for (var cur = node; cur != null; cur = parentof(cur)) {
+			if (ReferenceEquals(cur, outer)) return true;
+		}
+		return false;
+	}
+
+	static DependencyObject parentof(DependencyObject d) =>
+		d is Visual ? VisualTreeHelper.GetParent(d) : LogicalTreeHelper.GetParent(d);
+
 	void syncresultmetafromtab() {
 		try {
 			lbmeta.Text = isresultqrtab() ? qrMetaText : ocrMetaText;
@@ -3876,10 +3915,7 @@ public partial class MainWindow : Window {
 		var tab = qr ? tabresultqr : tabresultocr;
 		if (!ReferenceEquals(tabresult.SelectedItem, tab))
 			tabresult.SelectedItem = tab;
-		else if (qr)
-			await runqrasync(curimg, setImg: false);
-		else
-			await runocrasync(curimg, setImg: false);
+		await ensureactivetabasync();
 	}
 
 	void clearshot() {
