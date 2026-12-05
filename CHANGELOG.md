@@ -64,6 +64,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Japanese i-adjectives: added colloquial ttara/tteba, remember-kke, garu, kutte, kunee and te-tamaranai rows
 - Japanese conjugation: っす and っしょ also take the past and past negative, and i-adjectives list the くちゃ / くなきゃ contractions
 - Japanese conjugation: the causative-passive row also shows the negative (食べさせられない), like the potential, passive and causative rows
+- Number conversion: added a Unicode ordinal row with Roman numeral, circled, parenthesized, dotted and superscript/subscript characters
 
 #### Changed
 
@@ -91,6 +92,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 日语词形变化：い形容词补口语的 ったら／ってば、っけ、がる、くって、くねえ、てたまらない
 - 日语词形变化：っす、っしょ 也接过去和过去否定，い形容词补 くちゃ／くなきゃ 缩略
 - 日语词形变化：使役受身一格也列出否定形（食べさせられない），与可能、受身、使役一致
+- 数字转换：新增 Unicode 序号行，含罗马数字、带圈、带括号、带点及上下标字符
 
 #### 变更
 

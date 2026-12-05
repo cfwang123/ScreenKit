@@ -20,6 +20,18 @@
 		["exa", "E"], ["zetta", "Z"], ["yotta", "Y"], ["ronna", "R"], ["quetta", "Q"]
 	];
 	var ROM = [[1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
+	var UNI_ROM_UP = "ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫⅬⅭⅮⅯ";
+	var UNI_ROM_LO = "ⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹⅺⅻⅼⅽⅾⅿ";
+	var UNI_ROM_N = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 50, 100, 500, 1000];
+	// 罗马数字单字符只覆盖 UNI_ROM_N 里的值；下面几组按数值减一取字符，带圈/括号/点到 20，深色带圈到 9，另两种带圈到 10。
+	var UNI_CIRC = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳";
+	var UNI_PAREN = "⑴⑵⑶⑷⑸⑹⑺⑻⑼⑽⑾⑿⒀⒁⒂⒃⒄⒅⒆⒇";
+	var UNI_DOT = "⒈⒉⒊⒋⒌⒍⒎⒏⒐⒑⒒⒓⒔⒕⒖⒗⒘⒙⒚⒛";
+	var UNI_NEG = "❶❷❸❹❺❻❼❽❾";
+	var UNI_CIRC2 = "➀➁➂➃➄➅➆➇➈➉";
+	var UNI_NEG2 = "➊➋➌➍➎➏➐➑➒➓";
+	var UNI_SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+	var UNI_SUB = "₀₁₂₃₄₅₆₇₈₉";
 	// 一行的结果超过这么多字符就不显示，免得几万字的一行把页面撑坏。
 	var MAXROW = 400;
 	var KO_N10 = ["", "열", "스물", "서른", "마흔", "쉰", "예순", "일흔", "여든", "아흔"];
@@ -87,6 +99,7 @@
 		"科学计数": "en-US",
 		"百分数": "zh-CN",
 		"罗马数字": "en-US",
+		"Unicode序号": "zh-CN",
 		"二进制": "zh-CN",
 		"八进制": "zh-CN",
 		"十六进制": "zh-CN",
@@ -109,7 +122,7 @@
 			return [
 				SK.lab("数字", SK.textin("box-in", "", "例如 12345.67 或 1e9、1e-9")),
 				F.CreateDOM(t, { x: "span.num-msg.msg", name: "numMsg" }),
-				F.CreateDOM(t, { x: "p.hint", c: "小数逢十进，中数逢万进，大数自乘。小数点后依次是分、厘、毫、丝。另有韩文固有、韩文汉字、日语，以及德、法、西、葡、俄。SI 每千进一位，如 kilo、mega、zepto、yocto。正整数另给英语多边形名，如 pentagon、chiliagon、myriagon，超过 1 亿边继续按 myriad 叠乘。人民币大写精确到分。没有值的行不显示，结果超过 400 字符的行也不显示。超过一万位、大数还能读时，只列出大数和科学计数。大数可重复「无量大数」，指数最多九位。能转成有限浮点数时，另给 FP64、FP32、FP16、BF16 和 FP8（E4M3、E5M2）的十六进制与 a * 2^x。" }),
+				F.CreateDOM(t, { x: "p.hint", c: "小数逢十进，中数逢万进，大数自乘。小数点后依次是分、厘、毫、丝。另有韩文固有、韩文汉字、日语，以及德、法、西、葡、俄。SI 每千进一位，如 kilo、mega、zepto、yocto。正整数另给英语多边形名，如 pentagon、chiliagon、myriagon，超过 1 亿边继续按 myriad 叠乘。另给 Unicode 序号字符，如 Ⅰ ⅰ ① ❶ ➀。人民币大写精确到分。没有值的行不显示，结果超过 400 字符的行也不显示。超过一万位、大数还能读时，只列出大数和科学计数。大数可重复「无量大数」，指数最多九位。能转成有限浮点数时，另给 FP64、FP32、FP16、BF16 和 FP8（E4M3、E5M2）的十六进制与 a * 2^x。" }),
 				F.CreateDOM(t, { x: "div.num-list.num-list", name: "numList" })
 			];
 		},
@@ -304,6 +317,7 @@
 			["科学计数", sciform(p)],
 			["百分数", percent(p)],
 			["罗马数字", romanof(p)],
+			["Unicode序号", unicodeof(p)],
 			["英语多边形", polyof(p)],
 			["二进制", baseof(p, 2)],
 			["八进制", baseof(p, 8)],
@@ -1323,6 +1337,42 @@
 			}
 		}
 		return out;
+	}
+
+	// 用单字符的 Unicode 序号表示非负整数：罗马数字、带圈/括号/点、上标下标。
+	function unicodeof(p){
+		if (p.neg || p.fp || !p.ip || p.ip.length > 20) return "";
+		var n = parseInt(p.ip, 10);
+		var parts = [];
+		var ri = UNI_ROM_N.indexOf(n);
+		if (ri >= 0) {
+			parts.push(UNI_ROM_UP.charAt(ri));
+			parts.push(UNI_ROM_LO.charAt(ri));
+		}
+		if (n === 0) parts.push("⓪⓿");
+		else {
+			if (n <= 20) {
+				parts.push(UNI_CIRC.charAt(n - 1));
+				parts.push(UNI_PAREN.charAt(n - 1));
+				parts.push(UNI_DOT.charAt(n - 1));
+			}
+			if (n <= 9) parts.push(UNI_NEG.charAt(n - 1));
+			if (n <= 10) {
+				parts.push(UNI_CIRC2.charAt(n - 1));
+				parts.push(UNI_NEG2.charAt(n - 1));
+			}
+		}
+		var sup = "";
+		var sub = "";
+		var i;
+		for (i = 0; i < p.ip.length; i++) {
+			var d = p.ip.charCodeAt(i) - 48;
+			sup += UNI_SUP.charAt(d);
+			sub += UNI_SUB.charAt(d);
+		}
+		parts.push(sup);
+		parts.push(sub);
+		return parts.join(" ");
 	}
 
 	function baseof(p, radix){
