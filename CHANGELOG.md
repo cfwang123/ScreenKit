@@ -81,6 +81,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Japanese conjugation: でござる and the other classical copulas take の after verbs and i-adjectives (食べるのでござる), and でござる is no longer listed twice
 - Japanese i-adjectives: kanji headwords now get the emphatic forms too, by looking the kana reading up in the dictionary (高い -> たっか)
 - Don't auto-OCR the last screenshot when the tray icon restores the main window
+- Morse code: fixed dashes not sounding during playback by holding the tone at full level instead of dropping to a low sustain
 
 ### 中文
 
@@ -109,6 +110,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 日语词形变化：でござる 等断定旧说法在动词、い形容词后要接「の」（食べるのでござる），且 でござる 不再重复列两行
 - 日语词形变化：汉字词条也出强调形，读音改为查词典取得（高い → たっか）
 - 点托盘图标弹出主界面时不再自动识别上次截图图片
+- 摩斯码：修复播放时长音不响，改为保持满幅而不再落到过低的 sustain
 
 ## v1.0.42 (2026-11-25)
 

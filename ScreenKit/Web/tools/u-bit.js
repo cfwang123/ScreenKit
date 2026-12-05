@@ -1404,6 +1404,7 @@ var playgen = 0;
 		var g;
 		var o;
 		var rel;
+		var a;
 		if (!c || !(dur > 0)) return -1;
 		spec = inst();
 		// 噪声鼓当音色时用方波代替，否则听不出点划
@@ -1412,7 +1413,13 @@ var playgen = 0;
 		f = freq(midi);
 		if (spec.oct) f *= Math.pow(2, spec.oct);
 		rel = Math.min(0.025, dur / 3);
-		g = envgain(c, spec, t0, 0.22);
+		a = Math.min(0.006, dur / 4);
+		// 点划不走 envgain 的 sustain：噪声鼓换成方波后 s 极低，长音后半截没声；
+		// 短音的收尾早于 ramp 结束又会被拉回 sustain。这里 attack 后保持满幅直到收尾。
+		g = c.createGain();
+		g.gain.setValueAtTime(0.0001, t0);
+		g.gain.exponentialRampToValueAtTime(0.22, t0 + a);
+		g.gain.setValueAtTime(0.22, t0 + dur - rel);
 		g.gain.setTargetAtTime(0.0001, t0 + dur - rel, rel / 3);
 		g.connect(master);
 		o = makeosc(c, spec, f);
