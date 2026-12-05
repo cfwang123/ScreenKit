@@ -359,7 +359,7 @@ public sealed class OcrOptions {
 	public bool StartHidden = false;
 	/// <summary>开发者配置：保留 web/tools 里合并前的工具脚本。发布包不带 config.toml，按 false 处理。</summary>
 	public bool Dev = false;
-	/// <summary>功能模块是否启用。与对应 Tab 开关一起由「功能开关」写入。关闭后隐藏页面，停用热键、托盘和 HTTP，并释放已加载模型。</summary>
+	/// <summary>功能模块是否启用。与对应 Tab 开关一起由「功能开关」写入。关闭后隐藏页面，停用热键、托盘并释放已加载模型；HTTP 接口由 web/接口 的模块开关单独控制。</summary>
 	public bool ModOcr = true;
 	public bool ModTts = true;
 	public bool ModAsr = true;

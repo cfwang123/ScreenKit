@@ -841,7 +841,7 @@ static class AppConfig {
 		sb.AppendLine($"start_hidden = {(o.StartHidden ? "true" : "false")}");
 		sb.AppendLine("# 开发者配置：true 时保留 web/tools 里合并前的工具脚本。发布包不带 config.toml，按 false 处理");
 		sb.AppendLine($"dev = {(o.Dev ? "true" : "false")}");
-		sb.AppendLine($"# 功能开关。false 隐藏页面并停用热键、托盘和对应 HTTP；默认 true");
+		sb.AppendLine($"# 功能开关。false 隐藏页面并停用热键、托盘；HTTP 接口由 [http] 下各 http_* 单独控制；默认 true");
 		sb.AppendLine($"mod_ocr = {(o.ModOcr ? "true" : "false")}");
 		sb.AppendLine($"mod_tts = {(o.ModTts ? "true" : "false")}");
 		sb.AppendLine($"mod_asr = {(o.ModAsr ? "true" : "false")}");

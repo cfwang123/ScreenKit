@@ -247,7 +247,7 @@ sealed partial class HttpOcrServer : IDisposable {
 			}
 
 			if (path is "/api/ocr/engines" or "/api/ocr/engines/") {
-				if (!apiok(ctx, optNow.HttpOcr && optNow.ModOcr)) return;
+				if (!apiok(ctx, optNow.HttpOcr)) return;
 				if (!isget(req)) {
 					writejson(ctx, 405, err(805, "ocr/engines 仅支持 GET"));
 					return;
@@ -257,7 +257,7 @@ sealed partial class HttpOcrServer : IDisposable {
 			}
 
 			if (path is "/api/ocr/models" or "/api/ocr/models/") {
-				if (!apiok(ctx, optNow.HttpOcr && optNow.ModOcr)) return;
+				if (!apiok(ctx, optNow.HttpOcr)) return;
 				if (!isget(req)) {
 					writejson(ctx, 405, err(805, "ocr/models 仅支持 GET"));
 					return;
@@ -267,7 +267,7 @@ sealed partial class HttpOcrServer : IDisposable {
 			}
 
 			if (path is "/api/ocr/get_options" or "/api/ocr/get_options/") {
-				if (!apiok(ctx, optNow.HttpOcr && optNow.ModOcr)) return;
+				if (!apiok(ctx, optNow.HttpOcr)) return;
 				if (!isget(req)) {
 					writejson(ctx, 405, err(805, "get_options 仅支持 GET"));
 					return;
@@ -277,7 +277,7 @@ sealed partial class HttpOcrServer : IDisposable {
 			}
 
 			if (path is "/api/ocr" or "/api/ocr/") {
-				if (!apiok(ctx, optNow.HttpOcr && optNow.ModOcr)) return;
+				if (!apiok(ctx, optNow.HttpOcr)) return;
 				if (!ispost(req)) {
 					writejson(ctx, 405, err(805, "ocr 仅支持 POST"));
 					return;
@@ -287,7 +287,7 @@ sealed partial class HttpOcrServer : IDisposable {
 			}
 
 			if (path is "/api/qr" or "/api/qrcode" or "/api/barcode" or "/api/barcodes") {
-				if (!apiok(ctx, optNow.HttpOcr && optNow.ModOcr)) return;
+				if (!apiok(ctx, optNow.HttpOcr)) return;
 				if (!ispost(req)) {
 					writejson(ctx, 405, err(805, "qr 仅支持 POST"));
 					return;
@@ -536,7 +536,7 @@ sealed partial class HttpOcrServer : IDisposable {
 			}
 
 			if (path is "/api/asr/engines") {
-				if (!apiok(ctx, optNow.HttpAsr && optNow.ModAsr)) return;
+				if (!apiok(ctx, optNow.HttpAsr)) return;
 				if (!isget(req)) {
 					writejson(ctx, 405, err(805, "asr/engines 仅支持 GET"));
 					return;
@@ -546,7 +546,7 @@ sealed partial class HttpOcrServer : IDisposable {
 			}
 
 			if (path is "/api/asr/models") {
-				if (!apiok(ctx, optNow.HttpAsr && optNow.ModAsr)) return;
+				if (!apiok(ctx, optNow.HttpAsr)) return;
 				if (!isget(req)) {
 					writejson(ctx, 405, err(805, "asr/models 仅支持 GET"));
 					return;
@@ -556,7 +556,7 @@ sealed partial class HttpOcrServer : IDisposable {
 			}
 
 			if (path is "/api/asr") {
-				if (!apiok(ctx, optNow.HttpAsr && optNow.ModAsr)) return;
+				if (!apiok(ctx, optNow.HttpAsr)) return;
 				if (!ispost(req)) {
 					writejson(ctx, 405, err(805, "asr 仅支持 POST"));
 					return;
@@ -566,7 +566,7 @@ sealed partial class HttpOcrServer : IDisposable {
 			}
 
 			if (path is "/api/tts/engines") {
-				if (!apiok(ctx, optNow.HttpTts && optNow.ModTts)) return;
+				if (!apiok(ctx, optNow.HttpTts)) return;
 				if (!isget(req)) {
 					writejson(ctx, 405, err(805, "tts/engines 仅支持 GET"));
 					return;
@@ -576,7 +576,7 @@ sealed partial class HttpOcrServer : IDisposable {
 			}
 
 			if (path is "/api/tts/models") {
-				if (!apiok(ctx, optNow.HttpTts && optNow.ModTts)) return;
+				if (!apiok(ctx, optNow.HttpTts)) return;
 				if (!isget(req)) {
 					writejson(ctx, 405, err(805, "tts/models 仅支持 GET"));
 					return;
@@ -586,7 +586,7 @@ sealed partial class HttpOcrServer : IDisposable {
 			}
 
 			if (path is "/api/tts/sink") {
-				if (!apiok(ctx, optNow.HttpTts && optNow.ModTts)) return;
+				if (!apiok(ctx, optNow.HttpTts)) return;
 				if (!ispost(req)) {
 					writejson(ctx, 405, err(805, "tts/sink 仅支持 POST"));
 					return;
@@ -596,7 +596,7 @@ sealed partial class HttpOcrServer : IDisposable {
 			}
 
 			if (path is "/api/tts/devices") {
-				if (!apiok(ctx, optNow.HttpTts && optNow.ModTts)) return;
+				if (!apiok(ctx, optNow.HttpTts)) return;
 				if (!isget(req)) {
 					writejson(ctx, 405, err(805, "tts/devices 仅支持 GET"));
 					return;
@@ -606,7 +606,7 @@ sealed partial class HttpOcrServer : IDisposable {
 			}
 
 			if (path is "/api/tts/speak") {
-				if (!apiok(ctx, optNow.HttpTts && optNow.ModTts)) return;
+				if (!apiok(ctx, optNow.HttpTts)) return;
 				// 本机播放，局域网来的请求不接。
 				if (!fromlocal(ctx)) {
 					writejson(ctx, 403, err(403, "tts/speak 只允许本机调用"));
@@ -621,7 +621,7 @@ sealed partial class HttpOcrServer : IDisposable {
 			}
 
 			if (path is "/api/tts") {
-				if (!apiok(ctx, optNow.HttpTts && optNow.ModTts)) return;
+				if (!apiok(ctx, optNow.HttpTts)) return;
 				if (!ispost(req)) {
 					writejson(ctx, 405, err(805, "tts 仅支持 POST"));
 					return;
@@ -631,7 +631,7 @@ sealed partial class HttpOcrServer : IDisposable {
 			}
 
 			if (path is "/api/itn") {
-				if (!apiok(ctx, optNow.HttpAsr && optNow.ModAsr)) return;
+				if (!apiok(ctx, optNow.HttpAsr)) return;
 				if (!ispost(req)) {
 					writejson(ctx, 405, err(805, "itn 仅支持 POST"));
 					return;
@@ -641,7 +641,7 @@ sealed partial class HttpOcrServer : IDisposable {
 			}
 
 			if (path is "/api/translate/engines") {
-				if (!apiok(ctx, optNow.HttpTranslate && optNow.ModTranslate)) return;
+				if (!apiok(ctx, optNow.HttpTranslate)) return;
 				if (!isget(req)) {
 					writejson(ctx, 405, err(805, "translate/engines 仅支持 GET"));
 					return;
@@ -651,7 +651,7 @@ sealed partial class HttpOcrServer : IDisposable {
 			}
 
 			if (path is "/api/translate/models") {
-				if (!apiok(ctx, optNow.HttpTranslate && optNow.ModTranslate)) return;
+				if (!apiok(ctx, optNow.HttpTranslate)) return;
 				if (!isget(req)) {
 					writejson(ctx, 405, err(805, "translate/models 仅支持 GET"));
 					return;
@@ -661,7 +661,7 @@ sealed partial class HttpOcrServer : IDisposable {
 			}
 
 			if (path is "/api/translate/langs") {
-				if (!apiok(ctx, optNow.HttpTranslate && optNow.ModTranslate)) return;
+				if (!apiok(ctx, optNow.HttpTranslate)) return;
 				if (!isget(req)) {
 					writejson(ctx, 405, err(805, "translate/langs 仅支持 GET"));
 					return;
@@ -671,7 +671,7 @@ sealed partial class HttpOcrServer : IDisposable {
 			}
 
 			if (path is "/api/translate" or "/api/translate/batch") {
-				if (!apiok(ctx, optNow.HttpTranslate && optNow.ModTranslate)) return;
+				if (!apiok(ctx, optNow.HttpTranslate)) return;
 				if (!ispost(req)) {
 					writejson(ctx, 405, err(805, "translate 仅支持 POST"));
 					return;
@@ -681,7 +681,7 @@ sealed partial class HttpOcrServer : IDisposable {
 			}
 
 			if (path is "/api/chat") {
-				if (!apiok(ctx, optNow.HttpChat && optNow.ModChat)) return;
+				if (!apiok(ctx, optNow.HttpChat)) return;
 				if (!ispost(req)) {
 					writejson(ctx, 405, err(805, "chat 仅支持 POST"));
 					return;
@@ -691,7 +691,7 @@ sealed partial class HttpOcrServer : IDisposable {
 			}
 
 			if (path is "/api/face/models") {
-				if (!apiok(ctx, optNow.HttpFace && optNow.ModFace)) return;
+				if (!apiok(ctx, optNow.HttpFace)) return;
 				if (!isget(req)) {
 					writejson(ctx, 405, err(805, "face/models 仅支持 GET"));
 					return;
@@ -701,7 +701,7 @@ sealed partial class HttpOcrServer : IDisposable {
 			}
 
 			if (path is "/api/face" or "/api/face/compare" or "/api/face/extract") {
-				if (!apiok(ctx, optNow.HttpFace && optNow.ModFace)) return;
+				if (!apiok(ctx, optNow.HttpFace)) return;
 				if (!ispost(req)) {
 					writejson(ctx, 405, err(805, "face 仅支持 POST"));
 					return;
@@ -2535,7 +2535,7 @@ sealed partial class HttpOcrServer : IDisposable {
 
 	static bool apiok(SockCtx ctx, bool on) {
 		if (on) return true;
-		writejson(ctx, 200, err(810, "该接口未启用（参数设置 → 常规 → 功能开关，或 web/接口）"));
+		writejson(ctx, 200, err(810, "该接口未启用（参数设置 → web/接口 → 接口模块）"));
 		return false;
 	}
 
@@ -2549,37 +2549,37 @@ sealed partial class HttpOcrServer : IDisposable {
 
 	static JSONF apilist(OcrOptions o) {
 		var a = JSONF.newArray("GET  /  本机工具页", "GET  /dict  词典页（新窗口）", "GET  /reader  小说阅读器页（新窗口）", "GET  /chrome  Chrome 模型页", "GET  /api/dict  ?q=&dict=&limit=  汉语/英语/日语/韩语", "GET  /api/dict/entry  ?id=", "GET  /api/dict/speak  ?text=&lang=  WAV；该语言用 Chrome 时仅本机", "GET  /api/dict/export  ?q=&dict=&fmt=txt|csv|html|md", "GET  /api/reader/list  小说阅读器：web/up/reader 下的 txt、md", "GET  /api/reader/file  ?name=&enc=  读一篇的正文", "POST /api/reader/upload  ?name=&overwrite=1  正文就是文件字节", "POST /api/reader/rename  JSON{from,to} · /api/reader/delete JSON{name}", "POST /api/reader/stop  停止 Chrome 朗读", "GET  /sk/tools.css · /sk/tools.js · /sk/L.js · /sk/catalog.js · /sk/fa.css · /sk/fa-solid-900.woff2 · /sk/emoji.woff2 · /sk/viewer.min.css · /sk/viewer.min.js", "GET/POST /api/text  文本。GET ?text=&op= 或 POST JSON{text,op}", "GET/POST /api/fake  测试数据。GET 看 Bogus 是否安装，已安装时带语言和分类；GET/POST locale&kind&n 生成", "GET/POST /api/fx  货币。GET ?amount=&from=&to= 或 POST JSON{amount,from,to}。中国银行中间价，缓存 10 分钟", "GET/POST /api/ipcity  IP 城市。GET ?ip= 或 POST JSON{ip}。ip 为空时查本机出口", "GET/POST /api/mac  MAC 厂家。GET ?mac= 或 POST JSON{mac}", "GET/POST /api/usb  USB ID。GET ?vid=&pid= 或 POST JSON{vid,pid}。返回厂家、产品、型号和接口", "GET/POST /api/enc  单码位代码页。GET ?cp= 或 POST JSON{cp}，放不下的编码为空", "GET  /api/fonts  本机已安装字体", "GET/POST /api/qrmake  生成二维码/条码。JSON{text,format?,encoding?}", "POST /api/qrscan  识别二维码/条码。JSON{base64} 或 multipart", "GET  /api/status", "GET/POST /api/toast  底部 Toast。GET ?text= 或 POST JSON{text,ms?}", "GET/POST /api/zhconv  简繁。GET ?text=&to=trad|simp 或 POST JSON{text,to?}", "GET/POST /api/pinyin  中文转拼音。不带 text 时返回是否已安装 NPinyin；有 text 时同时返回 pinyin 和 py", "GET/POST /api/md  Markdown 转网页。POST JSON{text|base64,title?,theme?}，返回 data.html 和 data.bg", "POST /api/docview  ?name=a.docx|a.pdf|a.md  请求体是文件字节，返回 data.html；GET /api/docasset  ?id=&f=  取转换出的页面和图片", "GET/POST /api/calendar  历法。GET ?date=yyyy-MM-dd&cal=lunar 或 POST JSON{date?,cal?}", "GET/POST /api/jpyomi  日文注音。GET ?text=&mono= 或 POST JSON{text,mono?}", "GET/POST /api/cast/stop  立即关闭投屏画面", "WebSocket /chat  工具页聊天室", "POST /chat/file  聊天室上传。multipart 字段 file，kind=image|file。图片和文件写入程序目录 tmp/chat-*，启动时删除", "GET  /chat/file/{id}  下载聊天室里的图片或文件");
-		if (o.HttpOcr && o.ModOcr) {
+		if (o.HttpOcr) {
 			a.Add("GET  /api/ocr/engines  只列识别引擎和各自的模型数量");
 			a.Add("GET  /api/ocr/models  ?engine=winocr|onnx 按引擎列模型包");
 			a.Add("GET  /api/ocr/get_options");
 			a.Add("POST /api/ocr   JSON{base64,options} 或 multipart");
 			a.Add("POST /api/qr · /api/qrcode  JSON{base64|path} 或 multipart 条码/二维码");
 		}
-		if (o.HttpAsr && o.ModAsr) {
+		if (o.HttpAsr) {
 			a.Add("GET  /api/asr/engines  只列识别引擎和各自的模型数量");
 			a.Add("GET  /api/asr/models  ?engine=sherpa|winrt 按引擎列模型");
 			a.Add("POST /api/asr   JSON{base64|path, model?, lang?, itn?, postprocess?}");
 			a.Add("POST /api/itn   JSON{text}  WeText+规则后处理");
 		}
-		if (o.HttpTts && o.ModTts) {
+		if (o.HttpTts) {
 			a.Add("GET  /api/tts/engines");
 			a.Add("GET  /api/tts/models  ?engine=&refresh=");
 			a.Add("GET  /api/tts/devices");
 			a.Add("POST /api/tts   JSON{text, engine?, model?, voice?, speaker_id?, speed?, volume?}  不给 engine/voice/model 时按词典发音配置");
 			a.Add("POST /api/tts/speak  JSON{text, devices?, play=queue|now, engine?, voice?}  仅本机");
 		}
-		if (o.HttpTranslate && o.ModTranslate) {
+		if (o.HttpTranslate) {
 			a.Add("GET  /api/translate/engines  只列翻译引擎和模型数量");
 			a.Add("GET  /api/translate/models  ?engine=auto|onnx|chrome|llm 按引擎列模型");
 			a.Add("GET  /api/translate/langs");
 			a.Add("POST /api/translate  JSON{items[],src?,dst?}  LLM；未配置时用本地模型");
 		}
-		if (o.HttpChat && o.ModChat)
+		if (o.HttpChat)
 			a.Add("POST /api/chat  JSON{text|base64|path, messages?, tts?, agent?, llm?}  LLM对话");
 		if (o.HttpRtsp)
 			a.Add("WebSocket /rtsp?rtsp=  转发一路 RTSP。只收 H.264。相同地址只拉一路，浏览器用 WebCodecs 播放");
-		if (o.HttpFace && o.ModFace) {
+		if (o.HttpFace) {
 			a.Add("GET  /api/face/models");
 			a.Add("POST /api/face  JSON{base64|base64_b|path} 或 multipart 人脸检测/比对");
 		}

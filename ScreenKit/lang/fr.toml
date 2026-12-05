@@ -1314,7 +1314,7 @@ set.chrome.hint = "Chrome local pour la synthèse et la traduction. Vide : reche
 set.http.mod = "Modules API"
 set.http.mod.hint = "Désactiver un module fait répondre « désactivé » pour ce chemin. Le commutateur principal ci-dessus coupe toutes les API."
 set.tabs.visible = "Fonctions"
-set.tabs.visible.hint = "Désactivée, la page disparaît, la fonction s'arrête (raccourcis, zone de notification et ses routes HTTP) et les modèles chargés sont libérés. Le journal LLM ne fait que masquer la page. La page HTTP ne masque que l'entrée ; le service reste dans Paramètres → API. La synchro de fichiers et la diffusion d'écran arrêtent aussi ces services."
+set.tabs.visible.hint = "Désactivée, la page disparaît, les raccourcis et la zone de notification sont désactivés et les modèles chargés sont libérés ; les routes HTTP restent disponibles et sont contrôlées séparément par les cases de Paramètres → API. Le journal LLM ne fait que masquer la page. La page HTTP ne masque que son entrée. La synchro de fichiers et la diffusion d'écran arrêtent aussi ces services."
 set.update = "Intervalle de mise à jour automatique"
 set.update.unit = "jours"
 set.update.hint = "0 = désactivé. Au démarrage seulement : si ce nombre de jours s'est écoulé depuis la dernière vérification, interroger GitHub Releases. Aide → Rechercher les mises à jour fonctionne toujours."

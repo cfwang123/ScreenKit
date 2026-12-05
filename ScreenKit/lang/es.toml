@@ -1314,7 +1314,7 @@ set.chrome.hint = "Chrome local para voz y traducción. Vacío: buscar solo. 0 s
 set.http.mod = "Módulos de API"
 set.http.mod.hint = "Al desactivar uno, esa ruta responde como deshabilitada. El interruptor principal de arriba apaga todas las API."
 set.tabs.visible = "Funciones"
-set.tabs.visible.hint = "Al desactivar se oculta la página, se apaga la función (atajos, bandeja y sus rutas HTTP) y se liberan los modelos cargados. El registro LLM solo oculta la página. La página HTTP solo oculta la entrada; el servicio sigue en Ajustes → API. La sincronización de archivos y la emisión de pantalla también detienen esos servicios."
+set.tabs.visible.hint = "Al desactivar se oculta la página, se apagan los atajos y la bandeja y se liberan los modelos cargados; las rutas HTTP siguen disponibles y se controlan por separado con las casillas de Ajustes → API. El registro LLM solo oculta la página. La página HTTP solo oculta la entrada. La sincronización de archivos y la emisión de pantalla también detienen esos servicios."
 set.update = "Intervalo de actualización automática"
 set.update.unit = "días"
 set.update.hint = "0 = desactivado. Solo al iniciar: si pasaron estos días desde la última comprobación, consulta GitHub Releases. Ayuda → Buscar actualizaciones siempre funciona."

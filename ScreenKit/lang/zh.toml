@@ -1343,7 +1343,7 @@ set.chrome.hint = "朗读和翻译用的本机 Chrome。留空则自动查找。
 set.http.mod = "接口模块"
 set.http.mod.hint = "关闭后该路径返回未启用。总开关关闭时这些接口都不可用。"
 set.tabs.visible = "功能开关"
-set.tabs.visible.hint = "关闭后隐藏该页，停用功能（热键、托盘和对应 HTTP），并释放已加载的模型。LLM 日志只隐藏页面。HTTP 接口页只隐藏入口，服务仍由 web/接口 控制。文件同步和投屏关闭后同时停用服务。"
+set.tabs.visible.hint = "关闭后隐藏该页，停用热键和托盘，并释放已加载的模型；HTTP 接口不受影响，由 web/接口 的模块开关单独控制。LLM 日志只隐藏页面。HTTP 接口页只隐藏入口。文件同步和投屏关闭后同时停用服务。"
 set.update = "自动更新间隔"
 set.update.unit = "天"
 set.update.hint = "0=不自动检查。仅在启动时判断：超过该天数未检查则查询 GitHub Releases。帮助 → 检查更新随时可用。"
