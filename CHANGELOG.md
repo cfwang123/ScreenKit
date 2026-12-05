@@ -66,6 +66,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Japanese conjugation: the causative-passive row also shows the negative (食べさせられない), like the potential, passive and causative rows
 - Number conversion: added a Unicode ordinal row with Roman numeral, circled, parenthesized, dotted and superscript/subscript characters
 - Unicode chart: added a wide view showing each character with its Chinese and English name; search results now group all matches by Unicode block
+- JSON/XML/YAML viewer: added a Sample button that loads an example for the selected format
 
 #### Changed
 
@@ -98,6 +99,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 日语词形变化：使役受身一格也列出否定形（食べさせられない），与可能、受身、使役一致
 - 数字转换：新增 Unicode 序号行，含罗马数字、带圈、带括号、带点及上下标字符
 - Unicode 码表：新增宽表视图，逐字显示中英文名；搜索结果按分类分组显示全部匹配
+- JSON/XML/YAML 查看器：新增「示例」按钮，按当前格式载入示例
 
 #### 变更
 

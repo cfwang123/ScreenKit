@@ -8,6 +8,63 @@
 	var INL_HEAD = 4; //超过时只留前几项
 	var INL_LEN = 80; //内联摘要的最大长度
 	var INL_STR = 24; //内联字符串最多保留的字符数
+	var SAMPLES = {
+		json: [
+			'{',
+			'  "name": "示例项目",',
+			'  "version": 1.2,',
+			'  "enabled": true,',
+			'  "owner": null,',
+			'  "tags": ["demo", "json", "viewer"],',
+			'  "server": {',
+			'    "host": "127.0.0.1",',
+			'    "port": 8080,',
+			'    "tls": false',
+			'  },',
+			'  "items": [',
+			'    { "id": 1, "title": "第一项", "done": false },',
+			'    { "id": 2, "title": "第二项", "done": true },',
+			'    { "id": 3, "title": "第三项", "done": false }',
+			'  ]',
+			'}'
+		].join("\n"),
+		xml: [
+			'<?xml version="1.0" encoding="UTF-8"?>',
+			'<catalog id="demo">',
+			'  <book isbn="978-0-000-00000-0">',
+			'    <title>示例书名</title>',
+			'    <author>作者</author>',
+			'    <price currency="CNY">39.90</price>',
+			'  </book>',
+			'  <book isbn="978-1-111-11111-1">',
+			'    <title>另一本书</title>',
+			'    <author>另一位作者</author>',
+			'    <price currency="USD">12.50</price>',
+			'  </book>',
+			'</catalog>'
+		].join("\n"),
+		yaml: [
+			'name: 示例项目',
+			'version: 1.2',
+			'enabled: true',
+			'owner: null',
+			'tags: [demo, yaml, viewer]',
+			'server:',
+			'  host: 127.0.0.1',
+			'  port: 8080',
+			'  tls: false',
+			'items:',
+			'  - id: 1',
+			'    title: 第一项',
+			'    done: false',
+			'  - id: 2',
+			'    title: 第二项',
+			'    done: true',
+			'  - id: 3',
+			'    title: 第三项',
+			'    done: false'
+		].join("\n")
+	};
 
 	SK.regutil("u-json", {
 		title: "JSON / XML / YAML 查看器",
@@ -47,6 +104,7 @@
 					"data-kph": "web.json.findph", placeholder: tr("web.json.findph", "过滤键或值") },
 				{ x: "button", name: "jvAll", type: "button", "data-k": "web.json.expand", c: tr("web.json.expand", "展开全部"), onclick: function(){ expandall(); } },
 				{ x: "button", name: "jvNone", type: "button", "data-k": "web.json.collapse", c: tr("web.json.collapse", "折叠全部"), onclick: function(){ collapseall(); } },
+				{ x: "button", name: "jvSample", type: "button", "data-k": "web.json.sample", c: tr("web.json.sample", "示例"), onclick: function(){ loadsample(); } },
 				{ x: "button", name: "jvPick", type: "button", "data-k": "web.json.pick", c: tr("web.json.pick", "选择文件"), onclick: function(){ pickfile(); } },
 				{ x: "button", name: "jvClear", type: "button", "data-k": "web.json.clear", c: tr("web.json.clear", "清空"), onclick: function(){ clearall(); } },
 				{ x: "input#jv-file", name: "jvFile", type: "file", hidden: true,
@@ -90,6 +148,18 @@
 	function pickfile(){
 		var f = page && page.doms.jvFile;
 		if (f) f.click();
+	}
+
+	// 按当前格式放一份示例；自动识别时跟着输入框里的文本走，空输入框用 JSON。
+	function loadsample(){
+		if (!page) return;
+		var fmt = page.doms.jvFmt.value || "auto";
+		if (fmt === "auto") {
+			var text = page.doms.jvIn.value || "";
+			fmt = text.trim() ? sniff(text) : "json";
+		}
+		page.doms.jvIn.value = SAMPLES[fmt] || SAMPLES.json;
+		schedule();
 	}
 
 	function pickread(input){
