@@ -256,15 +256,19 @@
 		for (i = 0; i < cps.length; i++) {
 			var cp = cps[i];
 			var glyph = uniglyph(cp);
-			var sym = unisym(cp);
-			var zh = sym ? sym[1] : "U+" + unihex(cp);
-			var en = sym ? sym[2] : unikind(cp);
 			var cls = "emjcell";
 			if (glyph.empty) cls += " gap";
 			if (cp === focus) cls += " on";
+			if (glyph.empty) {
+				html.push('<button type="button" class="' + cls + '" data-cp="' + cp + '" title="U+' + unihex(cp) + '"></button>');
+				continue;
+			}
+			var sym = unisym(cp);
+			var zh = sym ? sym[1] : "U+" + unihex(cp);
+			var en = sym ? sym[2] : unikind(cp);
 			html.push('<button type="button" class="' + cls + '" data-cp="' + cp + '" title="'
 				+ unihtml("U+" + unihex(cp) + " " + zh + " / " + en) + '">'
-				+ '<span class="emjg">' + (glyph.t || unihex(cp)) + '</span>'
+				+ '<span class="emjg">' + glyph.t + '</span>'
 				+ '<span class="emjn"><b>' + unihtml(zh) + '</b><small>' + unihtml(en) + '</small></span></button>');
 		}
 		html.push('</div>');

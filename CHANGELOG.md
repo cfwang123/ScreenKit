@@ -83,6 +83,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Japanese i-adjectives: kanji headwords now get the emphatic forms too, by looking the kana reading up in the dictionary (高い -> たっか)
 - Don't auto-OCR the last screenshot when the tray icon restores the main window
 - Morse code: fixed dashes not sounding during playback by holding the tone at full level instead of dropping to a low sustain
+- Unicode chart wide view: unassigned code points no longer show a placeholder glyph and name in their cells
 
 ### 中文
 
@@ -113,6 +114,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 日语词形变化：汉字词条也出强调形，读音改为查词典取得（高い → たっか）
 - 点托盘图标弹出主界面时不再自动识别上次截图图片
 - 摩斯码：修复播放时长音不响，改为保持满幅而不再落到过低的 sustain
+- Unicode 码表宽表：未分配码位不再在格子里显示占位字符和说明
 
 ## v1.0.42 (2026-11-25)
 
