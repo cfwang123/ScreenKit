@@ -1,5 +1,6 @@
 (function(){
 	var page = null;
+	var uniView = "c";
 	var uniSlices = null;
 	var uniPage = {};
 	var uniPend = {};
@@ -23,6 +24,10 @@
 				F.CreateDOM(t, { x: "div.uquery", c: [
 					{ x: "input.u-q", name: "uQ", type: "text", "data-kph": "web.uni.ph", placeholder: SK.t("web.uni.ph") || "字、U+4E00、十进制或名称" },
 					{ x: "select.u-font.ufont", name: "uFont", title: "字体" },
+					{ x: "select.u-view.uview", name: "uView", title: "视图", c: [
+						{ x: "option", value: "c", c: "紧凑" },
+						{ x: "option", value: "w", c: "宽表" }
+					] },
 					{ x: "span.u-msg.msg", name: "uMsg" }
 				] }),
 				F.CreateDOM(t, { x: "p.hint", "data-k": "web.uni.hint", c: "点一下选中并复制。左边每个分组写出字数和起止码。最右边是大字、码位、中英文名，以及 GBK 等编码。输入名称也能查，例如 arrow、箭头、黑桃。" }),
@@ -44,6 +49,13 @@
 			SK.onchartfont = unirefont;
 			unibuild();
 			SK.chartfont("u-font");
+			if (page.doms.uView) {
+				page.doms.uView.value = uniView;
+				page.doms.uView.onchange = function(){
+					uniView = this.value;
+					uniredraw();
+				};
+			}
 		},
 		hideGo: true,
 		live: false,
@@ -207,6 +219,58 @@
 		unishow(uniAt, uniCp);
 	}
 
+	function uniredraw(){
+		if (uniAt < 0) {
+			if (uniHit) unihits(uniHit);
+			else unishow(uniGroup, -1);
+		}
+		else unishow(uniAt, uniCp);
+	}
+
+	function ugridcls(){
+		return uniView === "w" ? "ugrid emjgrid uwide" : "ugrid";
+	}
+
+	function ugridhtml(cps, focus){
+		return uniView === "w" ? uwidehtml(cps, focus) : ucompacthtml(cps, focus);
+	}
+
+	function ucompacthtml(cps, focus){
+		var html = [];
+		var i;
+		for (i = 0; i < cps.length; i++) {
+			var cp = cps[i];
+			var glyph = uniglyph(cp);
+			var cls = glyph.ctrl ? "ctrl" : (glyph.empty ? "gap" : (glyph.alt ? "alt" : ""));
+			if (cp === focus) cls = cls ? cls + " on" : "on";
+			html.push('<button type="button" data-cp="' + cp + '" title="U+' + unihex(cp) + '"'
+				+ (cls ? ' class="' + cls + '"' : '') + '>' + glyph.t + '</button>');
+		}
+		return html.join("");
+	}
+
+	// 宽表：字符加中英文名；没有名字数据的码位退回码位和字符类型。
+	function uwidehtml(cps, focus){
+		var html = ['<div class="emjrow">'];
+		var i;
+		for (i = 0; i < cps.length; i++) {
+			var cp = cps[i];
+			var glyph = uniglyph(cp);
+			var sym = unisym(cp);
+			var zh = sym ? sym[1] : "U+" + unihex(cp);
+			var en = sym ? sym[2] : unikind(cp);
+			var cls = "emjcell";
+			if (glyph.empty) cls += " gap";
+			if (cp === focus) cls += " on";
+			html.push('<button type="button" class="' + cls + '" data-cp="' + cp + '" title="'
+				+ unihtml("U+" + unihex(cp) + " " + zh + " / " + en) + '">'
+				+ '<span class="emjg">' + (glyph.t || unihex(cp)) + '</span>'
+				+ '<span class="emjn"><b>' + unihtml(zh) + '</b><small>' + unihtml(en) + '</small></span></button>');
+		}
+		html.push('</div>');
+		return html.join("");
+	}
+
 	function uniface(){
 		var face = SK.chartface ? SK.chartface() : "";
 		return face ? face + "," + UNIFACE : UNIFACE;
@@ -231,43 +295,47 @@
 		if (groups[index]) F.into(groups[index], { block: "nearest" });
 		var pick = focus >= g[1] && focus <= g[2] ? focus : g[1];
 		uniCp = pick;
-		var html = [];
+		var cps = [];
 		var cp;
-		for (cp = g[1]; cp <= g[2]; cp++) {
-			var glyph = uniglyph(cp);
-			var cls = glyph.ctrl ? "ctrl" : (glyph.empty ? "gap" : (glyph.alt ? "alt" : ""));
-			html.push('<button type="button" data-cp="' + cp + '" title="U+' + unihex(cp) + '"'
-				+ (cls ? ' class="' + cls + '"' : '') + '>'
-				+ glyph.t + '</button>');
-		}
-		page.doms.uGrid.innerHTML = html.join("");
+		for (cp = g[1]; cp <= g[2]; cp++) cps.push(cp);
+		page.doms.uGrid.className = ugridcls();
+		page.doms.uGrid.innerHTML = ugridhtml(cps, focus >= g[1] && focus <= g[2] ? focus : -1);
 		var on = F.q('[data-cp="' + pick + '"]', page.doms.uGrid);
-		if (on) {
-			on.className = (on.className ? on.className + " " : "") + "on";
-			if (focus >= g[1] && focus <= g[2]) F.into(on, { block: "center" });
-		}
+		if (on && focus >= g[1] && focus <= g[2]) F.into(on, { block: "center" });
 		unipreview(pick);
 	}
 
-	// 搜索结果显示在原来的网格位置；左边分组高亮到第一个结果所在的分组。
+	// 搜索结果显示在原来的网格位置，按分类分组；左边分组高亮到第一个结果所在的分组。
 	function unihits(hits){
 		uniAt = -1;
 		uniHit = hits;
 		uniGroup = unifind(hits[0]);
 		var groups = F.qa(".u-groups button");
-		var html = [];
-		var i, cp, glyph, cls;
+		var i;
 		for (i = 0; i < groups.length; i++) groups[i].className = i === uniGroup ? "on" : "";
 		if (groups[uniGroup]) F.into(groups[uniGroup], { block: "nearest" });
+		var bycat = {};
+		var order = [];
+		var j, bi, key;
 		for (i = 0; i < hits.length; i++) {
-			cp = hits[i];
-			glyph = uniglyph(cp);
-			cls = glyph.ctrl ? "ctrl" : (glyph.empty ? "gap" : (glyph.alt ? "alt" : ""));
-			if (i === 0) cls = cls ? cls + " on" : "on";
-			html.push('<button type="button" data-cp="' + cp + '" title="U+' + unihex(cp) + '"'
-				+ (cls ? ' class="' + cls + '"' : '') + '>'
-				+ glyph.t + '</button>');
+			bi = unifind(hits[i]);
+			key = bi < 0 ? "x" : String(bi);
+			if (!bycat[key]) { bycat[key] = []; order.push(key); }
+			bycat[key].push(hits[i]);
 		}
+		order.sort(function(a, b){
+			if (a === "x") return 1;
+			if (b === "x") return -1;
+			return Number(a) - Number(b);
+		});
+		var html = [];
+		for (i = 0; i < order.length; i++) {
+			key = order[i];
+			var name = key === "x" ? "未收录" : uniname(unislices()[Number(key)][0]);
+			html.push('<div class="emjgrp">' + unihtml(name) + '<span class="n">' + bycat[key].length + '</span></div>');
+			html.push(ugridhtml(bycat[key], i === 0 ? hits[0] : -1));
+		}
+		page.doms.uGrid.className = ugridcls();
 		page.doms.uGrid.innerHTML = html.join("");
 		page.doms.uGrid.scrollTop = 0;
 		uniCp = hits[0];

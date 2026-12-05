@@ -569,6 +569,9 @@ input[type="file"] {
 .uquery select.ufont {
 	flex: none; width: 180px; height: 32px; margin: 0; padding: 0 8px;
 }
+.uquery select.uview {
+	flex: none; width: 70px; height: 32px; margin: 0; padding: 0 4px;
+}
 .uquery .msg { min-height: 0; white-space: nowrap; }
 #box.panel.on:has(.unitab) { min-width: 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 #box.panel.on:has(.unitab) #box-body {
@@ -692,6 +695,13 @@ html[data-emjfont] .emjgrid .emjcell .emjg {
 }
 .emjgrid .emjcell .emjn b { font-weight: 600; }
 .emjgrid .emjcell .emjn small { color: var(--muted); font-size: 11px; }
+/* Unicode 码表宽表：字符格子用自选字体，说明文字保持普通 UI 字体 */
+.uwide .emjcell .emjg, html[data-emjfont] .uwide .emjcell .emjg {
+	font-family: "Segoe UI Emoji", "Segoe UI Symbol", "Microsoft YaHei", "Meiryo", "Yu Gothic", "Microsoft JhengHei", "MingLiU", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", sans-serif;
+}
+html[data-ufont] .uwide .emjcell .emjg { font-family: var(--ufont), sans-serif; }
+/* 紧凑表格里搜索结果的分类标题独占一行 */
+.ugrid:not(.emjgrid) .emjgrp { grid-column: 1 / -1; }
 .emjnone { padding: 24px 8px; color: var(--muted); font-size: 13px; }
 .emjnofont {
 	margin: 0 0 8px; padding: 6px 10px;
