@@ -256,13 +256,9 @@
 		for (i = 0; i < cps.length; i++) {
 			var cp = cps[i];
 			var glyph = uniglyph(cp);
+			if (glyph.empty) continue;
 			var cls = "emjcell";
-			if (glyph.empty) cls += " gap";
 			if (cp === focus) cls += " on";
-			if (glyph.empty) {
-				html.push('<button type="button" class="' + cls + '" data-cp="' + cp + '" title="U+' + unihex(cp) + '"></button>');
-				continue;
-			}
 			var sym = unisym(cp);
 			var zh = sym ? sym[1] : "U+" + unihex(cp);
 			var en = sym ? sym[2] : unikind(cp);

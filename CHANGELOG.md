@@ -84,6 +84,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Don't auto-OCR the last screenshot when the tray icon restores the main window
 - Morse code: fixed dashes not sounding during playback by holding the tone at full level instead of dropping to a low sustain
 - Unicode chart wide view: unassigned code points no longer show a placeholder glyph and name in their cells
+- Unicode chart wide view: unassigned code points are skipped entirely instead of leaving empty hatched cells
 
 ### 中文
 
@@ -115,6 +116,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 点托盘图标弹出主界面时不再自动识别上次截图图片
 - 摩斯码：修复播放时长音不响，改为保持满幅而不再落到过低的 sustain
 - Unicode 码表宽表：未分配码位不再在格子里显示占位字符和说明
+- Unicode 码表宽表：未分配码位直接跳过，不再留下空的斜纹格子
 
 ## v1.0.42 (2026-11-25)
 
