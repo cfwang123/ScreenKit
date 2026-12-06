@@ -53,6 +53,28 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - [v1.0.1 (2026-08-07)](#v101-2026-08-07)
 - [v1.0.0 (2026-08-01)](#v100-2026-08-01)
 
+## unreleased
+
+### English
+
+#### Added
+
+- Dictionary: restore inflected Japanese words to their dictionary form before lookup, as with Korean
+
+#### Fixed
+
+- Korean dictionary: -haeyo / -haesseoyo forms (e.g. ilhaeyo) now restore to -hada (ilhada)
+
+### 中文
+
+#### 新增
+
+- 词典：查日语单词时先把活用形还原为词头再查，和韩语一致
+
+#### 修复
+
+- 词典：韩语 -해요／-했어요 形（如 일해요）现在还原为 -하다（일하다）
+
 ## v1.0.43 (2026-12-06)
 
 ### English

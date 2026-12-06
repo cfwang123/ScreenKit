@@ -73,6 +73,12 @@ static class KoStem {
 		}
 		add(outlist, seen, stem + "다");
 		add(outlist, seen, stem);
+		// 하다 缩约：일해요 / 일했어요 剥完是 일해 / 일했，要还原回 일하
+		if (stem.Length > 0 && (stem[^1] == '해' || stem[^1] == '했')) {
+			var bare = stem[..^1] + "하";
+			add(outlist, seen, bare + "다");
+			add(outlist, seen, bare);
+		}
 	}
 
 	static void add(List<string> outlist, HashSet<string> seen, string s) {

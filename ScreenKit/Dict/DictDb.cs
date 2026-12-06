@@ -493,14 +493,14 @@ static class DictDb {
 		var wantContains = shouldruncontains(prefixN, limit);
 		var deferContains = wantContains && KoStem.HasHangul(q) && prefixN < 4;
 		if (wantContains && !deferContains) containskeys(q, dict, hits, cap);
-		if (wantstem(q, dict, uniquecount(hits))) stemkeys(q, dict, hits, limit);
+		if (wantstem(q, dict, uniquecount(hits))) stemkeys(q, dict, hits);
 		if (deferContains && uniquecount(hits) < 4) containskeys(q, dict, hits, cap);
 	}
 
 	/// <summary>韩语罗马字转谚文后的补充检索：先查前缀，再还原活用形（gapnida → 갑니다 → 가다）。两字谚文走中缀要全表扫，这里不查中缀，以免整词查询多花几百毫秒。</summary>
 	static void affixkeysroman(string q, string dict, List<DictHit> hits, int cap, int limit) {
 		prefixkeys(q, dict, hits, cap);
-		if (wantstem(q, dict, uniquecount(hits))) stemkeys(q, dict, hits, limit);
+		if (wantstem(q, dict, uniquecount(hits))) stemkeys(q, dict, hits);
 	}
 
 	// ==================== 通配符检索 ====================
@@ -1051,26 +1051,33 @@ static class DictDb {
 		}
 	}
 
-	static void stemkeys(string q, string dict, List<DictHit> hits, int limit) {
-		var d = dict.Length == 0 ? "ko" : dict;
-		var seen = new HashSet<long>();
-		foreach (var h in hits) seen.Add(h.Id);
+	static void stemkeys(string q, string dict, List<DictHit> hits) {
+		var d = normdict(dict);
+		if (d.Length == 0) d = JpStem.HasJapanese(q) && !KoStem.HasHangul(q) ? "ja" : "ko";
+		var cands = d == "ja" ? JpStem.Candidates(q) : KoStem.Candidates(q);
+		var vmax = d == "ja" ? 12 : 8;
+		var byId = new Dictionary<long, DictHit>();
+		foreach (var h in hits) byId[h.Id] = h;
 		var vi = 0;
-		foreach (var cand in KoStem.Candidates(q)) {
+		foreach (var cand in cands) {
 			if (cand == q) continue;
 			var extra = new List<DictHit>();
 			exactkeys(cand, d, extra, q, vi);
 			if (extra.Count == 0 && codepoints(cand).Count >= 2)
 				prefixkeys(cand, d, extra, FETCHCAP);
+			var vrank = d == "ja" ? -vi : vi;
 			foreach (var h in extra) {
-				if (!seen.Add(h.Id)) continue;
+				if (byId.TryGetValue(h.Id, out var old)) {
+					if (h.Rank < old.Rank) { old.Rank = h.Rank; old.Via = q; old.ViaRank = vrank; }
+					continue;
+				}
+				byId[h.Id] = h;
 				if (h.Via.Length == 0) h.Via = q;
-				if (h.ViaRank < 0) h.ViaRank = vi;
+				if (h.ViaRank < 0) h.ViaRank = vrank;
 				hits.Add(h);
 			}
 			vi++;
-			if (vi >= 8) break;
-			if (limit > 0 && limit <= int.MaxValue / 2 && hits.Count >= limit * 2) break;
+			if (vi >= vmax) break;
 		}
 	}
 
@@ -1878,9 +1885,12 @@ static class DictDb {
 	}
 
 	static bool wantstem(string q, string dict, int n) {
-		if (n >= 4) return false;
-		if (dict.Length > 0 && dict != "ko") return false;
-		return KoStem.HasHangul(q);
+		var ja = dict.Length == 0 ? JpStem.HasJapanese(q) && !KoStem.HasHangul(q) : dict == "ja";
+		if (n >= 4 && !(ja && JpStem.LooksInflected(q))) return false;
+		if (dict.Length > 0 && dict != "ko" && dict != "ja") return false;
+		if (dict == "ko") return KoStem.HasHangul(q);
+		if (dict == "ja") return JpStem.HasJapanese(q);
+		return KoStem.HasHangul(q) || JpStem.HasJapanese(q);
 	}
 
 	static int uniquecount(List<DictHit> hits) {

@@ -109,6 +109,19 @@ static class KoConj {
 		["업다"] = "업히다",
 		["만들다"] = "만들어지다",
 		["고치다"] = "고쳐지다",
+		["덮다"] = "덮이다",
+		["뽑다"] = "뽑히다",
+		["묶다"] = "묶이다",
+		["잠그다"] = "잠기다",
+		["붙잡다"] = "붙잡히다",
+		["나누다"] = "나뉘다",
+		// 하다 动词的长被动是「名词 + 되다」
+		["이용하다"] = "이용되다",
+		["사용하다"] = "사용되다",
+		["판매하다"] = "판매되다",
+		["결정하다"] = "결정되다",
+		["발표하다"] = "발표되다",
+		["선택하다"] = "선택되다",
 	};
 
 	// 短使动只有固定说法。보이다 既是 보다 的被动也是使动，两行都列。
@@ -142,6 +155,38 @@ static class KoConj {
 		["넓다"] = "넓히다",
 		["좁다"] = "좁히다",
 		["밝다"] = "밝히다",
+		["살다"] = "살리다",
+		["눕다"] = "눕히다",
+		["줄다"] = "줄이다",
+		["차다"] = "채우다",
+		["크다"] = "키우다",
+		["맞다"] = "맞히다",
+		// 하다 动词的长使动是「名词 + 시키다」
+		["하다"] = "시키다",
+		["공부하다"] = "공부시키다",
+		["일하다"] = "일시키다",
+		["운동하다"] = "운동시키다",
+		["청소하다"] = "청소시키다",
+		["빨래하다"] = "빨래시키다",
+		["설거지하다"] = "설거지시키다",
+		["심부름하다"] = "심부름시키다",
+		["준비하다"] = "준비시키다",
+		["연습하다"] = "연습시키다",
+		["요리하다"] = "요리시키다",
+		["번역하다"] = "번역시키다",
+		["수리하다"] = "수리시키다",
+		["교육하다"] = "교육시키다",
+		["훈련하다"] = "훈련시키다",
+		["시작하다"] = "시작시키다",
+		["노래하다"] = "노래시키다",
+	};
+
+	// -거리다 / -대다 的强调派生，只有固定说法。
+	private static readonly Dictionary<string, string[]> ITERATIVE = new() {
+		["흔들다"] = new[] { "흔들거리다", "흔들대다" },
+		["비틀다"] = new[] { "비틀거리다", "비틀대다" },
+		["더듬다"] = new[] { "더듬거리다", "더듬대다" },
+		["뒹굴다"] = new[] { "뒹굴거리다", "뒹굴대다" },
 	};
 
 	// 心理形容词才有 -아/어하다。크다 这类没有。
@@ -459,6 +504,7 @@ static class KoConj {
 		["look"] = new[] { "显得", "보이다", "looks" },
 		["emot"] = new[] { "表现出", "어하다", "show the feeling" },
 		["causlex"] = new[] { "使动词", "사동사", "causative verb" },
+		["iter"] = new[] { "强调派生", "거리다/대다", "iterative" },
 		["sup"] = new[] { "替换尊敬", "특수 존칭", "suppletive honorific" },
 		["soseo"] = new[] { "祈请 소서", "소서", "beseech" },
 		["saop"] = new[] { "极敬 사옵니다", "사옵니다", "archaic formal" },
@@ -1427,6 +1473,7 @@ static class KoConj {
 		if (adj && EMOTION.Contains(word)) add("emot", "아하다", $"{ba}하다 · {ba}해요");
 		add("pass", "被动", passivetext(word));
 		add("causlex", "使动", causetext(word));
+		add("iter", "거리다/대다", iterativetext(word));
 		// 文体：하오체 / 하게체
 		cur = g("style");
 		// 하오체、하게体的否定同样是 안 / 지 않
@@ -1648,6 +1695,16 @@ static class KoConj {
 
 	private static string causetext(string word) =>
 		CAUSATIVE.TryGetValue(word, out var cv) ? lexhey(cv) : "";
+
+	private static string iterativetext(string word) {
+		if (!ITERATIVE.TryGetValue(word, out var forms)) return "";
+		var list = new List<string>();
+		foreach (var f in forms) {
+			var t = lexhey(f);
+			if (!string.IsNullOrEmpty(t)) list.Add(t);
+		}
+		return string.Join(" · ", list);
+	}
 
 	// 现在定语：动词、있다、없다 用 는，其余形容词用 ㄴ
 	private static string modnow(List<KoSyl> syls, string irr, string kind) {

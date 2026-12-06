@@ -1046,17 +1046,18 @@ public partial class PlayerWindow : Window {
 	}
 
 	/// <summary>
-	/// 活用形（부부세요 / 좋은 / 있은 / 갑니다）在词典里没有键，要剥回原形再查一次。
-	/// 剥错的候选查不到就丢掉，所以按 KoStem 给的顺序一个个试。
+	/// 活用形（부부세요 / 좋은 / 갑니다 / 食べました）在词典里没有键，要剥回原形再查一次。
+	/// 剥错的候选查不到就丢掉，所以按词形还原器给的顺序一个个试。
 	/// 返回词典里真正存在的词头（原形）与释义。
 	/// </summary>
 	static (string lemma, string gloss)? hittitle(string word, string dict) {
 		if (dict != "ko" && dict != "ja") return null;
+		var stemcands = dict == "ja" ? JpStem.Candidates(word) : KoStem.Candidates(word);
 		var cands = new List<string>();
-		foreach (var c in KoStem.Candidates(word)) {
+		foreach (var c in stemcands) {
 			if (!cands.Contains(c)) cands.Add(c);
 			// 있으세요 / 계시다 这类，剥完还剩个 "으"，再去掉试一遍
-			if (c.Length > 1 && c[^1] == '으' && !cands.Contains(c[..^1])) cands.Add(c[..^1]);
+			if (dict == "ko" && c.Length > 1 && c[^1] == '으' && !cands.Contains(c[..^1])) cands.Add(c[..^1]);
 		}
 		foreach (var cand in cands) {
 			if (string.Equals(cand, word, StringComparison.Ordinal)) continue;
