@@ -1055,7 +1055,7 @@ static class DictDb {
 		var d = normdict(dict);
 		if (d.Length == 0) d = JpStem.HasJapanese(q) && !KoStem.HasHangul(q) ? "ja" : "ko";
 		var cands = d == "ja" ? JpStem.Candidates(q) : KoStem.Candidates(q);
-		var vmax = d == "ja" ? 12 : 8;
+		var vmax = d == "ja" ? 6 : 8;
 		var byId = new Dictionary<long, DictHit>();
 		foreach (var h in hits) byId[h.Id] = h;
 		var vi = 0;
