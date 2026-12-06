@@ -65,7 +65,7 @@ class ImeEngine {
 			switch (Now) {
 				case View.Ja: return "日";
 				case View.Ko: return "한";
-				case View.En: return "英";
+				case View.En: return "En";
 				default: return "五";
 			}
 		}
