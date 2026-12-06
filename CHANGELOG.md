@@ -60,7 +60,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 
 - SQL dialect converter: each dialect ships a sample script, loaded with the new Sample SQL button (the sample matches the current source dialect)
 - Japanese IME: type small kana with x-prefix romaji (xa, xtu, xya, ...)
-- Japanese conjugation: i-adjectives list colloquial emphatic forms (やっば, やべえ, やっべえ) and the ったら/ってば, っけ, がる, くって, くねえ, てたまらない, くちゃ/くなきゃ rows
+- Japanese conjugation: i-adjectives list colloquial emphatic forms (やっば, やべえ) and the ったら/ってば, っけ, がる, くって, くねえ, てたまらない, くちゃ/くなきゃ rows
 - Japanese conjugation: っす and っしょ also take the past and past negative, and the causative-passive row shows the negative (食べさせられない), like the potential, passive and causative rows
 - Number conversion: added a Unicode ordinal row with Roman numeral, circled, parenthesized, dotted and superscript/subscript characters
 - Unicode chart: added a wide view showing each character with its Chinese and English name; search results now group all matches by Unicode block
@@ -74,7 +74,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 #### Fixed
 
 - Japanese conjugation: はやい → はっや and つよい → つっよ, since a geminate can precede や/よ; the past negative after っす/っしょ is 食べなかった instead of 食べかった; でござる and the other classical copulas take の after verbs and i-adjectives (食べるのでござる) and are no longer listed twice
-- Japanese conjugation: the emphatic row also lists the ー and small ぇ spellings (やべー, やべぇ) and now sits right after the o- + u gozaimasu row; kanji headwords get the emphatic forms too, by looking the kana reading up in the dictionary (高い -> たっか)
+- Japanese conjugation: the emphatic row now sits right after the o- + u gozaimasu row; kanji headwords get the emphatic forms too, by looking the kana reading up in the dictionary (高い -> たっか)
 - Don't auto-OCR the last screenshot when the tray icon restores the main window
 - Morse code: fixed dashes not sounding during playback by holding the tone at full level instead of dropping to a low sustain
 - Unicode chart wide view: unassigned code points are skipped entirely instead of showing a placeholder glyph and name in empty hatched cells
@@ -88,7 +88,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 
 - SQL 方言转换：每个方言都内置一份示例脚本，点「示例SQL」按钮直接载入（按当前源方言取对应的那份）
 - 日语输入法：支持 x 前缀罗马字输入小假名（xa/xtu/xya 等），片假名候选自动包含小片假名
-- 日语词形变化：い形容词列出口语强调形（やっば／やべえ／やっべえ），补 ったら／ってば、っけ、がる、くって、くねえ、てたまらない、くちゃ／くなきゃ
+- 日语词形变化：い形容词列出口语强调形（やっば／やべえ），补 ったら／ってば、っけ、がる、くって、くねえ、てたまらない、くちゃ／くなきゃ
 - 日语词形变化：っす、っしょ 也接过去和过去否定；使役受身一格也列出否定形（食べさせられない），与可能、受身、使役一致
 - 数字转换：新增 Unicode 序号行，含罗马数字、带圈、带括号、带点及上下标字符
 - Unicode 码表：新增宽表视图，逐字显示中英文名；搜索结果按分类分组显示全部匹配
@@ -102,7 +102,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 #### 修复
 
 - 日语词形变化：促音后可接「や／よ」（はやい → はっや、つよい → つっよ）；っす／っしょ 的过去否定改为 食べなかった（原拼成 食べかった）；でござる 等旧说法在动词、い形容词后接「の」（食べるのでござる），且不再重复列两行
-- 日语词形变化：强调形一并列出「ー」和小写「ぇ」的写法（やべー、やべぇ），并挪到「お＋うございます」后面；汉字词条也出强调形，读音改为查词典取得（高い → たっか）
+- 日语词形变化：强调形挪到「お＋うございます」后面；汉字词条也出强调形，读音改为查词典取得（高い → たっか）
 - 点托盘图标弹出主界面时不再自动识别上次截图图片
 - 摩斯码：修复播放时长音不响，改为保持满幅而不再落到过低的 sustain
 - Unicode 码表宽表：未分配码位直接跳过，不再显示占位字符和空的斜纹格子

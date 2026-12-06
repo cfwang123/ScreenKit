@@ -885,7 +885,7 @@ static class JpConj {
 	static JpConjPacked iadj(string word, JpConjLabels L, string read = null) {
 		if (word.Length < 2 || last(word) != "い") return fail(L.badai);
 		var s = iadjstem(word);
-		// 口语强调形：やばい→やっば／やべえ／やべー／やべぇ／やっべえ…
+		// 口语强调形：やばい→やっば／やべえ…
 		// 汉字词干也按假名读法算，结果只写假名。紧接在美化语后面。
 		var ems = emps(read, word);
 		var rows = new List<ConjRow> {
@@ -974,16 +974,13 @@ static class JpConj {
 	/// <summary>促音后面接不了元音、ん、促音本身，也接不了 ゆ（ゆ 开头的第二拍极罕见，不做讨音）。</summary>
 	const string NOQ = "あいうえおゆっんぁぃぅぇぉゅ";
 
-	// い形容词的口语强调形（只写假名）。三种说法：
+	// い形容词的口语强调形（只写假名）。两种说法：
 	//   促音形：第 1 拍后插促音，去掉句尾的「い」。やばい→やっば、すごい→すっご、はやい→はっや、
 	//           つよい→つっよ。只有 2 假名＋い 这种 3 拍的词才出；うるさい、かわいい 这类长词不出。
 	//   ええ形：词干末音是ア段・オ段时，ai・oi 融成ええ，词尾的「い」也并进去：
 	//           やばい→やべえ、すごい→すげえ、あぶない→あぶねえ、たかい→たけえ、こわい→こええ。
 	//           末音がイ段・ウ段（まずい、きつい）のは融和不成立，不出。
-	//   促音＋ええ：3 拍的词再叠一层，すごい→すっげえ、やばい→やっべえ、あぶない は6拍なので出ない。
-	// ええ 末尾的 [eː] 还有两种表记：长音符「ー」（やべー）和小写「ぇ」（やべぇ），读音一样，
-	// 只是漫画、网络、SNS 的写法，两种都列。促音形后面也同样补。
-	// 汉字词干看不出读音，用词条的假名读法算，结果也只写假名：甘い→あっま、あっめえ（不出 甘っま）。
+	// 汉字词干看不出读音，用词条的假名读法算，结果也只写假名：甘い→あっま、あめえ（不出 甘っま）。
 	// 读法没给时，查日语词典取假名读法：高い -> 高価い, たかい 里的「たかい」。
 	// 词典没装、查不到，再看整词是不是假名。这是强调，不是活用，只在随便的口语里说。
 	static List<string> emps(string read, string word) {
@@ -999,24 +996,11 @@ static class JpConj {
 		// 促音形：只有 3 拍，且第 2 拍能接促音（はっや 可，あっお・つっゆ 不可）。
 		if (r.Length == 3 && qok(r[1]))
 			outs.Add(stem.Substring(0, 1) + "っ" + stem.Substring(1));
-		// ええ形：词干末音换成え段再加「え」。长音符和小写「ぇ」是同一长音的另两种写法。
+		// ええ形：词干末音换成え段再加「え」。
 		var k = last(stem);
-		if (E2E.TryGetValue(k, out var e)) {
-			var ee = cut(stem, 1) + e + "え";
-			AddEe(outs, ee);
-			// 促音＋ええ：3 拍，且融合后的第 2 拍有辅音。こわい→こええ 的第 2 拍是元音，
-			// 促音接不上，所以不出 こっええ；すごい→すっげえ、いたい→いってえ 可以。
-			if (r.Length == 3 && qok(ee[1]))
-				AddEe(outs, ee.Substring(0, 1) + "っ" + ee.Substring(1));
-		}
+		if (E2E.TryGetValue(k, out var e))
+			outs.Add(cut(stem, 1) + e + "え");
 		return outs;
-	}
-
-	// ええ形连同表记变体：やべえ、やべー、やべぇ。
-	static void AddEe(List<string> outs, string ee) {
-		outs.Add(ee);
-		outs.Add(cut(ee, 1) + "ー");
-		outs.Add(cut(ee, 1) + "ぇ");
 	}
 
 	// 促音后面要接辅音：元音、ん、促音本身、ゆ 前面不能加（や・よ 可以：はっや、つっよ）。
