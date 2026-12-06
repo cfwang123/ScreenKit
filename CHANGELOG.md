@@ -8,6 +8,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 
 ## Versions / 版本索引
 
+- [v1.0.43 (2026-12-06)](#v1043-2026-12-06)
 - [v1.0.42 (2026-11-25)](#v1042-2026-11-25)
 - [v1.0.41 (2026-11-24)](#v1041-2026-11-24)
 - [v1.0.40 (2026-11-18 ~ 11-19)](#v1040-2026-11-18--11-19)
@@ -52,29 +53,24 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - [v1.0.1 (2026-08-07)](#v101-2026-08-07)
 - [v1.0.0 (2026-08-01)](#v100-2026-08-01)
 
-## unreleased
+## v1.0.43 (2026-12-06)
 
 ### English
 
 #### Added
 
-- SQL dialect converter: each dialect ships a sample script, loaded with the new Sample SQL button (the sample matches the current source dialect)
 - Japanese IME: type small kana with x-prefix romaji (xa, xtu, xya, ...)
-- Japanese conjugation: i-adjectives list colloquial emphatic forms (やっば, やべえ) and the ったら/ってば, っけ, がる, くって, くねえ, てたまらない, くちゃ/くなきゃ rows
-- Japanese conjugation: っす and っしょ also take the past and past negative, and the causative-passive row shows the negative (食べさせられない), like the potential, passive and causative rows
 - Number conversion: added a Unicode ordinal row with Roman numeral, circled, parenthesized, dotted and superscript/subscript characters
 - Unicode chart: added a wide view showing each character with its Chinese and English name; search results now group all matches by Unicode block
 - JSON/XML/YAML viewer: added a Sample button that loads an example for the selected format
 
 #### Changed
 
-- Japanese conjugation: the i-adjective emphatic row now sits inside the base group instead of opening its own rough / masculine heading; ったら/ってば, っけ, がる, てたまらない and くちゃ/くなきゃ moved out of the base group into the graded grammar groups
+- SQL dialect converter: each dialect ships a sample script, loaded with the new Sample SQL button (the sample matches the current source dialect)
 - Korean verb forms: level labels follow the hearer-honorific level names (respect, quasi-respect, level, quasi-level, casual, plain)
 
 #### Fixed
 
-- Japanese conjugation: はやい → はっや and つよい → つっよ, since a geminate can precede や/よ; the past negative after っす/っしょ is 食べなかった instead of 食べかった; でござる and the other classical copulas take の after verbs and i-adjectives (食べるのでござる) and are no longer listed twice
-- Japanese conjugation: the emphatic row now sits right after the o- + u gozaimasu row; kanji headwords get the emphatic forms too, by looking the kana reading up in the dictionary (高い -> たっか)
 - Don't auto-OCR the last screenshot when the tray icon restores the main window
 - Morse code: fixed dashes not sounding during playback by holding the tone at full level instead of dropping to a low sustain
 - Unicode chart wide view: unassigned code points are skipped entirely instead of showing a placeholder glyph and name in empty hatched cells
@@ -86,23 +82,18 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 
 #### 新增
 
-- SQL 方言转换：每个方言都内置一份示例脚本，点「示例SQL」按钮直接载入（按当前源方言取对应的那份）
 - 日语输入法：支持 x 前缀罗马字输入小假名（xa/xtu/xya 等），片假名候选自动包含小片假名
-- 日语词形变化：い形容词列出口语强调形（やっば／やべえ），补 ったら／ってば、っけ、がる、くって、くねえ、てたまらない、くちゃ／くなきゃ
-- 日语词形变化：っす、っしょ 也接过去和过去否定；使役受身一格也列出否定形（食べさせられない），与可能、受身、使役一致
 - 数字转换：新增 Unicode 序号行，含罗马数字、带圈、带括号、带点及上下标字符
 - Unicode 码表：新增宽表视图，逐字显示中英文名；搜索结果按分类分组显示全部匹配
 - JSON/XML/YAML 查看器：新增「示例」按钮，按当前格式载入示例
 
 #### 变更
 
-- 日语词形变化：い形容词强调形并入基础组，不再单起「粗俗・男性语」；ったら／ってば、っけ、がる、てたまらない、くちゃ／くなきゃ 移到 N5~N1 句型分组
+- SQL 方言转换：每个方言都内置一份示例脚本，点「示例SQL」按钮直接载入（按当前源方言取对应的那份）
 - 韩语词形变化：等级改用阶称命名（尊敬阶、准敬阶、平阶、准平阶、平语、卑阶）
 
 #### 修复
 
-- 日语词形变化：促音后可接「や／よ」（はやい → はっや、つよい → つっよ）；っす／っしょ 的过去否定改为 食べなかった（原拼成 食べかった）；でござる 等旧说法在动词、い形容词后接「の」（食べるのでござる），且不再重复列两行
-- 日语词形变化：强调形挪到「お＋うございます」后面；汉字词条也出强调形，读音改为查词典取得（高い → たっか）
 - 点托盘图标弹出主界面时不再自动识别上次截图图片
 - 摩斯码：修复播放时长音不响，改为保持满幅而不再落到过低的 sustain
 - Unicode 码表宽表：未分配码位直接跳过，不再显示占位字符和空的斜纹格子
