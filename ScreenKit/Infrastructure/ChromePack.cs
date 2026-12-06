@@ -1288,18 +1288,19 @@ static class ChromePack {
 		if ((engine == "cmn-CN" || engine == "cmn-TW") && !cataloghas(root))
 			throw new InvalidOperationException(Loc.T("inst.chrome.voicefail"));
 		reloadvoice(sess, ct);
+		sess.EnsureOff(ct);
 		var baseBytes = dirsize(root);
 		var expect = voicesize(lang);
 		sess.ArmNet(ct);
 		sess.ClearBytes();
-		var started = sess.EvalExt(voicestart(type, engine), false, 15000, ct);
+		var started = sess.EvalOff(voicestartoff(type, engine), false, 15000, ct);
 		if (started != "started") throw new InvalidOperationException(lang + " " + started);
 		sess.ArmNet(ct);
 		var start = Environment.TickCount;
 		while (unchecked(Environment.TickCount - start) < 300000) {
 			ct.ThrowIfCancellationRequested();
 			sess.PumpAll(350, ct);
-			if (!readvoice(sess.EvalExt(VOICEPOLL, false, 8000, ct), out var done, out var err, out var body))
+			if (!readvoice(sess.EvalOff(VOICEPOLL, false, 8000, ct), out var done, out var err, out var body))
 				continue;
 			if (done) {
 				var raw = string.IsNullOrWhiteSpace(body) ? err : body;
@@ -1567,6 +1568,10 @@ static class ChromePack {
 		return "(function(){var type=" + jsstr(type) + ";var lang=" + jsstr(lang) + ";" + VOICEASK + VOICESTART + "})()";
 	}
 
+	static string voicestartoff(string type, string lang) {
+		return "(function(){var type=" + jsstr(type) + ";var lang=" + jsstr(lang) + ";" + VOICESTART_OFF + "})()";
+	}
+
 	static string trstart(string src, string dst) {
 		return "(function(){var src=" + jsstr(src) + ";var dst=" + jsstr(dst) + ";" + TRSTART + "})()";
 	}
@@ -1734,6 +1739,24 @@ return 'started';
 ";
 
 	const string VOICEPOLL = "(function(){var s=self.__skp||{};return JSON.stringify({done:!!s.done,err:s.err||'',raw:s.raw||''});})()";
+
+	const string READY_OFF = @"(function(){
+if(!chrome.offscreen||!chrome.offscreen.createDocument)return 'skip';
+return chrome.offscreen.hasDocument().catch(function(){return false;}).then(function(has){
+if(has)return 'has';
+return chrome.offscreen.createDocument({url:'offscreen.html',reasons:['AUDIO_PLAYBACK','USER_MEDIA'],justification:'ScreenKit voice pack'}).then(function(){return 'new';});
+}).catch(function(){return 'err';});
+})()";
+
+	const string VOICESTART_OFF = @"
+self.__skp={done:false,err:'',raw:''};
+function fail(e){self.__skp.err=String(e&&e.message||e);self.__skp.done=true;}
+if(typeof di==='undefined'||!di){fail('no tts engine');return 'started';}
+var p=di.i?Promise.resolve():di.init(chrome.runtime.id);
+p.then(function(){return type==='installLanguage'?di.onInstallLanguageRequest(lang):di.onUninstallLanguageRequest(lang);})
+.then(function(r){self.__skp.raw=JSON.stringify(r||{});self.__skp.done=true;},fail);
+return 'started';
+";
 
 	const string GOOGLEUP = "(async function(){var c=new AbortController();var t=setTimeout(function(){try{c.abort();}catch(e){}},8000);"
 		+ "try{await fetch('https://www.google.com/generate_204',{mode:'no-cors',cache:'no-store',signal:c.signal});clearTimeout(t);return 'up';}"
@@ -2244,6 +2267,8 @@ return 'started';
 			catch { }
 			try { ext.Dispose(); } catch { }
 			ext = null;
+			try { off?.Dispose(); } catch { }
+			off = null;
 			var start = Environment.TickCount;
 			while (unchecked(Environment.TickCount - start) < 8000) {
 				ct.ThrowIfCancellationRequested();
@@ -2273,6 +2298,33 @@ return 'started';
 			ext ??= connectext();
 			if (ext == null) throw new InvalidOperationException(Loc.T("inst.chrome.noext"));
 			return ext.Eval(expr, wait, ms, ct);
+		}
+
+		/// <summary>offscreen 文档里直接拿着 di 引擎，绕开 runtime.sendMessage 的异步通道。</summary>
+		public string EvalOff(string expr, bool wait, int ms, CancellationToken ct) {
+			EnsureOff(ct);
+			return off.Eval(expr, wait, ms, ct);
+		}
+
+		public void EnsureOff(CancellationToken ct) {
+			if (off != null) return;
+			try { EvalExt(READY_OFF, true, 8000, ct); }
+			catch { }
+			var start = Environment.TickCount;
+			while (unchecked(Environment.TickCount - start) < 15000) {
+				ct.ThrowIfCancellationRequested();
+				off = connectany("offscreen");
+				if (off != null) {
+					var ready = false;
+					try { ready = off.Eval("typeof di!=='undefined'&&di?'yes':'no'", false, 2000, ct) == "yes"; }
+					catch { }
+					if (ready) return;
+					try { off.Dispose(); } catch { }
+					off = null;
+				}
+				Thread.Sleep(300);
+			}
+			throw new InvalidOperationException(Loc.T("inst.chrome.noext"));
 		}
 
 		public void RequireGoogle(CancellationToken ct) {
@@ -2438,8 +2490,9 @@ return 'started';
 				arr.Append(jsstr(langs[i]));
 			}
 			arr.Append(']');
-			var expr = "(async function(){var langs=" + arr + ";" + VOICEASK + STATUS + "})()";
-			var raw = EvalExt(expr, true, 300000, ct);
+			EnsureOff(ct);
+			var expr = "(async function(){var langs=" + arr + ";" + STATUS_OFF + "})()";
+			var raw = off.Eval(expr, true, 300000, ct);
 			var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 			var doc = JSONF.Parse(string.IsNullOrWhiteSpace(raw) ? "[]" : raw);
 			if (doc.IsObject && doc.tryget("error", out var err))
@@ -2467,6 +2520,18 @@ for(var i=0;i<langs.length;i++){
 var lang=langs[i];
 var res=await ask({type:'getLanguageStatus',lang:lang});
 out.push({lang:lang,status:(res&&(res.status||res.error))||''});
+}
+return JSON.stringify(out);
+";
+
+	const string STATUS_OFF = @"
+if(typeof di==='undefined'||!di)return '[]';
+if(!di.i)await di.init(chrome.runtime.id);
+var out=[];
+for(var i=0;i<langs.length;i++){
+var lang=langs[i];
+var r=await di.onLanguageStatusRequest(lang);
+out.push({lang:lang,status:(r&&(r.status||r.error))||''});
 }
 return JSON.stringify(out);
 ";
