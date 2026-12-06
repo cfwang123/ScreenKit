@@ -1,4 +1,4 @@
-using System.Runtime.InteropServices;
+﻿using System.Runtime.InteropServices;
 using System.Windows.Threading;
 using Forms = System.Windows.Forms;
 
@@ -154,14 +154,14 @@ sealed class HangulIme : IDisposable {
 		showtray();
 	}
 
-	/// <summary>语言热键：不是这门语言就切过去，已经在这门语言就关掉输入（按键交给当前窗口）。</summary>
+	/// <summary>语言热键：不是这门语言就切过去，已经在这门语言（含英文态）就关掉输入（按键交给当前窗口）。</summary>
 	public void Toggle(string code) {
 		if (!ImeLex.DbInstalled) return;
 		var pick = code == "ja" ? Lang.Ja : code == "ko" ? Lang.Ko : Lang.Wubi;
 		if (!langon(pick)) return;
 		// 键盘钩子刚处理过同一次按键（钩子会吞掉，一般到不了这里）：别再切回去
 		if (Environment.TickCount - eng.LastToggleTick is >= 0 and < 80) return;
-		if (enabled && eng.AtCjk(pick)) Pause();
+		if (enabled && eng.InLang(pick)) Pause();
 		else Enter(code);
 	}
 
@@ -459,7 +459,9 @@ sealed class HangulIme : IDisposable {
 			g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
 			g.Clear(gray ? System.Drawing.Color.FromArgb(90, 90, 90) : System.Drawing.Color.FromArgb(20, 110, 70));
 			var text = string.IsNullOrEmpty(mark) ? "A" : mark;
-			using var font = new System.Drawing.Font("Microsoft YaHei UI", 100f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Pixel);
+			bool hangul = text[0] >= '\uAC00' && text[0] <= '\uD7A3';
+			using var font = new System.Drawing.Font(hangul ? "Malgun Gothic" : "Microsoft YaHei UI",
+				100f, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Pixel);
 			using var path = new System.Drawing.Drawing2D.GraphicsPath();
 			path.AddString(text, font.FontFamily, (int)System.Drawing.FontStyle.Bold, 100f, new System.Drawing.PointF(0, 0), System.Drawing.StringFormat.GenericTypographic);
 			var box = path.GetBounds();

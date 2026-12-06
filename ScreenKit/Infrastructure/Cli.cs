@@ -4832,7 +4832,7 @@ static class Cli {
 		e.ToggleEn();
 		if (e.Now != View.En) return "toggle en " + e.Now;
 		e.Key(Vk.D0 + 2, true, false, true, true, false);
-		if (e.Off || e.Now != View.Ja) return "toggle ja from en " + e.Now + " off=" + e.Off;
+		if (!e.Off) return "toggle ja from en should off " + e.Now + " off=" + e.Off;
 		e.Key(Vk.D0 + 1, true, false, true, true, false);
 		if (e.Off || e.LangCode != "wubi") return "toggle wubi " + e.LangCode;
 		e.Key(Vk.D0 + 1, true, false, true, true, false);

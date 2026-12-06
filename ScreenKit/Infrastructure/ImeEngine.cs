@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 
 namespace ScreenKit;
@@ -64,7 +64,7 @@ class ImeEngine {
 			if (off) return "关";
 			switch (Now) {
 				case View.Ja: return "日";
-				case View.Ko: return "韩";
+				case View.Ko: return "한";
 				case View.En: return "英";
 				default: return "五";
 			}
@@ -88,8 +88,8 @@ class ImeEngine {
 	public Hot HotOff => hotoff;
 	public Hot HotCycle => hotcycle;
 
-	/// <summary>当前正在用这门语言打字：没关掉输入，也不是临时按 Shift 切出来的英文。</summary>
-	public bool AtCjk(Lang lang) => !off && !shiften && cjk == lang;
+	/// <summary>当前是这门语言（含 Shift 切出的英文态），语言热键按它决定是否关掉输入。</summary>
+	public bool InLang(Lang lang) => !off && cjk == lang;
 
 	/// <summary>钩子里最后一次按语言热键的时刻。全局热键回调可能紧跟同一次按键再来一遍，靠它去重。</summary>
 	public int LastToggleTick { get; private set; }
@@ -276,12 +276,12 @@ class ImeEngine {
 		return false;
 	}
 
-	/// <summary>语言热键：当前不是这门语言就切过去；已经是就先关掉输入，按键交给当前窗口。
+	/// <summary>语言热键：当前不是这门语言就切过去；已经是（含英文态）就先关掉输入，按键交给当前窗口。
 	/// 关掉的语言不切过去，也不吃键。</summary>
 	bool togglemode(Lang lang) {
 		if (!langon(lang)) return false;
 		LastToggleTick = Environment.TickCount;
-		if (AtCjk(lang)) {
+		if (InLang(lang)) {
 			SetOff(true);
 			return true;
 		}

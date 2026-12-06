@@ -87,6 +87,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Unicode chart wide view: unassigned code points no longer show a placeholder glyph and name in their cells
 - Unicode chart wide view: unassigned code points are skipped entirely instead of leaving empty hatched cells
 - Web API modules are now controlled only by their own switches under Settings → web/API; hiding a feature tab no longer disables its HTTP routes (e.g. TTS still works with the TTS tab hidden).
+- IME: pressing a language hotkey while in its English state now turns the input method off instead of switching back to that language
 
 ### 中文
 
@@ -121,6 +122,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Unicode 码表宽表：未分配码位不再在格子里显示占位字符和说明
 - Unicode 码表宽表：未分配码位直接跳过，不再留下空的斜纹格子
 - web/接口 各模块只由自身开关控制：常规里隐藏功能页不再停用对应 HTTP 路由（例如隐藏语音合成页后 TTS 接口仍可用）。
+- 输入法：处于某语言的英文状态时，再按该语言的快捷键现在会关闭输入法，而不是切回该语言
 
 ## v1.0.42 (2026-11-25)
 
