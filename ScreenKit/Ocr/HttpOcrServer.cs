@@ -854,7 +854,7 @@ sealed partial class HttpOcrServer : IDisposable {
 				arr.Add(JSONF.newObject(("lemma", a.Lemma ?? ""), ("kind", a.Kind ?? ""), ("irr", a.Irr ?? ""), ("mean", a.Mean ?? ""), ("tags", tags), ("layers", layers), ("verified", a.Verified)));
 			}
 		}
-		writejson(ctx, 200, JSONF.newObject(("code", 100), ("data", JSONF.newObject(("ok", r.Ok), ("err", r.Err ?? ""), ("q", r.Q ?? ""), ("lang", r.Lang ?? ""), ("alts", arr)))));
+		writejson(ctx, 200, JSONF.newObject(("code", 100), ("data", JSONF.newObject(("ok", r.Ok), ("err", r.Err ?? ""), ("q", r.Q ?? ""), ("lang", r.Lang ?? ""), ("ms", JSONF.newObject(("dict", r.MsDict), ("calc", r.MsCalc))), ("alts", arr)))));
 	}
 
 	void handlestatus(SockCtx ctx) {

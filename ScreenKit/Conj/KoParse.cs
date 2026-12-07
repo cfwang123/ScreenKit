@@ -31,6 +31,7 @@ static partial class KoConj {
 		public string Irr = "";
 		public string Kind = "v";
 		public bool Hon, Past, Done;
+		public string Fixed = "";
 		public string Word = "";
 		public string Con = "";
 	}
@@ -69,6 +70,23 @@ static partial class KoConj {
 		new() { Id = "archeura", Gram = "-으라", Mean = "古代 命令", Cat = "古语·语末语尾", Rule = "接词干，带收音 → 으라", Terminal = true, Freq = 2, Tag = "arch" },
 		new() { Id = "archnoni", Gram = "-노니", Mean = "古代 陈述", Cat = "古语·连接语尾", Rule = "接词干", Terminal = true, Freq = 2, Tag = "arch" },
 		new() { Id = "archgeon", Gram = "-건마는", Mean = "古代 转折", Cat = "古语·连接语尾", Rule = "接词干", Terminal = true, Freq = 2, Tag = "arch" },
+		new() { Id = "goSip", Gram = "-고 싶다", Mean = "想做", Cat = "补助动词构成", Rule = "词干 + 고 + 싶다，作一层", Close = "close", Freq = 9 },
+		new() { Id = "suit", Gram = "-(으)ㄹ 수 있다", Mean = "能", Cat = "补助动词构成", Rule = "ㄹ 形 + 수 + 있다，作一层", Close = "close", Freq = 8 },
+		new() { Id = "suitN", Gram = "-(으)ㄹ 수 없다", Mean = "不能", Cat = "补助动词构成", Rule = "ㄹ 形 + 수 + 없다，作一层", Close = "close", Freq = 7 },
+		new() { Id = "yaHada", Gram = "-아/어야 하다", Mean = "必须", Cat = "补助动词构成", Rule = "아/어 形 + 야 + 하다，作一层", Close = "close", Freq = 8 },
+		new() { Id = "jiMal", Gram = "-지 말다", Mean = "禁止", Cat = "补助动词构成", Rule = "词干 + 지 + 말다，作一层", Close = "close", Freq = 7 },
+		new() { Id = "jiMaseyo", Gram = "-지 마세요", Mean = "请不要", Cat = "语末语尾", Rule = "词干 + 지 마세요", Terminal = true, Freq = 8 },
+		new() { Id = "lGeo", Gram = "-(으)ㄹ 거예요", Mean = "将来·打算", Cat = "语末语尾", Rule = "ㄹ 形 + 거예요", Terminal = true, Freq = 8 },
+		new() { Id = "lGeoPast", Gram = "-(으)ㄹ 거였어요", Mean = "过去将来", Cat = "语末语尾", Rule = "ㄹ 形 + 거였어요", Terminal = true, Freq = 4 },
+		new() { Id = "lKka", Gram = "-(으)ㄹ까요", Mean = "要不要", Cat = "语末语尾", Rule = "ㄹ 形 + 까요", Terminal = true, Freq = 6 },
+		new() { Id = "lGe", Gram = "-(으)ㄹ게요", Mean = "我来做（承诺）", Cat = "语末语尾", Rule = "ㄹ 形 + 게요", Terminal = true, Freq = 6 },
+		new() { Id = "neyo", Gram = "-네요", Mean = "感叹", Cat = "语末语尾", Rule = "接词干或先语末", Terminal = true, Freq = 6 },
+		new() { Id = "gunyo", Gram = "-군요", Mean = "原来如此", Cat = "语末语尾", Rule = "动词 → 는군요，形容词 → 군요", Terminal = true, Freq = 5 },
+		new() { Id = "deora", Gram = "-더라고요", Mean = "回想·转述", Cat = "语末语尾", Rule = "接词干或先语末", Terminal = true, Freq = 5 },
+		new() { Id = "jiyo", Gram = "-지요", Mean = "确认", Cat = "语末语尾", Rule = "接词干", Terminal = true, Freq = 6 },
+		new() { Id = "janha", Gram = "-잖아요", Mean = "不是…吗", Cat = "语末语尾", Rule = "接词干", Terminal = true, Freq = 5 },
+		new() { Id = "geodeun", Gram = "-거든요", Mean = "因为（提示）", Cat = "语末语尾", Rule = "接词干", Terminal = true, Freq = 5 },
+		new() { Id = "neundeyo", Gram = "-는데요", Mean = "背景·委婉", Cat = "语末语尾", Rule = "动词 → 는데요，形容词 → 은데요", Terminal = true, Freq = 6 },
 	};
 
 	static readonly Dictionary<string, KoGram> KOGM = buildgm();
@@ -192,6 +210,51 @@ static partial class KoConj {
 		add("줘", "eo");
 		add("해", "eo");
 		add("써", "eo");
+		add("고 싶지 않았어요", "goSip,jianh,past,hey");
+		add("고 싶지 않았습니다", "goSip,jianh,past,hap");
+		add("고 싶지 않아요", "goSip,jianh,hey");
+		add("고 싶지 않다", "goSip,jianh,da");
+		add("고 싶었어요", "goSip,past,hey");
+		add("고 싶었습니다", "goSip,past,hap");
+		add("고 싶었어", "goSip,past,eo");
+		add("고 싶어요", "goSip,hey");
+		add("고 싶습니다", "goSip,hap");
+		add("고 싶어", "goSip,eo");
+		add("고 싶다", "goSip,da");
+		add("수 없었어요", "suitN,past,hey");
+		add("수 없었습니다", "suitN,past,hap");
+		add("수 없어요", "suitN,hey");
+		add("수 없습니다", "suitN,hap");
+		add("수 없었다", "suitN,past,da");
+		add("수 없다", "suitN,da");
+		add("수 있었어요", "suit,past,hey");
+		add("수 있었습니다", "suit,past,hap");
+		add("수 있어요", "suit,hey");
+		add("수 있습니다", "suit,hap");
+		add("수 있었다", "suit,past,da");
+		add("수 있다", "suit,da");
+		add("야 했어요", "yaHada,past,hey");
+		add("야 했습니다", "yaHada,past,hap");
+		add("야 해요", "yaHada,hey");
+		add("야 합니다", "yaHada,hap");
+		add("야 했다", "yaHada,past,da");
+		add("야 한다", "yaHada,da");
+		add("지 말았어요", "jiMal,past,hey");
+		add("지 말아요", "jiMal,hey");
+		add("지 마세요", "jiMaseyo");
+		add("거였어요", "lGeoPast");
+		add("거예요", "lGeo");
+		add("까요", "lKka");
+		add("게요", "lGe");
+		add("는데요", "neundeyo");
+		add("은데요", "neundeyo");
+		add("는군요", "gunyo");
+		add("군요", "gunyo");
+		add("더라고요", "deora");
+		add("잖아요", "janha");
+		add("거든요", "geodeun");
+		add("지요", "jiyo");
+		add("네요", "neyo");
 		return list.OrderByDescending(x => x.Surf.Length).ThenBy(x => x.Surf, StringComparer.Ordinal).ToArray();
 	}
 
@@ -208,6 +271,7 @@ static partial class KoConj {
 		foreach (var (rest, ids) in paths) {
 			var stemSurf = rest.TrimEnd();
 			if (stemSurf.Length == 0) continue;
+			var hit = 0;
 			foreach (var (stem, extra) in restoreko(stemSurf)) {
 				if (stem.Length == 0) continue;
 				var lemma = stem + "다";
@@ -225,6 +289,7 @@ static partial class KoConj {
 				}
 				else alt.Verified = known == null;
 				alts.Add(alt);
+				if (alt.Verified && ++hit >= 2) break;
 			}
 		}
 		if (input.Length > 1 && input[^1] == '다') {
@@ -321,7 +386,7 @@ static partial class KoConj {
 		var hcum = h.Layers[^1].Cum;
 		var alt = new ParseAlt {
 			Lemma = h.Lemma, Kind = h.Kind, Irr = h.Irr,
-			Verified = h.Verified && t.Verified, Score = h.Score + t.Score - 100,
+			Verified = h.Verified && t.Verified, Score = h.Score + t.Score - 180,
 		};
 		foreach (var l in h.Layers) alt.Layers.Add(new ParseLayer { Gram = l.Gram, Mean = l.Mean, Cum = l.Cum, Rule = l.Rule, Con = l.Con });
 		alt.Layers.Add(new ParseLayer {
@@ -349,9 +414,9 @@ static partial class KoConj {
 			if (rest.Length <= p.Surf.Length || !rest.EndsWith(p.Surf, StringComparison.Ordinal)) continue;
 			var next = rest[..^p.Surf.Length];
 			if (next.Length == 0) continue;
-			foreach (var id in p.Ids) ids.Add(id);
+			ids.InsertRange(0, p.Ids);
 			peelko(orig, next, ids, outl, depth + 1, seen);
-			ids.RemoveRange(ids.Count - p.Ids.Length, p.Ids.Length);
+			ids.RemoveRange(0, p.Ids.Length);
 		}
 	}
 
@@ -366,10 +431,14 @@ static partial class KoConj {
 		var none = Array.Empty<string>();
 		add(r, none);
 		if (!r.EndsWith("시", StringComparison.Ordinal)) add(r + "시", none);
+		if (r.EndsWith("을", StringComparison.Ordinal) && r.Length > 1) add(r[..^1], none);
 		if (r.EndsWith("으", StringComparison.Ordinal)) add(r[..^1], none);
 		var syls = decall(r);
 		if (syls == null || syls.Count == 0) return outl;
 		var last = syls[^1];
+		if (syls.Count > 1 && last.Cho == CH_NG && last.Jong == 0 && (last.Jung == A || last.Jung == EO || last.Jung == YEO)) {
+			add(jn(cp(syls).GetRange(0, syls.Count - 1)), none);
+		}
 		if (last.Jong == JG_SS) {
 			var b = cp(syls);
 			b[^1].Jong = 0;
@@ -476,7 +545,7 @@ static partial class KoConj {
 			st.Con = "";
 			if (!applyko(st, close)) return null;
 		}
-		return st.Pre + jn(st.S);
+		return st.Fixed.Length > 0 ? st.Fixed : st.Pre + jn(st.S);
 	}
 
 	static bool applyko(KoState st, string id) {
@@ -518,6 +587,7 @@ static partial class KoConj {
 				g.Add(sy('겠'));
 				st.S = g;
 				st.Irr = "";
+				st.Hon = false;
 				return true;
 			case "hey":
 				if (st.Hon) {
@@ -683,8 +753,112 @@ static partial class KoConj {
 				st.S = decall(jn(st.S) + "건마는");
 				st.Irr = "";
 				return true;
+			case "goSip":
+				st.Pre += jn(st.S) + "고 ";
+				st.S = decall("싶");
+				st.Irr = "";
+				st.Kind = "a";
+				st.Word = "싶다";
+				st.Hon = false;
+				st.Past = false;
+				return true;
+			case "suit":
+				st.Pre += rlform(st.S) + " 수 ";
+				st.S = decall("있");
+				st.Irr = "";
+				st.Kind = "itda";
+				st.Word = "있다";
+				st.Hon = false;
+				st.Past = false;
+				return true;
+			case "suitN":
+				st.Pre += rlform(st.S) + " 수 ";
+				st.S = decall("없");
+				st.Irr = "";
+				st.Kind = "a";
+				st.Word = "없다";
+				st.Hon = false;
+				st.Past = false;
+				return true;
+			case "yaHada":
+				st.Pre += spokenae(st.S, st.Irr, false) + "야 ";
+				st.S = decall("하");
+				st.Irr = classify("하", decall("하"));
+				st.Kind = "v";
+				st.Word = "하다";
+				st.Hon = false;
+				st.Past = false;
+				return true;
+			case "jiMal":
+				st.Pre += jn(st.S) + "지 ";
+				st.S = decall("말");
+				st.Irr = "";
+				st.Kind = "v";
+				st.Word = "말다";
+				st.Hon = false;
+				st.Past = false;
+				return true;
+			case "jiMaseyo":
+				st.Fixed = st.Pre + jn(st.S) + "지 마세요";
+				st.Done = true;
+				return true;
+			case "lGeo":
+				st.Fixed = st.Pre + rlform(st.S) + " 거예요";
+				st.Done = true;
+				return true;
+			case "lGeoPast":
+				st.Fixed = st.Pre + rlform(st.S) + " 거였어요";
+				st.Done = true;
+				return true;
+			case "lKka":
+				st.Fixed = st.Pre + rlform(st.S) + "까요";
+				st.Done = true;
+				return true;
+			case "lGe":
+				st.Fixed = st.Pre + rlform(st.S) + "게요";
+				st.Done = true;
+				return true;
+			case "neyo":
+				st.Fixed = st.Pre + jn(st.S) + "네요";
+				st.Done = true;
+				return true;
+			case "gunyo":
+				st.Fixed = st.Pre + (st.Kind == "v" && !st.Past ? neun(st.S) : jn(st.S)) + "군요";
+				st.Done = true;
+				return true;
+			case "deora":
+				st.Fixed = st.Pre + jn(st.S) + "더라고요";
+				st.Done = true;
+				return true;
+			case "jiyo":
+				st.Fixed = st.Pre + jn(st.S) + "지요";
+				st.Done = true;
+				return true;
+			case "janha":
+				st.Fixed = st.Pre + jn(st.S) + "잖아요";
+				st.Done = true;
+				return true;
+			case "geodeun":
+				st.Fixed = st.Pre + jn(st.S) + "거든요";
+				st.Done = true;
+				return true;
+			case "neundeyo":
+				st.Fixed = st.Pre + neundeform(st.S, st.Irr, st.Kind, "요");
+				st.Done = true;
+				return true;
 		}
 		return false;
+	}
+
+	static string rlform(List<KoSyl> syls) {
+		if (syls == null || syls.Count == 0) return "";
+		var s = cp(syls);
+		if (s[^1].Jong == JG_R) return jn(s);
+		if (s[^1].Jong == 0) {
+			s[^1].Jong = JG_R;
+			return jn(s);
+		}
+		return jn(s) + "을";
 	}
 
 	static ParseAlt buildaltko(string lemma, string[] ids) {
@@ -768,6 +942,9 @@ static partial class KoConj {
 		return sb.ToString();
 	}
 }
+
+
+
 
 
 

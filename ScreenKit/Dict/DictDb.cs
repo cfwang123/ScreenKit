@@ -425,6 +425,46 @@ static class DictDb {
 	/// <summary>只要命中，不读词条正文。列表先列出来，标题和预览再按行取。</summary>
 	public static List<DictHit> SearchBrief(string rawq, string dict, int limit) => search(rawq, dict, limit, false);
 
+	/// <summary>只判有没有这个词条本身：前缀段里比对，不做中缀、词干和罗马字展开。词形分析要探几十个候选词，走完整检索太慢。</summary>
+	public static bool HasExact(string rawq, string dict) {
+		if (string.IsNullOrWhiteSpace(rawq)) return false;
+		var q = normalize(rawq);
+		if (q.Length == 0) return false;
+		var d = normdict(dict);
+		lock (dblock) {
+			if (!readyunlocked()) return false;
+			return exacthits(q, d).Count > 0;
+		}
+	}
+
+	/// <summary>同 <see cref="HasExact"/>，返回命中词条的 id，按词典顺序。</summary>
+	public static List<long> ExactIds(string rawq, string dict) {
+		var ids = new List<long>();
+		if (string.IsNullOrWhiteSpace(rawq)) return ids;
+		var q = normalize(rawq);
+		if (q.Length == 0) return ids;
+		var d = normdict(dict);
+		lock (dblock) {
+			if (!readyunlocked()) return ids;
+			foreach (var h in exacthits(q, d)) {
+				if (h.Id != 0 && !ids.Contains(h.Id)) ids.Add(h.Id);
+			}
+		}
+		return ids;
+	}
+
+	static List<DictHit> exacthits(string q, string d) {
+		var keep = new List<DictHit>();
+		var hits = new List<DictHit>();
+		prefixkeys(q, d, hits, 24);
+		foreach (var h in hits) {
+			var m = h.Matched ?? "";
+			if (m == q) keep.Add(h);
+			else if (m.Length > q.Length && m.StartsWith(q, StringComparison.Ordinal) && m[q.Length] >= '0' && m[q.Length] <= '9') keep.Add(h);
+		}
+		return keep;
+	}
+
 	static List<DictHit> search(string rawq, string dict, int limit, bool meta) {
 		if (limit < 1) limit = 1;
 		if (limit > SEARCH_MAX) limit = SEARCH_MAX;

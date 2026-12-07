@@ -5,12 +5,22 @@
 	if (typeof SK === "undefined" || !SK.regutil) return;
 
 	var PICKS = [
-		["ko", "먹으세요", "吃（敬语）"],
-		["ko", "먹고 있었어요", "正在吃（过去）"],
-		["ko", "도와 주세요", "请帮我"],
-		["ko", "갔어요", "去了"],
-		["ko", "좋았어요", "好（过去）"],
+		["ko", "먹고 싶었어요", "想吃（过去）"],
+		["ko", "먹을 수 없었어요", "没能吃成"],
+		["ko", "먹어야 했어요", "必须吃了"],
+		["ko", "먹지 말아요", "别吃"],
+		["ko", "먹지 마세요", "请不要吃"],
+		["ko", "먹을 거예요", "打算吃"],
+		["ko", "먹고 싶지 않았어요", "不想吃（过去）"],
+		["ko", "읽으시겠어요", "您要读吗"],
+		["ko", "도와 드렸어요", "帮了（敬语）"],
+		["ko", "먹었네요", "吃了呀"],
+		["ko", "먹을까요", "要吃吗"],
+		["ko", "먹는군요", "原来在吃"],
+		["ko", "공부해야 했어요", "必须学习了"],
+		["ko", "살 수 있어요", "能住"],
 		["ko", "몰라요", "不知道"],
+		["ko", "갔어요", "去了"],
 		["ko", "먹나", "吃吗（庆尚）"],
 		["ko", "먹슴다", "吃（咸镜）"],
 		["ja", "食べさせられました", "被迫吃了"],
@@ -143,6 +153,8 @@
 			return;
 		}
 		var alts = d.alts || [], html = "", i, j, a, l;
+		var tm = timestr(d.ms);
+		if (tm) html += '<div class="pz-time">' + esc(tm) + "</div>";
 		for (i = 0; i < alts.length; i++) {
 			a = alts[i];
 			html += '<div class="pz-alt">';
@@ -170,6 +182,18 @@
 			html += "</tbody></table></div>";
 		}
 		out.innerHTML = html;
+	}
+
+	function timestr(ms){
+		if (!ms) return "";
+		var a = tx("web.verb.tdict", "查词") + " " + fmtms(ms.dict);
+		a += " · " + tx("web.verb.tcalc", "计算") + " " + fmtms(ms.calc);
+		return a;
+	}
+
+	function fmtms(v){
+		v = Math.round(Number(v || 0) * 10) / 10;
+		return v < 1 ? "<1 ms" : Math.round(v) + " ms";
 	}
 
 	function errtip(err, word){

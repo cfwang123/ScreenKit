@@ -89,6 +89,10 @@ static partial class JpConj {
 			list.Add(new JaPeel { Surf = surf, Ids = ids.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries) });
 		}
 
+		add("させてください", "caus,tekudasai");
+		add("せてください", "caus5,tekudasai");
+		add("させています", "caus,teiru,masu");
+		add("させていた", "caus,teiru,past");
 		add("させられました", "caus,pass,masu,past");
 		add("させられた", "caus,pass,past");
 		add("させられて", "caus,pass,te");
@@ -200,7 +204,9 @@ static partial class JpConj {
 		peelja(input, new List<string>(), paths, 0, seen);
 		foreach (var (rest, ids) in paths) {
 			if (rest.Length == 0) continue;
+			var hit = 0;
 			foreach (var lemma in restoreja(rest)) {
+				if (hit >= 2) break;
 				foreach (var cls in jaclasses(lemma)) {
 					var text = composeja(lemma, cls, ids, null);
 					if (text == null || text != input) continue;
@@ -214,6 +220,7 @@ static partial class JpConj {
 					}
 					else alt.Verified = known == null;
 					alts.Add(alt);
+					if (alt.Verified) hit++;
 					break;
 				}
 			}
@@ -252,9 +259,9 @@ static partial class JpConj {
 			if (rest.Length <= p.Surf.Length || !rest.EndsWith(p.Surf, StringComparison.Ordinal)) continue;
 			var next = rest[..^p.Surf.Length];
 			if (next.Length == 0) continue;
-			foreach (var id in p.Ids) ids.Add(id);
+			ids.InsertRange(0, p.Ids);
 			peelja(next, ids, outl, depth + 1, seen);
-			ids.RemoveRange(ids.Count - p.Ids.Length, p.Ids.Length);
+			ids.RemoveRange(0, p.Ids.Length);
 		}
 	}
 
@@ -525,6 +532,7 @@ static partial class JpConj {
 		return s;
 	}
 }
+
 
 
 

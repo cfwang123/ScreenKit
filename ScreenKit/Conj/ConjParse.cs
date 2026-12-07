@@ -1,10 +1,13 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 
 namespace ScreenKit;
 
 /// <summary>词形反向分析：输入变形后的日/韩语词，拆成原形 + 逐层语尾。数据层在 KoParse.cs / JaParse.cs。</summary>
 static class ConjParse {
+	// 词头是否在词典里，跨请求复用。词典装好后同一进程里结果不变。
+	static readonly ConcurrentDictionary<string, bool> _known = new();
 	/// <summary>lang 可给 ko / ja，也给 auto 按文字猜。ui 决定释义语言。</summary>
 	public static ParseResult Parse(string lang, string q, string ui) {
 		var r = new ParseResult { Q = (q ?? "").Trim() };
@@ -13,24 +16,32 @@ static class ConjParse {
 		var l = picklang(lang, r.Q);
 		r.Lang = l;
 		var cache = new Dictionary<string, bool>(StringComparer.Ordinal);
+		var swdict = new System.Diagnostics.Stopwatch();
+		var swall = System.Diagnostics.Stopwatch.StartNew();
 		try {
-			if (!DictDb.Ready) DictDb.Init(DictWeb.DbPath);
+			if (!DictDb.Ready) {
+				swdict.Start();
+				DictDb.Init(DictWeb.DbPath);
+				swdict.Stop();
+			}
 		}
 		catch { }
 		bool known(string w) {
 			if (cache.TryGetValue(w, out var hit)) return hit;
+			var ck = l + "\u0001" + w;
+			if (_known.TryGetValue(ck, out hit)) {
+				cache[w] = hit;
+				return hit;
+			}
 			var ok = false;
+			swdict.Start();
 			try {
-				if (DictDb.Ready) {
-					var hits = DictDb.Search(w, l, 6);
-					if (hits != null) {
-						foreach (var h in hits) {
-							if (samehead(h.Headword, w) || samehead(h.Kanji, w)) { ok = true; break; }
-						}
-					}
-				}
+				if (DictDb.Ready) ok = DictDb.HasExact(w, l);
 			}
 			catch { }
+			swdict.Stop();
+			if (_known.Count > 20000) _known.Clear();
+			_known[ck] = ok;
 			cache[w] = ok;
 			return ok;
 		}
@@ -44,9 +55,15 @@ static class ConjParse {
 		}
 		if (alts == null || alts.Count == 0) { r.Err = "none"; return r; }
 		foreach (var a in alts) {
-			a.Mean = meaning(a.Lemma, l, ui);
+			swdict.Start();
+			try { a.Mean = meaning(a.Lemma, l, ui); }
+			catch { }
+			swdict.Stop();
 			if (a.Layers.Count > 0) a.Layers[0].Mean = a.Mean;
 		}
+		swall.Stop();
+		r.MsDict = Math.Round(swdict.Elapsed.TotalMilliseconds, 1);
+		r.MsCalc = Math.Max(0, Math.Round(swall.Elapsed.TotalMilliseconds - swdict.Elapsed.TotalMilliseconds, 1));
 		r.Ok = true;
 		r.Alts = alts;
 		return r;
@@ -66,24 +83,27 @@ static class ConjParse {
 	static string meaning(string lemma, string lang, string ui) {
 		try {
 			if (!DictDb.Ready || string.IsNullOrEmpty(lemma)) return "";
-			var ids = DictDb.SearchIds(lemma, lang);
-			if (ids == null || ids.Count == 0) return "";
+			// 只按词头本身取词条，不做词干/中缀展开，省掉全表扫描。
+			var ids = DictDb.ExactIds(lemma, lang);
+			if (ids.Count == 0) return "";
 			DictEntry best = null;
 			var bestScore = int.MinValue;
+			var got = 0;
 			foreach (var id in ids) {
+				if (got >= 3) break;
 				var e = DictDb.Get(id);
 				if (e == null) continue;
-				var score = 0;
-				if (samehead(e.Headword, lemma) || samehead(e.Kanji, lemma)) score += 1000;
+				got++;
+				var score = (e.Senses?.Count ?? 0) * 5;
 				if (samehead(e.Word, lemma)) score += 50;
-				if (samehead(e.Reading, lemma)) score += 20;
-				score += (e.Senses?.Count ?? 0) * 5;
+				if (samehead(e.Kanji, lemma)) score += 20;
 				if (score > bestScore) {
 					bestScore = score;
 					best = e;
 				}
 			}
-			if (best?.Senses == null) return "";
+			if (best == null) return "";
+			if (best.Senses == null) return "";
 			foreach (var s in best.Senses) {
 				var t = gloss(s, ui);
 				if (!string.IsNullOrEmpty(t)) return t;

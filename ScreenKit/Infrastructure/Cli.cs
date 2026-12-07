@@ -8975,7 +8975,7 @@ INSERT INTO ja_word(reading,text,rank) VALUES('きょう','今日',1);";
 			Out($"[conj-parse] {r.Q} lang={r.Lang} err={r.Err}");
 			return 1;
 		}
-		Out($"[conj-parse] {r.Q} lang={r.Lang} alts={r.Alts.Count}");
+		Out($"[conj-parse] {r.Q} lang={r.Lang} alts={r.Alts.Count} dict={r.MsDict}ms calc={r.MsCalc}ms");
 		foreach (var a in r.Alts) {
 			Out($"  {a.Lemma}　{a.Mean}  kind={a.Kind} irr={a.Irr} v={a.Verified} tags={string.Join("/", a.Tags)}");
 			foreach (var l in a.Layers) Out($"    {l.Gram}\t{l.Cum}\t{l.Rule}\t{l.Con}");

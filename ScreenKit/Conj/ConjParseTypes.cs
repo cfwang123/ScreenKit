@@ -31,4 +31,7 @@ sealed class ParseResult {
 	public string Q = "";
 	public string Lang = "";
 	public List<ParseAlt> Alts = new();
+	public double MsDict;
+	public double MsCalc;
 }
+

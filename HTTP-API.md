@@ -403,7 +403,7 @@ Reverse form analysis: give an inflected Japanese or Korean form, get the dictio
 { "lang": "ko", "q": "먹으세요", "ui": "zh" }
 ```
 
-**Response `data`:** `ok`, `err` (`empty` / `toolong` / `none`), `q`, `lang`, `alts`. Each `alts` item: `lemma` dictionary form, `kind`, `irr` irregular class, `mean` gloss, `tags`, `verified` (found in dictionary), `layers`. Each layer: `g` grammar (e.g. `-으시-`), `m` meaning, `c` cumulative form (last one equals the input), `r` rule, `s` contraction. The first layer is the dictionary form itself.
+**Response `data`:** `ok`, `err` (`empty` / `toolong` / `none`), `q`, `lang`, `ms` (`dict` lookup ms, `calc` compute ms), `alts`. Each `alts` item: `lemma` dictionary form, `kind`, `irr` irregular class, `mean` gloss, `tags`, `verified` (found in dictionary), `layers`. Each layer: `g` grammar (e.g. `-으시-`), `m` meaning, `c` cumulative form (last one equals the input), `r` rule, `s` contraction. The first layer is the dictionary form itself.
 
 ---
 ## 5.5.3 GET/POST `/api/fx`
@@ -1262,5 +1262,6 @@ Android app: [android/README.md](android/README.md).
 - Implementation: `ScreenKit/Ocr/HttpOcrServer.cs` · `HttpOcrServer.Face.cs` · `HttpOcrServer.Translate.cs` · `HttpOcrServer.Qr.cs`
 - Config: `config.toml` (`http_enabled` / `http_lan` / `http_port` / `service_mode`)
 - Overview: [README.md](README.md) · [README.zh.md](README.zh.md)
+
 
 
