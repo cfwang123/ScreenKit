@@ -335,7 +335,7 @@ static partial class KoConj {
 			break;
 		}
 		var best = new List<ParseAlt>();
-		foreach (var a in alts.OrderByDescending(x => x.Verified).ThenByDescending(x => x.Score).ThenBy(x => x.Layers.Count)) {
+		foreach (var a in alts.OrderByDescending(x => x.Verified).ThenByDescending(x => x.Score).ThenByDescending(x => x.Layers.Count)) {
 			if (best.Exists(x => x.Lemma == a.Lemma)) continue;
 			best.Add(a);
 			if (best.Count >= 3) break;
@@ -436,15 +436,21 @@ static partial class KoConj {
 		var syls = decall(r);
 		if (syls == null || syls.Count == 0) return outl;
 		var last = syls[^1];
-		if (syls.Count > 1 && last.Cho == CH_NG && last.Jong == 0 && (last.Jung == A || last.Jung == EO || last.Jung == YEO)) {
+		if (syls.Count > 1 && last.Cho == CH_NG && last.Jong == 0 && (last.Jung == A || last.Jung == EO || last.Jung == YEO || last.Jung == EU)) {
 			add(jn(cp(syls).GetRange(0, syls.Count - 1)), none);
 		}
 		if (last.Jong == JG_SS) {
 			var b = cp(syls);
 			b[^1].Jong = 0;
-			add(jn(b), new[] { "past" });
-			foreach (var v in vowelinv(b)) add(v, new[] { "past" });
-			foreach (var v in codayinv(r, b)) add(v, new[] { "past" });
+			var strip = new List<string> { jn(b) };
+			strip.AddRange(vowelinv(b));
+			strip.AddRange(codayinv(r, b));
+			foreach (var s in strip) {
+				add(s, new[] { "past" });
+				// 셨 = 시 + 었：把敬语 시 也算回语尾。
+				if (s.Length > 2 && s.EndsWith("으시", StringComparison.Ordinal)) add(s[..^2], new[] { "si", "past" });
+				else if (s.Length > 1 && s.EndsWith("시", StringComparison.Ordinal)) add(s[..^1], new[] { "si", "past" });
+			}
 		}
 		if (last.Jong != 0) {
 			var b = cp(syls);
@@ -571,6 +577,8 @@ static partial class KoConj {
 				if (st.Hon) {
 					st.S = decall(honat(st.S));
 					st.Con = "시 + 었 → 셨（缩略）";
+					// 셨 已经把敬语缩进来了，后面的 -아/어요 直接接在 셨 上，不再走 시+어 缩略。
+					st.Hon = false;
 				}
 				else {
 					var before = jn(st.S);
@@ -942,6 +950,7 @@ static partial class KoConj {
 		return sb.ToString();
 	}
 }
+
 
 
 
