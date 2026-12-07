@@ -1579,3 +1579,24 @@ html[data-ufont] .uwide .emjcell .emjg { font-family: var(--ufont), sans-serif; 
 .jv-hit { background: #fde68a; border-radius: 3px; }
 .jv-stat { flex: none; margin-top: 6px; min-height: 1.2em; color: var(--muted); font-size: 12px; }
 .jv-stat.jv-bad { color: var(--danger); }
+
+/* 日韩词形分析 */
+.pz-row { align-items: flex-end; }
+.pz-row > label { width: auto; }
+.pz-row > .pz-lang { flex: 0 0 96px; }
+.pz-row > .pz-word { flex: 1 1 360px; max-width: 560px; }
+.pz-out { overflow-x: auto; }
+.pz-alt { margin: 10px 0 18px; }
+.pz-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 6px; }
+.pz-lemma { font-size: 18px; font-weight: 600; }
+.pz-mean { color: var(--ink); }
+.pz-tag { font-size: 12px; line-height: 18px; color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 0 8px; }
+.pz-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.pz-tbl th, .pz-tbl td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; }
+.pz-tbl th { background: #f6f7f9; font-weight: 600; white-space: nowrap; }
+.pz-g { white-space: nowrap; font-weight: 600; }
+.pz-c { white-space: nowrap; }
+.pz-empty { color: var(--muted); padding: 12px 0; }
+@media (max-width: 760px) {
+	.pz-tbl th, .pz-tbl td { padding: 4px 6px; }
+}

@@ -1,0 +1,774 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace ScreenKit;
+
+sealed class KoGram {
+	public string Id = "";
+	public string Gram = "";
+	public string Mean = "";
+	public string Cat = "";
+	public string Rule = "";
+	public string Con = "";
+	public string Close = "";
+	public bool Terminal;
+	public int Freq = 5;
+	public string Tag = "";
+}
+
+sealed class KoPeel {
+	public string Surf = "";
+	public string[] Ids = Array.Empty<string>();
+}
+
+static partial class KoConj {
+	const int JG_D = 7, JG_S = 19;
+
+	sealed class KoState {
+		public string Pre = "";
+		public List<KoSyl> S = new();
+		public string Irr = "";
+		public string Kind = "v";
+		public bool Hon, Past, Done;
+		public string Word = "";
+		public string Con = "";
+	}
+
+	static readonly KoGram[] KOG = {
+		new() { Id = "si", Gram = "-으시-", Mean = "主体敬语", Cat = "先语末语尾", Rule = "接词干；带收音 → 으시", Close = "close", Freq = 8 },
+		new() { Id = "past", Gram = "-았/었-", Mean = "过去", Cat = "先语末语尾", Rule = "接词干；末元音 아/오 → 았，其余 → 었", Close = "close", Freq = 9 },
+		new() { Id = "get", Gram = "-겠-", Mean = "推测·意志", Cat = "先语末语尾", Rule = "接词干或先语末", Close = "close", Freq = 6 },
+		new() { Id = "hey", Gram = "-아/어요", Mean = "해요体·准敬阶", Cat = "语末语尾", Rule = "接词干或先语末", Terminal = true, Freq = 10 },
+		new() { Id = "hap", Gram = "-(스)ㅂ니다", Mean = "尊敬阶", Cat = "语末语尾", Rule = "带收音 → 습니다，开音节 → ㅂ니다", Terminal = true, Freq = 8 },
+		new() { Id = "haq", Gram = "-(스)ㅂ니까", Mean = "尊敬阶疑问", Cat = "语末语尾", Rule = "带收音 → 습니까，开音节 → ㅂ니까", Terminal = true, Freq = 6 },
+		new() { Id = "da", Gram = "-다/는다", Mean = "卑阶", Cat = "语末语尾", Rule = "动词 → 는다，形容词 → 다", Terminal = true, Freq = 7 },
+		new() { Id = "eo", Gram = "-아/어", Mean = "平语", Cat = "语末语尾", Rule = "接词干；末元音与 아/어 缩合", Terminal = true, Freq = 9 },
+		new() { Id = "go", Gram = "-고", Mean = "并列", Cat = "连接语尾", Rule = "接词干", Terminal = true, Freq = 10 },
+		new() { Id = "ji", Gram = "-지", Mean = "断定", Cat = "连接语尾", Rule = "接词干", Terminal = true, Freq = 9 },
+		new() { Id = "seo", Gram = "-아/어서", Mean = "然后·原因", Cat = "连接语尾", Rule = "接词干；末元音与 아/어 缩合", Terminal = true, Freq = 9 },
+		new() { Id = "myeon", Gram = "-(으)면", Mean = "条件", Cat = "连接语尾", Rule = "带收音 → 으면", Terminal = true, Freq = 9 },
+		new() { Id = "nikka", Gram = "-(으)니까", Mean = "原因", Cat = "连接语尾", Rule = "带收音 → 으니까", Terminal = true, Freq = 9 },
+		new() { Id = "jiman", Gram = "-지만", Mean = "转折", Cat = "连接语尾", Rule = "接词干", Terminal = true, Freq = 8 },
+		new() { Id = "neunde", Gram = "-(으)ㄴ데", Mean = "背景", Cat = "连接语尾", Rule = "动词 → 는데，形容词 → 은데", Terminal = true, Freq = 8 },
+		new() { Id = "reo", Gram = "-(으)러", Mean = "目的", Cat = "连接语尾", Rule = "带收音 → 으러", Terminal = true, Freq = 7 },
+		new() { Id = "ryeogo", Gram = "-(으)려고", Mean = "打算", Cat = "连接语尾", Rule = "带收音 → 으려고", Terminal = true, Freq = 7 },
+		new() { Id = "ge", Gram = "-게", Mean = "方式", Cat = "连接语尾", Rule = "接词干", Terminal = true, Freq = 8 },
+		new() { Id = "dorok", Gram = "-도록", Mean = "使·直到", Cat = "连接语尾", Rule = "接词干", Terminal = true, Freq = 6 },
+		new() { Id = "goitda", Gram = "-고 있다", Mean = "正在做", Cat = "补助动词构成", Rule = "动词词干 + 고 + 있다，作一层", Close = "close", Freq = 9 },
+		new() { Id = "jianh", Gram = "-지 않다", Mean = "否定", Cat = "补助动词构成", Rule = "词干 + 지 + 않다，作一层", Close = "close", Freq = 8 },
+		new() { Id = "sipio", Gram = "-(으)십시오", Mean = "尊敬阶命令", Cat = "语末语尾", Rule = "带收音 → 으십시오", Terminal = true, Freq = 6 },
+		new() { Id = "bsida", Gram = "-(으)ㅂ시다", Mean = "尊敬阶劝诱", Cat = "语末语尾", Rule = "带收音 → 읍시다", Terminal = true, Freq = 6 },
+		new() { Id = "ja", Gram = "-자", Mean = "劝诱", Cat = "语末语尾", Rule = "接词干", Terminal = true, Freq = 6 },
+		new() { Id = "hao", Gram = "-오/-소", Mean = "하오体", Cat = "语末语尾", Rule = "开音节 → 오，闭音节 → 소", Terminal = true, Freq = 3 },
+		new() { Id = "gsna", Gram = "-나", Mean = "경상 疑问", Cat = "方言·语末语尾", Rule = "庆尚道，接词干；标准语 -느냐", Terminal = true, Freq = 3, Tag = "gs" },
+		new() { Id = "gsno", Gram = "-노", Mean = "경상 感叹", Cat = "方言·语末语尾", Rule = "庆尚道，接词干；标准语 -네", Terminal = true, Freq = 2, Tag = "gs" },
+		new() { Id = "jejusuda", Gram = "-수다", Mean = "济州 陈述", Cat = "方言·语末语尾", Rule = "济州，动词接 해体形；形容词接词干", Terminal = true, Freq = 2, Tag = "jj" },
+		new() { Id = "hamseum", Gram = "-슴다", Mean = "咸镜 陈述", Cat = "方言·语末语尾", Rule = "咸镜道，标准语 니다", Terminal = true, Freq = 2, Tag = "hg" },
+		new() { Id = "munhwabne", Gram = "-ㅂ네다", Mean = "文化语 陈述", Cat = "方言·语末语尾", Rule = "朝鲜文化语，标准语 니다", Terminal = true, Freq = 2, Tag = "kp" },
+		new() { Id = "archeura", Gram = "-으라", Mean = "古代 命令", Cat = "古语·语末语尾", Rule = "接词干，带收音 → 으라", Terminal = true, Freq = 2, Tag = "arch" },
+		new() { Id = "archnoni", Gram = "-노니", Mean = "古代 陈述", Cat = "古语·连接语尾", Rule = "接词干", Terminal = true, Freq = 2, Tag = "arch" },
+		new() { Id = "archgeon", Gram = "-건마는", Mean = "古代 转折", Cat = "古语·连接语尾", Rule = "接词干", Terminal = true, Freq = 2, Tag = "arch" },
+	};
+
+	static readonly Dictionary<string, KoGram> KOGM = buildgm();
+
+	static Dictionary<string, KoGram> buildgm() {
+		var map = new Dictionary<string, KoGram>(StringComparer.Ordinal);
+		foreach (var g in KOG) map[g.Id] = g;
+		return map;
+	}
+
+	static readonly KoPeel[] KOP = buildpeel();
+
+	static KoPeel[] buildpeel() {
+		var list = new List<KoPeel>();
+		void add(string surf, string ids) {
+			var arr = ids.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+			list.Add(new KoPeel { Surf = surf, Ids = arr });
+		}
+		add("으셨어요", "si,past,hey");
+		add("셨어요", "si,past,hey");
+		add("으셨습니다", "si,past,hap");
+		add("셨습니다", "si,past,hap");
+		add("으셨다", "si,past,da");
+		add("셨다", "si,past,da");
+		add("으세요", "si,hey");
+		add("세요", "si,hey");
+		add("으시", "si");
+		add("시", "si");
+		add("으십시오", "sipio");
+		add("십시오", "sipio");
+		add("었습니다", "past,hap");
+		add("았습니다", "past,hap");
+		add("였습니다", "past,hap");
+		add("었어요", "past,hey");
+		add("았어요", "past,hey");
+		add("였어요", "past,hey");
+		add("었다", "past,da");
+		add("았다", "past,da");
+		add("였다", "past,da");
+		add("었는데", "past,neunde");
+		add("았는데", "past,neunde");
+		add("었지만", "past,jiman");
+		add("았지만", "past,jiman");
+		add("었고", "past,go");
+		add("았고", "past,go");
+		add("겠습니다", "get,hap");
+		add("겠어요", "get,hey");
+		add("겠다", "get,da");
+		add("었", "past");
+		add("았", "past");
+		add("였", "past");
+		add("겠", "get");
+		add("습니다", "hap");
+		add("습니까", "haq");
+		add("니다", "hap");
+		add("니까", "haq");
+		add("니까", "nikka");
+		add("으니까", "nikka");
+		add("는다", "da");
+		add("다", "da");
+		add("어요", "hey");
+		add("아요", "hey");
+		add("여요", "hey");
+		add("요", "hey");
+		add("어서", "seo");
+		add("아서", "seo");
+		add("여서", "seo");
+		add("해서", "seo");
+		add("와서", "seo");
+		add("워서", "seo");
+		add("봐서", "seo");
+		add("줘서", "seo");
+		add("써서", "seo");
+		add("서", "seo");
+		add("으면", "myeon");
+		add("면", "myeon");
+		add("지만", "jiman");
+		add("은데", "neunde");
+		add("는데", "neunde");
+		add("으러", "reo");
+		add("러", "reo");
+		add("으려고", "ryeogo");
+		add("려고", "ryeogo");
+		add("도록", "dorok");
+		add("고 있습니다", "goitda,hap");
+		add("고 있었습니다", "goitda,past,hap");
+		add("고 있어요", "goitda,hey");
+		add("고 있었어요", "goitda,past,hey");
+		add("고 있다", "goitda,da");
+		add("고 있었다", "goitda,past,da");
+		add("고 있어", "goitda,eo");
+		add("고 있", "goitda");
+		add("지 않습니다", "jianh,hap");
+		add("지 않아요", "jianh,hey");
+		add("지 않다", "jianh,da");
+		add("지 않", "jianh");
+		add("읍시다", "bsida");
+		add("시다", "bsida");
+		add("자", "ja");
+		add("고", "go");
+		add("지", "ji");
+		add("게", "ge");
+		add("오", "hao");
+		add("소", "hao");
+		add("나", "gsna");
+		add("노", "gsno");
+		add("수다", "jejusuda");
+		add("슴다", "hamseum");
+		add("습네다", "munhwabne");
+		add("네다", "munhwabne");
+		add("으라", "archeura");
+		add("라", "archeura");
+		add("노니", "archnoni");
+		add("건마는", "archgeon");
+		add("어", "eo");
+		add("아", "eo");
+		add("여", "eo");
+		add("와", "eo");
+		add("워", "eo");
+		add("봐", "eo");
+		add("줘", "eo");
+		add("해", "eo");
+		add("써", "eo");
+		return list.OrderByDescending(x => x.Surf.Length).ThenBy(x => x.Surf, StringComparer.Ordinal).ToArray();
+	}
+
+
+	internal static List<ParseAlt> ParseKo(string q) => ParseKo(q, null);
+
+	internal static List<ParseAlt> ParseKo(string q, Func<string, bool> known) {
+		var alts = new List<ParseAlt>();
+		var input = normko(q);
+		if (input.Length == 0) return alts;
+		var seen = new HashSet<string>(StringComparer.Ordinal);
+		var paths = new List<(string rest, string[] ids)>();
+		peelko(input, input, new List<string>(), paths, 0, seen);
+		foreach (var (rest, ids) in paths) {
+			var stemSurf = rest.TrimEnd();
+			if (stemSurf.Length == 0) continue;
+			foreach (var (stem, extra) in restoreko(stemSurf)) {
+				if (stem.Length == 0) continue;
+				var lemma = stem + "다";
+				if (!HasHangul(lemma)) continue;
+				var full = extra.Concat(ids).ToArray();
+				var text = composeko(lemma, full, null);
+				if (text == null || squashtext(text) != squashtext(input)) continue;
+				var alt = buildaltko(lemma, full);
+				if (alt == null) continue;
+				var key = alt.Lemma + "\u0001" + string.Join(",", full);
+				if (!seen.Add(key)) continue;
+				if (known != null && known(lemma)) {
+					alt.Verified = true;
+					alt.Score += 100;
+				}
+				else alt.Verified = known == null;
+				alts.Add(alt);
+			}
+		}
+		if (input.Length > 1 && input[^1] == '다') {
+			var bare = input[..^1];
+			var syls = decall(bare);
+			if (syls != null) {
+				var irr = classify(bare, syls);
+				var kind = decidekind(input, bare, syls, irr, "");
+				var alt = new ParseAlt {
+					Lemma = input, Kind = kind, Irr = irr == "reg" ? "" : irr,
+					Verified = known != null && known(input),
+					Score = known != null && known(input) ? 100 : 0,
+					Layers = { new ParseLayer { Gram = input, Mean = "", Cum = input, Rule = baseruleko(kind, irr, bare), Con = "" } },
+				};
+				alts.Add(alt);
+			}
+		}
+		if (input.IndexOf(' ') > 0) {
+			var ph = phraseko(input, known);
+			if (ph != null) alts.Add(ph);
+		}
+		foreach (var neg in new[] { "안 ", "못 " }) {
+			if (!input.StartsWith(neg, StringComparison.Ordinal)) continue;
+			var sub = ParseKo(input[neg.Length..], known);
+			if (sub.Count == 0) continue;
+			var one = sub[0];
+			var pre = new ParseAlt {
+				Lemma = one.Lemma, Kind = one.Kind, Irr = one.Irr, Mean = one.Mean,
+				Verified = one.Verified, Score = one.Score + 3,
+			};
+			pre.Layers.Add(new ParseLayer {
+				Gram = neg.Trim(), Mean = neg == "안 " ? "短否定" : "不能（短否定）",
+				Cum = neg + one.Layers[0].Cum, Rule = "副词，放在谓词前，与后面分写", Con = "",
+			});
+			for (var k = 1; k < one.Layers.Count; k++) {
+				var l = one.Layers[k];
+				pre.Layers.Add(new ParseLayer { Gram = l.Gram, Mean = l.Mean, Cum = neg + l.Cum, Rule = l.Rule, Con = l.Con });
+			}
+			var tg = new List<string>(one.Tags);
+			tg.Insert(0, neg.Trim());
+			pre.Tags = tg;
+			alts.Add(pre);
+			break;
+		}
+		var best = new List<ParseAlt>();
+		foreach (var a in alts.OrderByDescending(x => x.Verified).ThenByDescending(x => x.Score).ThenBy(x => x.Layers.Count)) {
+			if (best.Exists(x => x.Lemma == a.Lemma)) continue;
+			best.Add(a);
+			if (best.Count >= 3) break;
+		}
+		if (known != null && best.Exists(x => x.Verified)) best.RemoveAll(x => !x.Verified);
+		return best;
+	}
+
+	static readonly HashSet<string> AUXKO = new(StringComparer.Ordinal) {
+		"주다", "드리다", "있다", "계시다", "보다", "버리다", "놓다", "두다", "가다", "오다", "싶다", "말다", "않다", "대다", "주무시다",
+	};
+
+	static readonly HashSet<string> CONNKO = new(StringComparer.Ordinal) {
+		"-아/어", "-고", "-지", "-아/어서", "-게", "-도록",
+	};
+
+	static string auxmean(string lemma) => lemma switch {
+		"주다" => "补助（为别人做）",
+		"드리다" => "补助（谦让，为别人做）",
+		"있다" => "补助（正在/状态）",
+		"계시다" => "补助（正在/状态，敬语）",
+		"보다" => "补助（尝试）",
+		"버리다" => "补助（做完、遗憾）",
+		"놓다" => "补助（预先做好）",
+		"두다" => "补助（做好放着）",
+		"가다" => "补助（持续下去）",
+		"오다" => "补助（一直至今）",
+		"싶다" => "补助（想做）",
+		"말다" => "补助（禁止）",
+		"않다" => "补助（否定）",
+		"대다" => "补助（一个劲儿）",
+		_ => "补助动词",
+	};
+
+	static ParseAlt phraseko(string input, Func<string, bool> known) {
+		var at = input.LastIndexOf(' ');
+		if (at <= 0 || at >= input.Length - 1) return null;
+		var head = input[..at];
+		var tail = input[(at + 1)..];
+		var ha = ParseKo(head, known);
+		var ta = ParseKo(tail, known);
+		var h = ha.FirstOrDefault(x => x.Verified) ?? ha.FirstOrDefault();
+		if (h == null || h.Layers.Count < 2) return null;
+		if (!CONNKO.Contains(h.Layers[^1].Gram)) return null;
+		var t = ta.FirstOrDefault(x => x.Verified && AUXKO.Contains(x.Lemma))
+			?? ta.FirstOrDefault(x => AUXKO.Contains(x.Lemma));
+		if (t == null) return null;
+		var hcum = h.Layers[^1].Cum;
+		var alt = new ParseAlt {
+			Lemma = h.Lemma, Kind = h.Kind, Irr = h.Irr,
+			Verified = h.Verified && t.Verified, Score = h.Score + t.Score - 100,
+		};
+		foreach (var l in h.Layers) alt.Layers.Add(new ParseLayer { Gram = l.Gram, Mean = l.Mean, Cum = l.Cum, Rule = l.Rule, Con = l.Con });
+		alt.Layers.Add(new ParseLayer {
+			Gram = t.Lemma, Mean = auxmean(t.Lemma), Cum = hcum + " " + t.Lemma,
+			Rule = "补助动词，接连接形，与前面分写", Con = "",
+		});
+		foreach (var l in t.Layers.Skip(1)) {
+			alt.Layers.Add(new ParseLayer { Gram = l.Gram, Mean = l.Mean, Cum = hcum + " " + l.Cum, Rule = l.Rule, Con = l.Con });
+		}
+		var tags = new List<string>();
+		if (t.Layers.Exists(l => l.Gram == "-으시-")) tags.Add("敬语");
+		tags.Add(t.Layers.Exists(l => l.Gram == "-았/었-") ? "过去" : "现在");
+		if (t.Layers.Count > 1) tags.Add(t.Layers[^1].Mean);
+		alt.Tags = tags;
+		return alt;
+	}
+
+	static void peelko(string orig, string rest, List<string> ids, List<(string, string[])> outl, int depth, HashSet<string> seen) {
+		if (depth > 0) {
+			var key = rest + "\u0001" + string.Join(",", ids);
+			if (seen.Add(key)) outl.Add((rest, ids.ToArray()));
+		}
+		if (depth >= 4 || rest.Length <= 1) return;
+		foreach (var p in KOP) {
+			if (rest.Length <= p.Surf.Length || !rest.EndsWith(p.Surf, StringComparison.Ordinal)) continue;
+			var next = rest[..^p.Surf.Length];
+			if (next.Length == 0) continue;
+			foreach (var id in p.Ids) ids.Add(id);
+			peelko(orig, next, ids, outl, depth + 1, seen);
+			ids.RemoveRange(ids.Count - p.Ids.Length, p.Ids.Length);
+		}
+	}
+
+	static List<(string stem, string[] extra)> restoreko(string r) {
+		var outl = new List<(string, string[])>();
+		var seen = new HashSet<string>(StringComparer.Ordinal);
+		void add(string s, string[] ex) {
+			if (string.IsNullOrEmpty(s) || !HasHangul(s)) return;
+			var key = s + "\u0001" + string.Join(",", ex);
+			if (seen.Add(key)) outl.Add((s, ex));
+		}
+		var none = Array.Empty<string>();
+		add(r, none);
+		if (!r.EndsWith("시", StringComparison.Ordinal)) add(r + "시", none);
+		if (r.EndsWith("으", StringComparison.Ordinal)) add(r[..^1], none);
+		var syls = decall(r);
+		if (syls == null || syls.Count == 0) return outl;
+		var last = syls[^1];
+		if (last.Jong == JG_SS) {
+			var b = cp(syls);
+			b[^1].Jong = 0;
+			add(jn(b), new[] { "past" });
+			foreach (var v in vowelinv(b)) add(v, new[] { "past" });
+			foreach (var v in codayinv(r, b)) add(v, new[] { "past" });
+		}
+		if (last.Jong != 0) {
+			var b = cp(syls);
+			b[^1].Jong = 0;
+			add(jn(b), none);
+		}
+		else {
+			foreach (var c in new[] { JG_D, JG_B, JG_S, JG_N, JG_H }) {
+				var b = cp(syls);
+				b[^1].Jong = c;
+				add(jn(b), none);
+			}
+		}
+		foreach (var v in vowelinv(syls)) add(v, none);
+		foreach (var v in codayinv(r, syls)) add(v, none);
+		var prev = syls.Count >= 2 ? syls[^2] : null;
+		var pre = jn(cp(syls).GetRange(0, syls.Count - 1));
+		if (last.Cho == CH_NG && (last.Jung == WA || last.Jung == WEO || last.Jung == U) && syls.Count >= 2) {
+			var b = cp(syls);
+			b.RemoveAt(b.Count - 1);
+			b[^1].Jong = JG_B;
+			add(jn(b), none);
+			add(jn(b), new[] { "past" });
+		}
+		if (last.Cho == CH_NG && last.Jong == 0 && syls.Count >= 2) {
+			if (prev != null && prev.Jong == JG_R) {
+				var b = cp(syls);
+				b.RemoveAt(b.Count - 1);
+				b[^1].Jong = JG_D;
+				add(jn(b), none);
+			}
+			var b2 = cp(syls);
+			b2.RemoveAt(b2.Count - 1);
+			b2[^1].Jong = JG_S;
+			add(jn(b2), none);
+		}
+		if (prev != null && prev.Jong == JG_R && last.Cho == CH_R) {
+			var b = cp(syls);
+			b.RemoveAt(b.Count - 1);
+			b[^1].Jong = 0;
+			add(jn(b) + "르", none);
+			add(jn(b) + "르", new[] { "past" });
+		}
+		if ((last.Jung == AE || last.Jung == EO) && last.Jong == 0) {
+			foreach (var v in new[] { A, EO }) {
+				var b = cp(syls);
+				b[^1].Jung = v;
+				b[^1].Jong = JG_H;
+				add(jn(b), none);
+			}
+		}
+		return outl;
+	}
+
+	static IEnumerable<string> vowelinv(List<KoSyl> syls) {
+		var s = cp(syls);
+		var a = s[^1];
+		if (a.Jong != 0) yield break;
+		int[] vs = { A, EO, O, U, EU, I, AE, E, YEO, YA, WA, WEO };
+		foreach (var v in vs) {
+			if (v == a.Jung) continue;
+			var b = cp(s);
+			b[^1].Jung = v;
+			yield return jn(b);
+		}
+	}
+
+	static IEnumerable<string> codayinv(string r, List<KoSyl> syls) {
+		var s = cp(syls);
+		var last = s[^1];
+		if (last.Jong != 0) yield break;
+		if (s.Count < 2) yield break;
+		int[] vs = { A, EO, AE };
+		int[] cs = { JG_D, JG_S };
+		foreach (var v in vs) {
+			foreach (var c in cs) {
+				var b = cp(s);
+				b[^1].Jung = v;
+				b[^1].Jong = c;
+				yield return jn(b);
+			}
+		}
+	}
+
+	static string composeko(string lemma, string[] ids, string close) {
+		if (lemma.Length < 2 || lemma[^1] != '다') return null;
+		var stem = lemma[..^1];
+		var syls = decall(stem);
+		if (syls == null) return null;
+		var st = new KoState { Word = lemma, S = syls };
+		st.Irr = classify(stem, syls);
+		st.Kind = decidekind(lemma, stem, syls, st.Irr, "");
+		foreach (var id in ids) {
+			st.Con = "";
+			if (!applyko(st, id)) return null;
+		}
+		if (!string.IsNullOrEmpty(close)) {
+			st.Con = "";
+			if (!applyko(st, close)) return null;
+		}
+		return st.Pre + jn(st.S);
+	}
+
+	static bool applyko(KoState st, string id) {
+		if (st.Done) return false;
+		var res = applyko2(st, id);
+		if (res && KOGM.TryGetValue(id, out var g) && g.Terminal) st.Done = true;
+		return res;
+	}
+
+	static bool applyko2(KoState st, string id) {
+		switch (id) {
+			case "close":
+				st.S = decall(jn(st.S) + "다");
+				return true;
+			case "si":
+				if (st.Hon) return false;
+				st.S = hon(st.S, st.Irr);
+				st.Irr = "";
+				st.Hon = true;
+				return true;
+			case "past":
+				if (st.Past) return false;
+				if (st.Hon) {
+					st.S = decall(honat(st.S));
+					st.Con = "시 + 었 → 셨（缩略）";
+				}
+				else {
+					var before = jn(st.S);
+					var ba = spokenae(st.S, st.Irr, false);
+					st.S = decall(paststem(st.S, st.Irr, ba));
+					var after = jn(st.S);
+					st.Con = after.Length <= before.Length ? "词干末元音与 았/었 缩合" : "";
+				}
+				st.Irr = "";
+				st.Past = true;
+				return true;
+			case "get":
+				var g = cp(st.S);
+				g.Add(sy('겠'));
+				st.S = g;
+				st.Irr = "";
+				return true;
+			case "hey":
+				if (st.Hon) {
+					st.S = decall(honhey(st.S));
+					st.Con = "시 + 어 → 세（缩略），요 保留";
+				}
+				else if (st.Past) {
+					st.S = decall(jn(st.S) + "어요");
+					st.Con = "";
+				}
+				else {
+					var before = jn(st.S);
+					var t = spokenae(st.S, st.Irr, true) + "요";
+					st.S = decall(t);
+					st.Con = t.Length <= before.Length + 1 ? "词干末元音与 아/어 缩合" : "";
+				}
+				st.Irr = "";
+				return true;
+			case "hap": {
+					var before = jn(st.S);
+					st.S = decall(st.Hon ? honhap(st.S) : hapsho(st.S));
+					st.Con = st.Hon || before.Length == 0 ? "" : (jn(st.S).Length - before.Length < 3 ? "ㅂ 并入前一音节" : "带收音 → 습니다");
+					st.Irr = "";
+					return true;
+				}
+			case "haq": {
+					var t = st.Hon ? honhap(st.S) : hapsho(st.S);
+					st.S = decall(repend(t, "니다", "니까"));
+					st.Irr = "";
+					return true;
+				}
+			case "da": {
+					string t;
+					if (st.Hon) t = honplain(st.S);
+					else if (!st.Past && st.Kind == "v") t = neunda(st.S, false, st.Word);
+					else t = jn(st.S) + "다";
+					st.S = decall(t);
+					st.Irr = "";
+					return true;
+				}
+			case "eo": {
+					var before = jn(st.S);
+					var t = st.Past ? jn(st.S) + "어" : spokenae(st.S, st.Irr, false);
+					st.S = decall(t);
+					st.Con = !st.Past && t.Length <= before.Length ? "词干末元音与 아/어 缩合" : "";
+					st.Irr = "";
+					return true;
+				}
+			case "go":
+				st.S.Add(sy('고'));
+				st.Irr = "";
+				return true;
+			case "ji":
+				st.S.Add(sy('지'));
+				st.Irr = "";
+				return true;
+			case "seo": {
+					var before = jn(st.S);
+					var t = st.Past ? jn(st.S) + "어서" : spokenae(st.S, st.Irr, false) + "서";
+					st.S = decall(t);
+					st.Con = t.Length <= before.Length + 1 ? "词干末元音与 아/어 缩合" : "";
+					st.Irr = "";
+					return true;
+				}
+			case "myeon": {
+					var stm = eustem(st.S, st.Irr);
+					st.S = decall(pluseu(stm, "면", false));
+					st.Con = stm.Eu ? "带收音 → 으면" : "";
+					st.Irr = "";
+					return true;
+				}
+			case "nikka":
+				st.S = decall(pluseu(eustem(st.S, st.Irr), "니까", true));
+				st.Irr = "";
+				return true;
+			case "jiman":
+				st.S = decall(jn(st.S) + "지만");
+				st.Irr = "";
+				return true;
+			case "neunde":
+				st.S = decall(neundeform(st.S, st.Irr, st.Kind, ""));
+				st.Irr = "";
+				return true;
+			case "reo":
+				st.S = decall(pluseu(eustem(st.S, st.Irr), "러", true));
+				st.Irr = "";
+				return true;
+			case "ryeogo":
+				st.S = decall(pluseu(eustem(st.S, st.Irr), "려고", true));
+				st.Irr = "";
+				return true;
+			case "ge":
+				st.S.Add(sy('게'));
+				st.Irr = "";
+				return true;
+			case "dorok":
+				st.S = decall(jn(st.S) + "도록");
+				st.Irr = "";
+				return true;
+			case "goitda":
+				st.Pre += jn(st.S) + "고 ";
+				st.S = decall("있");
+				st.Irr = "";
+				st.Kind = "itda";
+				st.Word = "있다";
+				st.Hon = false;
+				st.Past = false;
+				return true;
+			case "jianh":
+				st.Pre += jn(st.S) + "지 ";
+				st.S = decall("않");
+				st.Irr = "";
+				st.Kind = "v";
+				st.Word = "않다";
+				st.Hon = false;
+				st.Past = false;
+				return true;
+			case "sipio":
+				st.S = decall(st.Hon ? jn(st.S) + "십시오" : sipnio(st.S, st.Irr));
+				st.Irr = "";
+				return true;
+			case "bsida":
+				st.S = decall(bsida(st.S, st.Irr));
+				st.Irr = "";
+				return true;
+			case "ja":
+				st.S.Add(sy('자'));
+				st.Irr = "";
+				return true;
+			case "hao":
+				st.S = decall(haoform(st.S));
+				st.Irr = "";
+				return true;
+			case "gsna":
+				st.S = decall(jn(st.S) + "나");
+				st.Irr = "";
+				return true;
+			case "gsno":
+				st.S = decall(jn(st.S) + "노");
+				st.Irr = "";
+				return true;
+			case "jejusuda":
+				st.S = decall(jejubase(st.S, st.Kind, st.Irr, ae(st.S, st.Irr)) + "수다");
+				st.Irr = "";
+				return true;
+			case "hamseum":
+				st.S = decall(ybend(st.S, "다"));
+				st.Irr = "";
+				return true;
+			case "munhwabne":
+				st.S = decall(kpend(st.S, "네다"));
+				st.Irr = "";
+				return true;
+			case "archeura":
+				st.S = decall(pluseu(eustem(st.S, st.Irr), "라", true));
+				st.Irr = "";
+				return true;
+			case "archnoni":
+				st.S = decall(jn(st.S) + "노니");
+				st.Irr = "";
+				return true;
+			case "archgeon":
+				st.S = decall(jn(st.S) + "건마는");
+				st.Irr = "";
+				return true;
+		}
+		return false;
+	}
+
+	static ParseAlt buildaltko(string lemma, string[] ids) {
+		var stem = lemma[..^1];
+		var syls = decall(stem);
+		if (syls == null) return null;
+		var irr = classify(stem, syls);
+		var kind = decidekind(lemma, stem, syls, irr, "");
+		var alt = new ParseAlt { Lemma = lemma, Kind = kind, Irr = irr == "reg" ? "" : irr, Verified = true };
+		var baseRule = baseruleko(kind, irr, stem);
+		alt.Layers.Add(new ParseLayer { Gram = lemma, Mean = "", Cum = lemma, Rule = baseRule, Con = "" });
+		var st = new KoState { Word = lemma, S = decall(stem) };
+		st.Irr = irr;
+		st.Kind = kind;
+		var prefix = new List<string>();
+		foreach (var id in ids) {
+			st.Con = "";
+			if (!applyko(st, id)) return null;
+			prefix.Add(id);
+			if (!KOGM.TryGetValue(id, out var g)) return null;
+			var mean = id == "eo" && prefix.Count < ids.Length ? "连接" : g.Mean;
+			var cum = composeko(lemma, prefix.ToArray(), g.Close);
+			alt.Layers.Add(new ParseLayer {
+				Gram = g.Gram, Mean = mean, Cum = cum ?? "", Rule = g.Cat + "。" + g.Rule,
+				Con = st.Con, Surf = "",
+			});
+			alt.Score += g.Freq;
+			if (!string.IsNullOrEmpty(g.Tag) && alt.Tags.IndexOf(g.Tag) < 0) alt.Tags.Add(g.Tag);
+		}
+		var hasHon = ids.Contains("si");
+		var past = ids.Contains("past");
+		var tags = new List<string>();
+		if (hasHon) tags.Add("敬语");
+		tags.Add(past ? "过去" : "现在");
+		if (ids.Length > 0) {
+			var lastg = KOGM[ids[^1]];
+			if (lastg.Terminal) tags.Add(lastg.Mean);
+		}
+		alt.Tags = tags;
+		return alt;
+	}
+	static string baseruleko(string kind, string irr, string stem) {
+		switch (irr) {
+			case "b": return "ㅂ 不规则";
+			case "d": return "ㄷ 不规则";
+			case "s": return "ㅅ 不规则";
+			case "reu": return "르 不规则";
+			case "h": return "ㅎ 不规则";
+			case "eu": return "ㅡ 不规则";
+			case "reo": return "러 不规则";
+			case "hada": return "하다 动词";
+			case "noa": return "놓 特殊活用";
+			case "si": return "ㅅ 不规则（시）";
+		}
+		var k = kind == "a" ? "形容词" : kind == "itda" ? "있다" : "动词";
+		return $"{k}词干 {stem} + 词典形语尾 -다";
+	}
+
+	static bool HasHangul(string s) {
+		if (string.IsNullOrEmpty(s)) return false;
+		foreach (var c in s) if (c < '\uAC00' || c > '\uD7A3') return false;
+		return true;
+	}
+
+	static string normko(string s) {
+		s = (s ?? "").Trim().TrimEnd('.', '?', '。', '．', '!', '！', ',', '，', '~', '…');
+		var sb = new System.Text.StringBuilder();
+		var space = false;
+		foreach (var c in s) {
+			if (char.IsWhiteSpace(c)) { space = true; continue; }
+			if (space && sb.Length > 0) sb.Append(' ');
+			space = false;
+			sb.Append(c);
+		}
+		return sb.ToString();
+	}
+
+	static string squashtext(string s) {
+		var sb = new System.Text.StringBuilder();
+		foreach (var c in s) if (!char.IsWhiteSpace(c)) sb.Append(c);
+		return sb.ToString();
+	}
+}
+
+
+
+

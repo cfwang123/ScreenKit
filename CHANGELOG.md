@@ -60,6 +60,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 #### Added
 
 - Dictionary: restore inflected Japanese words to their dictionary form before lookup, as with Korean
+- Japanese/Korean form analysis: turn an inflected form into the dictionary form, gloss and one row per suffix (grammar, meaning, cumulative form, rule, contraction), covering standard, dialect and classical forms
 
 #### Fixed
 
@@ -70,6 +71,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 #### 新增
 
 - 词典：查日语单词时先把活用形还原为词头再查，和韩语一致
+- 日语/韩语词形分析：输入变形后的词，反推辞书形与释义，按语尾逐层列出语法、意思、累积形、变形规则、缩略应用过程，含方言和古语
 
 #### 修复
 

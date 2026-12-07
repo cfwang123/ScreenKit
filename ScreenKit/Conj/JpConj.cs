@@ -91,7 +91,7 @@ sealed class JpConjKind {
 }
 
 /// <summary>日语词形变化。移植自 Web/tools/u-jverb.js 的 build() 全链路，纯函数、无共享可变状态。</summary>
-static class JpConj {
+static partial class JpConj {
 	/// <summary>五段动词词尾的活用表：a,i,u,e,o,て,た。</summary>
 	static readonly Dictionary<string, string[]> COL = new() {
 		["う"] = new[] { "わ", "い", "う", "え", "お", "って", "った" },

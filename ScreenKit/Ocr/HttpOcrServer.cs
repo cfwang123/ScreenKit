@@ -378,6 +378,15 @@ sealed partial class HttpOcrServer : IDisposable {
 				return;
 			}
 
+			if (path is "/api/conj/parse" or "/api/conj/parse/") {
+				if (!isget(req) && !ispost(req)) {
+					writejson(ctx, 405, err(805, "conj/parse 仅支持 GET 或 POST"));
+					return;
+				}
+				handleconjparse(ctx);
+				return;
+			}
+
 			if (path is "/api/conj/irr" or "/api/conj/irr/") {
 				if (!isget(req)) {
 					writejson(ctx, 405, err(805, "conj/irr 仅支持 GET"));
@@ -814,6 +823,38 @@ sealed partial class HttpOcrServer : IDisposable {
 				arr.Add(JSONF.newObject(("l", one.L ?? ""), ("v", one.V ?? ""), ("g", one.G ?? "")));
 		}
 		writejson(ctx, 200, JSONF.newObject(("code", 100), ("data", JSONF.newObject(("ok", r.Ok), ("err", r.Err ?? ""), ("head", r.Head ?? ""), ("name", r.Name ?? ""), ("note", r.Note ?? ""), ("irr", r.Irr ?? ""), ("kind", r.Kind ?? ""), ("rows", arr)))));
+	}
+
+	/// <summary>词形反向分析：GET/POST /api/conj/parse?lang=ko|ja|auto&amp;q=…&amp;ui=zh</summary>
+	void handleconjparse(SockCtx ctx) {
+		if (!readbody(ctx, out var jo)) return;
+		var word = (field(ctx, jo, "q") ?? field(ctx, jo, "word") ?? "").Trim();
+		if (word.Length == 0) {
+			writejson(ctx, 200, err(802, "请提供 q（变形后的词）"));
+			return;
+		}
+		var lang = (field(ctx, jo, "lang") ?? "auto").Trim().ToLowerInvariant();
+		var ui = (field(ctx, jo, "ui") ?? Loc.Lang ?? "zh").Trim().ToLowerInvariant();
+		ParseResult r;
+		try {
+			r = ConjParse.Parse(lang, word, ui);
+		}
+		catch (Exception ex) {
+			writejson(ctx, 200, err(942, "分析失败: " + ex.Message));
+			return;
+		}
+		var arr = JSONF.newArray();
+		if (r.Alts != null) {
+			foreach (var a in r.Alts) {
+				var layers = JSONF.newArray();
+				foreach (var l in a.Layers)
+					layers.Add(JSONF.newObject(("g", l.Gram ?? ""), ("m", l.Mean ?? ""), ("c", l.Cum ?? ""), ("r", l.Rule ?? ""), ("s", l.Con ?? "")));
+				var tags = JSONF.newArray();
+				foreach (var t in a.Tags) tags.Add(t);
+				arr.Add(JSONF.newObject(("lemma", a.Lemma ?? ""), ("kind", a.Kind ?? ""), ("irr", a.Irr ?? ""), ("mean", a.Mean ?? ""), ("tags", tags), ("layers", layers), ("verified", a.Verified)));
+			}
+		}
+		writejson(ctx, 200, JSONF.newObject(("code", 100), ("data", JSONF.newObject(("ok", r.Ok), ("err", r.Err ?? ""), ("q", r.Q ?? ""), ("lang", r.Lang ?? ""), ("alts", arr)))));
 	}
 
 	void handlestatus(SockCtx ctx) {

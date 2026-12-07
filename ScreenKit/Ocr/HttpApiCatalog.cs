@@ -67,6 +67,7 @@ static class HttpApiCatalog {
 		add(list, "POST /api/jpyomi", "POST", "/api/jpyomi", "{\n  \"text\": \"東京は晴れです\",\n  \"mono\": false\n}", "http.doc.jpyomi");
 		add(list, "POST /api/text", "POST", "/api/text", "{\n  \"text\": \"hi\",\n  \"op\": \"b64enc\"\n}", "http.doc.text", accept: "GET/POST");
 		add(list, "GET /api/conj", "GET", "/api/conj?lang=ja&q=甘い&kind=ai&read=あまい&ui=zh", "", "http.doc.conj", accept: "GET/POST");
+		add(list, "GET /api/conj/parse", "GET", "/api/conj/parse?lang=ko&q=먹으세요&ui=zh", "", "http.doc.conj", accept: "GET/POST");
 		add(list, "GET /api/conj/irr", "GET", "/api/conj/irr", "", "http.doc.conj");
 		add(list, "GET /api/fake", "GET", "/api/fake", "", "http.doc.fake", accept: "GET/POST");
 		add(list, "POST /api/fake", "POST", "/api/fake", "{\n  \"locale\": \"zh_CN\",\n  \"kind\": \"name\",\n  \"n\": 2\n}", "http.doc.fake");

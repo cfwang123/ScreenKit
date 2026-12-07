@@ -408,7 +408,24 @@ ScreenKit --jpyomi "東京" --mono
 
 ---
 
-## 5.5.2 GET/POST `/api/fx`
+## 5.5.2 GET/POST `/api/conj/parse`
+
+词形反向分析：输入变形后的日语或韩语，还出辞书形、释义，并按语尾逐层拆开。释义取自 `dict3.bin`；词典没装时仍能拆词形，只是 `mean` 为空、`verified` 为 false。不随模块开关关闭。
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `lang` | string | `auto`（默认，按文字猜）、`ko`、`ja` |
+| `q` / `word` | string | 变形后的词，如 `먹으세요`、`食べさせられました`。为空返回 802 |
+| `ui` | string | 释义语言，`zh` 开头用中文，`ko` / `ja` / `en` 各取对应语言；默认跟随界面语言 |
+
+```json
+{ "lang": "ko", "q": "먹으세요", "ui": "zh" }
+```
+
+**响应 `data`：** `ok`、`err`（`empty` / `toolong` / `none`）、`q`、`lang`、`alts`。`alts` 每项：`lemma` 辞书形、`kind` 词性、`irr` 不规则类型、`mean` 释义、`tags` 标签、`verified` 是否在词典里、`layers` 逐层数组。`layers` 每项：`g` 语法（如 `-으시-`）、`m` 意思（主体敬语）、`c` 累积形（`먹으시다`，最后一层等于输入）、`r` 变形规则、`s` 缩略应用过程。第一层是辞书形本身。
+
+---
+## 5.5.3 GET/POST `/api/fx`
 
 货币换算。不随模块开关关闭。外币用中国银行中间价（中行折算价为每 100 外币，再除以 100）。成功取到的页面缓存 10 分钟。超时、空页面或缺币种时用内置的 2026-10-10 牌价，这次失败也缓存 10 分钟。没有角和分。未知单位或不是数字返回 802。
 
@@ -426,7 +443,7 @@ ScreenKit --jpyomi "東京" --mono
 
 ---
 
-## 5.5.3 GET/POST `/api/ipcity`
+## 5.5.4 GET/POST `/api/ipcity`
 
 查 IP 或域名所在城市。不随模块开关关闭。`ip` 留空时查本机出口。请求走程序里的 HTTP 代理，依次试 ip-api.com、ipinfo.io、api.ip.sb。内网或无效地址返回 802。
 
@@ -442,7 +459,7 @@ ScreenKit --jpyomi "東京" --mono
 
 ---
 
-## 5.5.4 GET/POST `/api/mac`
+## 5.5.5 GET/POST `/api/mac`
 
 查 MAC 在 IEEE 登记的厂家。不随模块开关关闭。冒号、减号、点号或纯十六进制都可以，前 6 位到完整地址都行。请求走程序里的 HTTP 代理，依次试 macaddresslookup.app、api.macvendors.com、macverify.com。第一字节次低位为 1 的是本地管理地址，没有厂家登记，直接返回 802，不访问网络。查不到前缀也返回 802。
 
@@ -458,7 +475,7 @@ ScreenKit --jpyomi "東京" --mono
 
 ---
 
-## 5.5.5 GET/POST `/api/usb`
+## 5.5.6 GET/POST `/api/usb`
 
 查 USB 的厂家和产品名。不随模块开关关闭。名单是公开的 `usb.ids`。经程序里的 HTTP 代理下载，存成程序目录下的 `tmp/usb.ids`，7 天内重复使用。可写 `046d`、`046d:c52b`、`0x046d` 或 `VID_046D&PID_C52B`。厂家未登记返回 802。产品未登记时仍返回厂家。
 
@@ -476,7 +493,7 @@ ScreenKit --jpyomi "東京" --mono
 
 ---
 
-## 5.5.6 POST `/api/docview` · GET `/api/docasset`
+## 5.5.7 POST `/api/docview` · GET `/api/docasset`
 
 把 Markdown、Word (.docx) 或 PDF 转成可浏览的网页，供 web 工具集的文档阅读器使用。Markdown 和 docx 转成 HTML，PDF 则给一个外壳页，由浏览器端 pdf.js（CDN）滚到哪画到哪，不在服务端出图。
 
@@ -1412,3 +1429,5 @@ JSON `code` 100 成功；401/403 未配对；410 路径非法。
 - 配置：`config.toml`（`http_enabled` / `http_lan` / `http_port` / `service_mode`）
 - 总览：[README.zh.md](README.zh.md) · [README.md](README.md)
 - 英文版：[HTTP-API.md](HTTP-API.md)
+
+

@@ -5,7 +5,7 @@ using System.Text;
 namespace ScreenKit;
 
 /// <summary>韩语动词 / 形容词 / 名词（이다）变形，移植自 Web/tools/u-kverb.js 的 build()。</summary>
-static class KoConj {
+static partial class KoConj {
 	/// <summary>韩语音节：初声 / 中声 / 终声索引。</summary>
 	private sealed class KoSyl {
 		public int Cho;

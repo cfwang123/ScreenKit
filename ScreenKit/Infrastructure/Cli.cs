@@ -77,7 +77,7 @@ static class Cli {
 				or "--test-ort-release"
 				or "--test-dict-search" or "--test-dict-bench" or "--test-dict-count" or "--test-dict-conj" or "--test-dict-install" or "--test-dict-sel" or "--test-dict-word" or "--test-dict-tts"
 				or "--test-emoji-font"
-				or "--conj-json"
+				or "--conj-json" or "--test-conj-parse"
 				or "--test-dict-host" or "--test-dict-tr" or "--test-dict-web" or "--test-selbar"
 				or "--test-dict-scroll" or "--test-dict-select"
 				or "--test-dict-senseonly"
@@ -551,6 +551,11 @@ static class Cli {
 					var ck = i + 1 < args.Length && args[i + 1].Length > 0 && args[i + 1][0] != '-' ? Next() : null;
 					var cr = i + 1 < args.Length && args[i + 1].Length > 0 && args[i + 1][0] != '-' ? Next() : null;
 					return testdictconj(cw, ck, cr);
+				}
+				case "--test-conj-parse": {
+					var pw = Next();
+					var pl = i + 1 < args.Length && args[i + 1].Length > 0 && args[i + 1][0] != '-' ? Next() : "auto";
+					return testconjparse(pw, pl);
 				}
 				case "--conj-json": {
 					var jl = "ja";
@@ -8958,6 +8963,22 @@ INSERT INTO ja_word(reading,text,rank) VALUES('きょう','今日',1);";
 				Out("[" + (string.IsNullOrEmpty(row.G) ? "基础" : row.G) + "]");
 			}
 			Out("  " + row.L + " = " + row.V);
+		}
+		return 0;
+	}
+
+	static int testconjparse(string word, string lang) {
+		if (string.IsNullOrWhiteSpace(word)) word = "먹으세요";
+		DictDb.Init(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "dict3.bin"));
+		var r = ConjParse.Parse(lang, word, "zh");
+		if (!r.Ok) {
+			Out($"[conj-parse] {r.Q} lang={r.Lang} err={r.Err}");
+			return 1;
+		}
+		Out($"[conj-parse] {r.Q} lang={r.Lang} alts={r.Alts.Count}");
+		foreach (var a in r.Alts) {
+			Out($"  {a.Lemma}　{a.Mean}  kind={a.Kind} irr={a.Irr} v={a.Verified} tags={string.Join("/", a.Tags)}");
+			foreach (var l in a.Layers) Out($"    {l.Gram}\t{l.Cum}\t{l.Rule}\t{l.Con}");
 		}
 		return 0;
 	}
