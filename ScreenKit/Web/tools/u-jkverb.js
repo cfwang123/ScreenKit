@@ -4,6 +4,7 @@
 
 	if (typeof SK === "undefined" || !SK.regutil) return;
 
+	var PICKMEAN = {};
 	var PICKS = [
 		["ko", "먹고 싶었어요", "想吃（过去）"],
 		["ko", "먹을 수 없었어요", "没能吃成"],
@@ -101,8 +102,10 @@
 
 	function pickgroups(){
 		var groups = [], cur = null, i, row;
+		PICKMEAN = {};
 		for (i = 0; i < PICKS.length; i++) {
 			row = PICKS[i];
+			PICKMEAN[row[1]] = row[2];
 			var name = tx("web.jkverb." + row[0], row[0] === "ko" ? "韩语" : "日语");
 			if (!cur || cur.g !== name) {
 				cur = { g: name, items: [] };
@@ -156,16 +159,22 @@
 			return;
 		}
 		var alts = d.alts || [], html = "", i, j, a, l;
+		var pick = PICKMEAN[String(word || "").trim()] || "";
 		var tm = timestr(d.ms);
 		if (tm) html += '<div class="pz-time">' + esc(tm) + "</div>";
 		for (i = 0; i < alts.length; i++) {
 			a = alts[i];
+			var pm = i === 0 ? pick : "";
 			html += '<div class="pz-alt">';
 			html += '<div class="pz-head"><span class="pz-lemma">' + esc(a.lemma) + "</span>";
 			var note = kindname(a.kind, a.irr);
 			if (note) html += '<span class="pz-kind">' + esc(note) + "</span>";
-			if (a.mean) html += '<span class="pz-mean">' + esc(a.mean) + "</span>";
-			for (j = 0; j < (a.tags || []).length; j++) html += '<span class="pz-tag">' + esc(a.tags[j]) + "</span>";
+			var mean = pm || a.mean || "";
+			if (mean) html += '<span class="pz-mean">' + esc(mean) + "</span>";
+			for (j = 0; j < (a.tags || []).length; j++) {
+				if (pm && pm.indexOf(a.tags[j]) >= 0) continue;
+				html += '<span class="pz-tag">' + esc(a.tags[j]) + "</span>";
+			}
 			html += "</div>";
 			html += '<table class="pz-tbl"><thead><tr>'
 				+ "<th>" + esc(tx("web.jkverb.c1", "语法")) + "</th>"
