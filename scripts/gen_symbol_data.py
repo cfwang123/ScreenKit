@@ -290,6 +290,83 @@ def add(entries, seen, text, cat, zh, en, kw="", order=None):
     entries.append([text, cat, gzh, gen, zh or "", en or "", kw, order])
 
 
+def add_lang(entries, seen, text, cat, gzh, gen, zh, en, kw, dup=False):
+    if not text:
+        return
+    if text in seen and not dup:
+        return
+    if text not in seen:
+        seen.add(text)
+    entries.append([text, cat, gzh, gen, zh or "", en or "", kw, len(entries)])
+
+
+def addlang(entries, seen):
+    # 拼音：带声调的元音、ü/ê、鼻音韵母和独立声调符号
+    tones = [("\u0304", "阴平", "tone 1"), ("\u0301", "阳平", "tone 2"),
+             ("\u030c", "上声", "tone 3"), ("\u0300", "去声", "tone 4")]
+    for v, vzh, ven in (("a", "a", "a"), ("e", "e", "e"), ("i", "i", "i"),
+                        ("o", "o", "o"), ("u", "u", "u"), ("ü", "ü", "u with diaeresis")):
+        for mark, tzh, ten in tones:
+            ch = unicodedata.normalize("NFC", v + mark)
+            if len(ch) != 1 or ch.isascii():
+                continue
+            add_lang(entries, seen, ch, "a", "拼音", "Pinyin",
+                     f"{ch} {tzh}", f"pinyin {ven} {ten}", "pinyin 拼音 声调 元音")
+    for ch, zh, en in (
+        ("ü", "ü 拼音 ü", "pinyin u with diaeresis"),
+        ("ê", "ê 拼音 ê", "pinyin e with circumflex"),
+        ("ń", "ń 拼音 n 阳平", "pinyin n tone 2"),
+        ("ň", "ň 拼音 n 上声", "pinyin n tone 3"),
+        ("ǹ", "ǹ 拼音 n 去声", "pinyin n tone 4"),
+        ("ḿ", "ḿ 拼音 m 阳平", "pinyin m tone 2"),
+    ):
+        add_lang(entries, seen, ch, "a", "拼音", "Pinyin", zh, en, "pinyin 拼音 声调")
+    for ch, zh, en in (
+        ("ˉ", "声调 阴平", "pinyin tone mark 1"),
+        ("ˊ", "声调 阳平", "pinyin tone mark 2"),
+        ("ˇ", "声调 上声", "pinyin tone mark 3"),
+        ("ˋ", "声调 去声", "pinyin tone mark 4"),
+        ("·", "拼音隔音点", "pinyin middle dot"),
+    ):
+        add_lang(entries, seen, ch, "a", "拼音", "Pinyin", zh, en, "pinyin 拼音 声调 隔音")
+
+    # 越南语：拉丁字母加声调（不含 ASCII 本字）
+    vn_vowels = ["a", "ă", "â", "e", "ê", "i", "o", "ô", "ơ", "u", "ư", "y"]
+    vn_tones = [("", "平声", "level"), ("\u0300", "玄声", "grave"), ("\u0301", "锐声", "acute"),
+                ("\u0309", "问声", "hook above"), ("\u0303", "跌声", "tilde"), ("\u0323", "重声", "dot below")]
+    for v in vn_vowels:
+        for mark, tzh, ten in vn_tones:
+            ch = unicodedata.normalize("NFC", v + mark)
+            if len(ch) != 1 or ch.isascii():
+                continue
+            for x in (ch, ch.upper()):
+                if len(x) != 1:
+                    continue
+                add_lang(entries, seen, x, "v", "越南语", "Vietnamese",
+                         f"越南语 {x}", f"vietnamese {unicodedata.name(x, '').lower()}",
+                         "vietnamese vietnam 越南语 声调", dup=True)
+    for ch, case in (("đ", "d with stroke"), ("Đ", "uppercase d with stroke")):
+        add_lang(entries, seen, ch, "v", "越南语", "Vietnamese",
+                 f"越南语 {ch}", f"vietnamese {case}", "vietnamese vietnam 越南语", dup=True)
+
+    # 泰语：辅音、元音、声调符号、数字
+    for cp in list(range(0x0E01, 0x0E3B)) + [0x0E3F] + list(range(0x0E40, 0x0E4F)) + list(range(0x0E50, 0x0E5A)):
+        ch = chr(cp)
+        if not valid(ch):
+            continue
+        add_lang(entries, seen, ch, "t", "泰语", "Thai",
+                 f"泰语 {ch}", f"thai {unicodedata.name(ch, '').lower()}",
+                 "thai thailand 泰语 字母")
+
+    # 俄语：33 个字母的大写和小写
+    for ch in "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ":
+        for x in (ch, ch.lower()):
+            add_lang(entries, seen, x, "r", "俄语", "Russian",
+                     f"俄语字母 {x}", f"russian {unicodedata.name(x, '').lower()}",
+                     "russian russia cyrillic 俄语 西里尔")
+
+
+
 def main():
     entries = []
     seen = set()
@@ -308,6 +385,9 @@ def main():
             continue
         seen.add(text)
         entries.append([text, "e", gzh, gen, zh, en, kwen + " | " + kwzh, len(entries)])
+
+    # 拼音、越南语、泰语、俄语（都不到 200 个），放在表情之后、通用符号之前
+    addlang(entries, seen)
 
     # 已有符号数据
     raw = open(SYM_JS, encoding="utf-8").read()

@@ -113,6 +113,14 @@
 				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.number"/>
 				<RadioButton x:Name="cbcatpunct" GroupName="symcat" Tag="p" Content="标点"
 				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.punct"/>
+				<RadioButton x:Name="cbcatpinyin" GroupName="symcat" Tag="a" Content="拼音"
+				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.pinyin"/>
+				<RadioButton x:Name="cbcatviet" GroupName="symcat" Tag="v" Content="越南语"
+				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.viet"/>
+				<RadioButton x:Name="cbcatthai" GroupName="symcat" Tag="t" Content="泰语"
+				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.thai"/>
+				<RadioButton x:Name="cbcatrus" GroupName="symcat" Tag="r" Content="俄语"
+				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.rus"/>
 			</StackPanel>
 		</Border>
 

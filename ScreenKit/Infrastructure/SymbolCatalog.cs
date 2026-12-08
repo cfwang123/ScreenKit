@@ -104,6 +104,10 @@ static class SymbolCatalog {
 	public const char Symbol = 'y';
 	public const char Number = 'n';
 	public const char Punct = 'p';
+	public const char Pinyin = 'a';
+	public const char Viet = 'v';
+	public const char Thai = 't';
+	public const char Rus = 'r';
 
 	static readonly object gate = new();
 	static List<SymEntry> all;
@@ -120,6 +124,10 @@ static class SymbolCatalog {
 		Symbol => Loc.T("sym.symbol"),
 		Number => Loc.T("sym.number"),
 		Punct => Loc.T("sym.punct"),
+		Pinyin => Loc.T("sym.pinyin"),
+		Viet => Loc.T("sym.viet"),
+		Thai => Loc.T("sym.thai"),
+		Rus => Loc.T("sym.rus"),
 		_ => Loc.T("sym.all"),
 	};
 
@@ -154,14 +162,18 @@ static class SymbolCatalog {
 		var q = (query ?? "").Trim();
 		var items = new List<SymEntry>();
 		if (q.Length == 0) {
+			var seenText = new HashSet<string>(StringComparer.Ordinal);
 			foreach (var it in all) {
-				if (cat == All || it.Cat == cat) items.Add(it);
+				if (cat != All && it.Cat != cat) continue;
+				if (cat == All && !seenText.Add(it.Text)) continue;
+				items.Add(it);
 			}
 			return items;
 		}
 		var terms = q.ToLowerInvariant().Split(new[] { ' ', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
 		if (terms.Length == 0) return Filter("", cat);
 		var hits = new List<(SymEntry it, int score)>();
+		var hitText = new HashSet<string>(StringComparer.Ordinal);
 		foreach (var it in all) {
 			if (cat != All && it.Cat != cat) continue;
 			var worst = 9;
@@ -173,7 +185,10 @@ static class SymbolCatalog {
 				}
 				if (sc < worst) worst = sc;
 			}
-			if (worst > 0) hits.Add((it, worst));
+			if (worst > 0) {
+				if (cat == All && !hitText.Add(it.Text)) continue;
+				hits.Add((it, worst));
+			}
 		}
 		hits.Sort((a, b) => {
 			var d = b.score - a.score;

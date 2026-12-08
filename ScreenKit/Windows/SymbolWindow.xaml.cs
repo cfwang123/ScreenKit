@@ -11,6 +11,7 @@ public partial class SymbolWindow : Window {
 	const int WS_EX_NOACTIVATE = 0x08000000;
 	const int WS_EX_TOOLWINDOW = 0x00000080;
 	const int WM_MOUSEACTIVATE = 0x0021;
+	const int MA_ACTIVATE = 1;
 	const int MA_NOACTIVATE = 3;
 	const int WH_MOUSE_LL = 14;
 	const int WH_KEYBOARD_LL = 13;
@@ -117,6 +118,10 @@ public partial class SymbolWindow : Window {
 		cbcatsymbol.Content = Loc.T("sym.symbol");
 		cbcatnumber.Content = Loc.T("sym.number");
 		cbcatpunct.Content = Loc.T("sym.punct");
+		cbcatpinyin.Content = Loc.T("sym.pinyin");
+		cbcatviet.Content = Loc.T("sym.viet");
+		cbcatthai.Content = Loc.T("sym.thai");
+		cbcatrus.Content = Loc.T("sym.rus");
 	}
 
 	int calcCols() {
@@ -136,10 +141,17 @@ public partial class SymbolWindow : Window {
 	}
 
 	void onsearchmousedown(object sender, MouseButtonEventArgs e) {
-		if (IsActive) return;
+		if (GetForegroundWindow() == self) {
+			esearch.Focus();
+			return;
+		}
 		clearnoactivate();
+		forceforeground(self);
 		try { Activate(); } catch { }
-		try { esearch.Focus(); } catch { }
+		Dispatcher.BeginInvoke(new Action(() => {
+			if (!esearch.IsKeyboardFocusWithin) esearch.Focus();
+			if (GetForegroundWindow() != self) forceforeground(self);
+		}), DispatcherPriority.Input);
 	}
 
 	void onsearchkey(object sender, KeyEventArgs e) {
@@ -222,7 +234,7 @@ public partial class SymbolWindow : Window {
 	void insert(SymEntry it) {
 		if (it == null || string.IsNullOrEmpty(it.Text)) return;
 		var text = it.Text;
-		if (IsActive) {
+		if (IsActive || GetForegroundWindow() == self) {
 			restorenonactivate();
 			forceforeground(target);
 		}
@@ -326,7 +338,7 @@ public partial class SymbolWindow : Window {
 
 	IntPtr onkeyhook(int code, IntPtr w, IntPtr l) {
 		if (code < 0 || !IsVisible) return CallNextHookEx(keyhook, code, w, l);
-		if (IsActive || GetForegroundWindow() == self) return CallNextHookEx(keyhook, code, w, l);
+		if (GetForegroundWindow() == self) return CallNextHookEx(keyhook, code, w, l);
 		try {
 			var msg = w.ToInt32();
 			if (msg != WM_KEYDOWN && msg != WM_SYSKEYDOWN) return CallNextHookEx(keyhook, code, w, l);
@@ -400,10 +412,10 @@ public partial class SymbolWindow : Window {
 			or "Sogou_TSF_UI" or "CiceroUIWndFrame" or "TextInputHostWnd";
 	}
 
-	bool overbox(FrameworkElement el) {
+	bool overboxpt(FrameworkElement el, int sx, int sy) {
 		if (el == null || !el.IsVisible) return false;
 		try {
-			var p = el.PointFromScreen(new Point(System.Windows.Forms.Cursor.Position.X, System.Windows.Forms.Cursor.Position.Y));
+			var p = el.PointFromScreen(new Point(sx, sy));
 			return p.X >= 0 && p.Y >= 0 && p.X <= el.ActualWidth && p.Y <= el.ActualHeight;
 		}
 		catch { return false; }
@@ -411,9 +423,13 @@ public partial class SymbolWindow : Window {
 
 	IntPtr wndproc(IntPtr hwnd, int msg, IntPtr w, IntPtr l, ref bool handled) {
 		if (msg == WM_MOUSEACTIVATE) {
-			if (overbox(esearch)) {
+			var lp = (int)l.ToInt64();
+			var sx = (short)(lp & 0xFFFF);
+			var sy = (short)((lp >> 16) & 0xFFFF);
+			if (overboxpt(esearch, sx, sy)) {
 				clearnoactivate();
-				return IntPtr.Zero;
+				handled = true;
+				return (IntPtr)MA_ACTIVATE;
 			}
 			handled = true;
 			return (IntPtr)MA_NOACTIVATE;
