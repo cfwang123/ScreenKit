@@ -290,14 +290,17 @@ def add(entries, seen, text, cat, zh, en, kw="", order=None):
     entries.append([text, cat, gzh, gen, zh or "", en or "", kw, order])
 
 
-def add_lang(entries, seen, text, cat, gzh, gen, zh, en, kw, dup=False):
+def add_lang(entries, seen, text, cat, gzh, gen, zh, en, kw, dup=False, img=None):
     if not text:
         return
     if text in seen and not dup:
         return
     if text not in seen:
         seen.add(text)
-    entries.append([text, cat, gzh, gen, zh or "", en or "", kw, len(entries)])
+    e = [text, cat, gzh, gen, zh or "", en or "", kw, len(entries)]
+    if img is not None:
+        e.append(img)
+    entries.append(e)
 
 
 def addlang(entries, seen):
@@ -364,6 +367,35 @@ def addlang(entries, seen):
             add_lang(entries, seen, x, "r", "俄语", "Russian",
                      f"俄语字母 {x}", f"russian {unicodedata.name(x, '').lower()}",
                      "russian russia cyrillic 俄语 西里尔")
+
+    # 日文假名：平假名、片假名、长音和重复记号
+    for cp in list(range(0x3041, 0x3097)) + [0x309D, 0x309E, 0x309F] + list(range(0x30A1, 0x3100)):
+        ch = chr(cp)
+        if not valid(ch):
+            continue
+        add_lang(entries, seen, ch, "k", "日文假名", "Japanese Kana",
+                 f"日文假名 {ch}", f"japanese {unicodedata.name(ch, '').lower()}",
+                 "japanese kana hiragana katakana 日文 假名 平假名 片假名")
+
+    # 注意符号：复用表情里的彩色图集，避免同一符号两种外观
+    eidx = {}
+    n = 0
+    for e in entries:
+        if e[1] == "e":
+            eidx[e[0].replace("\ufe0f", "")] = (e, n)
+            n += 1
+    for w in ("⚠", "⚡", "☢", "☣", "☠", "⛔", "🚫", "🚸", "🚧", "🛑", "🚨", "🔞",
+              "🚭", "🚯", "🚱", "🚳", "🚷", "🚼", "☡", "❗", "❓", "‼", "⁉", "⭕",
+              "❌", "✅", "💢", "💥", "🆘"):
+        key = w.replace("\ufe0f", "")
+        if key in eidx:
+            e, idx = eidx[key]
+            add_lang(entries, seen, e[0], "w", "注意符号", "Warning Signs",
+                     e[4], e[5], (e[6] + " 注意 警告 禁止").strip(), dup=True, img=idx)
+        else:
+            add_lang(entries, seen, w, "w", "注意符号", "Warning Signs",
+                     f"注意符号 {w}", unicodedata.name(w, "").lower(),
+                     "warning caution danger 注意 警告 禁止")
 
 
 
@@ -447,7 +479,9 @@ def main():
         imgi = 0
         for e in entries:
             img = -1
-            if e[1] == "e":
+            if len(e) > 8:
+                img = e[8]
+            elif e[1] == "e":
                 img = imgi
                 imgi += 1
             f.write("\t".join(x if isinstance(x, str) else str(x) for x in e) + "\t" + str(img) + "\n")

@@ -122,6 +122,8 @@ public partial class SymbolWindow : Window {
 		cbcatviet.Content = Loc.T("sym.viet");
 		cbcatthai.Content = Loc.T("sym.thai");
 		cbcatrus.Content = Loc.T("sym.rus");
+		cbcatkana.Content = Loc.T("sym.kana");
+		cbcatwarn.Content = Loc.T("sym.warn");
 	}
 
 	int calcCols() {
