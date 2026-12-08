@@ -133,7 +133,7 @@ This program receives while it is running, and that can be turned off in Setting
   - **Translate**: Translate text into another language, with its own engine and local ONNX model pickers
   - **Password generator**: Generate passwords and remember the last length, count and character options
   - **Regular expressions**: Find regex matches
-  - **Number names**: Write a number in several readings, and see the common floating-point formats too
+  - **Number names**: Write a number in several readings, and see the common floating-point formats too; optionally show just one kind of result
   - **Test data**: Generate fake data by type
 - **Math**
   - **Scientific calculator**: Scientific calculation

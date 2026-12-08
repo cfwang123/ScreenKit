@@ -64,6 +64,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Add a symbol input panel for emoji, symbols, numbers and punctuation, searchable by Chinese or English name and inserted at the caret without taking focus
 - Symbol panel: pinyin and Vietnamese/Thai/Russian letter tabs
 - Symbol panel: Japanese kana and Bopomofo (Zhuyin) categories
+- Number notation tool: added an output type selector; defaults to all, or shows a single result type
 
 #### Fixed
 
@@ -79,6 +80,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 新增符号输入面板：表情、符号、数字、标点，支持中英文名称搜索，点一下插入到光标处且不抢焦点
 - 符号面板新增拼音、越南语、泰语、俄语字母分类
 - 符号面板新增日文假名、注音符号分类
+- 数字表记转换：新增输出类型选择，默认全部，也可只显示某一种结果
 
 #### 修复
 

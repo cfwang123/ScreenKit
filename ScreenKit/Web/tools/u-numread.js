@@ -110,6 +110,13 @@
 		"FP8 E4M3": "en-US",
 		"FP8 E5M2": "en-US"
 	};
+	var KINDS = [
+		"数字", "中文读法", "中文大写", "人民币大写", "小数", "中数", "大数",
+		"英文读法", "韩文固有", "韩文汉字", "日语", "德语", "法语", "西班牙语",
+		"葡萄牙语", "俄语", "SI", "千分位", "科学计数", "百分数", "罗马数字",
+		"Unicode序号", "英语多边形", "二进制", "八进制", "十六进制",
+		"FP64", "FP32", "FP16", "BF16", "FP8 E4M3", "FP8 E5M2"
+	];
 
 	SK.regutil("u-numread", {
 		title: "数字表记转换",
@@ -119,10 +126,15 @@
 		live: false,
 		body: function(t){
 			page = t;
+			var kinds = [["all", "全部"]];
+			var i;
+			for (i = 0; i < KINDS.length; i++) kinds.push([KINDS[i], KINDS[i]]);
 			return [
-				SK.lab("数字", SK.textin("box-in", "", "例如 12345.67 或 1e9、1e-9")),
+				SK.row2(
+					SK.lab("数字", SK.textin("box-in", "", "例如 12345.67 或 1e9、1e-9")),
+					SK.lab("输出类型", F.CreateDOM(t, { x: "select.box-kind", name: "boxKind", c: SK.opts(kinds, "all") }))),
 				F.CreateDOM(t, { x: "span.num-msg.msg", name: "numMsg" }),
-				F.CreateDOM(t, { x: "p.hint", c: "小数逢十进，中数逢万进，大数自乘。小数点后依次是分、厘、毫、丝。另有韩文固有、韩文汉字、日语，以及德、法、西、葡、俄。SI 每千进一位，如 kilo、mega、zepto、yocto。正整数另给英语多边形名，如 pentagon、chiliagon、myriagon，超过 1 亿边继续按 myriad 叠乘。另给 Unicode 序号字符，如 Ⅰ ⅰ ① ❶ ➀。人民币大写精确到分。没有值的行不显示，结果超过 400 字符的行也不显示。超过一万位、大数还能读时，只列出大数和科学计数。大数可重复「无量大数」，指数最多九位。能转成有限浮点数时，另给 FP64、FP32、FP16、BF16 和 FP8（E4M3、E5M2）的十六进制与 a * 2^x。" }),
+				F.CreateDOM(t, { x: "p.hint", c: "小数逢十进，中数逢万进，大数自乘。小数点后依次是分、厘、毫、丝。另有韩文固有、韩文汉字、日语，以及德、法、西、葡、俄。SI 每千进一位，如 kilo、mega、zepto、yocto。正整数另给英语多边形名，如 pentagon、chiliagon、myriagon，超过 1 亿边继续按 myriad 叠乘。另给 Unicode 序号字符，如 Ⅰ ⅰ ① ❶ ➀。人民币大写精确到分。没有值的行不显示，结果超过 400 字符的行也不显示。超过一万位、大数还能读时，只列出大数和科学计数。大数可重复「无量大数」，指数最多九位。能转成有限浮点数时，另给 FP64、FP32、FP16、BF16 和 FP8（E4M3、E5M2）的十六进制与 a * 2^x。输出类型默认全部，选一种就只列这一种。" }),
 				F.CreateDOM(t, { x: "div.num-list.num-list", name: "numList" })
 			];
 		},
@@ -134,13 +146,14 @@
 			var bar = SK.doms.boxCopy && SK.doms.boxCopy.parentElement;
 			if (bar) bar.style.display = "none";
 			if (box) box.oninput = rerun;
+			if (page.doms.boxKind) page.doms.boxKind.onchange = rerun;
 			if (list && !F.attr(list, "data-bind")) {
 				F.seta(list, "data-bind", "1");
 				list.onclick = onlist;
 			}
 		},
 		run: function(){
-			return numread(SK.val("box-in"));
+			return numread(SK.val("box-in"), SK.val("box-kind"));
 		},
 		dispose: function(){
 			if (SK.stopwav) SK.stopwav();
@@ -178,9 +191,11 @@
 		}, "num-msg");
 	}
 
-	function numread(text){
+	function numread(text, kind){
 		var parsed;
 		var rows;
+		var kept;
+		var i;
 		try {
 			parsed = parsenum(text);
 			if (!parsed) {
@@ -189,6 +204,13 @@
 				return "";
 			}
 			rows = makerows(parsed);
+			if (kind && kind !== "all") {
+				kept = [];
+				for (i = 0; i < rows.length; i++) {
+					if (rows[i][0] === kind) kept.push(rows[i]);
+				}
+				rows = kept;
+			}
 		}
 		catch (ex) {
 			paint([]);
