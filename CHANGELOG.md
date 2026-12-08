@@ -70,6 +70,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 
 - Korean dictionary: -haeyo / -haesseoyo forms (e.g. ilhaeyo) now restore to -hada (ilhada)
 - Symbol panel: clicking the search box now really takes keyboard focus
+- Tool pages: text inputs no longer show the browser's history/autocomplete suggestions
 
 ### 中文
 
@@ -86,6 +87,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 
 - 词典：韩语 -해요／-했어요 形（如 일해요）现在还原为 -하다（일하다）
 - 符号面板：点击搜索框后输入仍落到原窗口的问题
+- 工具页：文本输入框不再弹出浏览器历史记录建议
 
 ## v1.0.43 (2026-12-06)
 

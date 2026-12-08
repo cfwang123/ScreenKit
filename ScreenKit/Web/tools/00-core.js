@@ -1298,6 +1298,7 @@ F.tags = function(name, root){ return (root || document).getElementsByTagName(na
 	function textin(id, value, ph){
 		var el = elem("input");
 		el.type = "text";
+		el.autocomplete = "off";
 		el.value = value == null ? "" : value;
 		var key = webkey(ph || "");
 		if (key) {
