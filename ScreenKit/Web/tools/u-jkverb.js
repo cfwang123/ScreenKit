@@ -36,7 +36,7 @@
 	];
 
 	SK.regutil("u-jkverb", {
-		title: "日韩词形分析",
+		title: "日韩语变形分析",
 		go: "分析",
 		live: true,
 		own: true,
@@ -79,7 +79,7 @@
 			hint.textContent = tx("web.jkverb.hint", "输入变形后的日语句或韩语句，反推原形、释义，并按语尾逐层拆开：语法、意思、累积形、变形规则、缩略过程。方言和古语在规则栏开头标出。");
 		}
 		var title = SK.doms.boxTitle;
-		if (title) title.textContent = tx("web.tool.jkverb", "日韩词形分析");
+		if (title) title.textContent = tx("web.tool.jkverb", "日韩语变形分析");
 		setlab("pz-word", "web.jkverb.word", "变形后的词");
 		setlab("pz-lang", "web.jkverb.lang", "语言");
 		SK.combofill("pz-in", pickgroups());
