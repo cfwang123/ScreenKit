@@ -63,7 +63,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Japanese/Korean form analysis: turn an inflected form into the dictionary form, gloss and one row per suffix (grammar, meaning, cumulative form, rule, contraction), covering standard, dialect and classical forms
 - Add a symbol input panel for emoji, symbols, numbers and punctuation, searchable by Chinese or English name and inserted at the caret without taking focus
 - Symbol panel: pinyin and Vietnamese/Thai/Russian letter tabs
-- Symbol panel: Japanese kana and warning sign categories
+- Symbol panel: Japanese kana and Bopomofo (Zhuyin) categories
 
 #### Fixed
 
@@ -78,7 +78,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 日语/韩语词形分析：输入变形后的词，反推辞书形与释义，按语尾逐层列出语法、意思、累积形、变形规则、缩略应用过程，含方言和古语
 - 新增符号输入面板：表情、符号、数字、标点，支持中英文名称搜索，点一下插入到光标处且不抢焦点
 - 符号面板新增拼音、越南语、泰语、俄语字母分类
-- 符号面板新增日文假名、注意符号分类
+- 符号面板新增日文假名、注音符号分类
 
 #### 修复
 

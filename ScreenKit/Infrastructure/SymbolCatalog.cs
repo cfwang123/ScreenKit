@@ -109,7 +109,7 @@ static class SymbolCatalog {
 	public const char Thai = 't';
 	public const char Rus = 'r';
 	public const char Kana = 'k';
-	public const char Warn = 'w';
+	public const char Zhuyin = 'z';
 
 	static readonly object gate = new();
 	static List<SymEntry> all;
@@ -131,7 +131,7 @@ static class SymbolCatalog {
 		Thai => Loc.T("sym.thai"),
 		Rus => Loc.T("sym.rus"),
 		Kana => Loc.T("sym.kana"),
-		Warn => Loc.T("sym.warn"),
+		Zhuyin => Loc.T("sym.zhuyin"),
 		_ => Loc.T("sym.all"),
 	};
 

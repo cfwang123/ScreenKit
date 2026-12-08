@@ -377,25 +377,21 @@ def addlang(entries, seen):
                  f"日文假名 {ch}", f"japanese {unicodedata.name(ch, '').lower()}",
                  "japanese kana hiragana katakana 日文 假名 平假名 片假名")
 
-    # 注意符号：复用表情里的彩色图集，避免同一符号两种外观
-    eidx = {}
-    n = 0
-    for e in entries:
-        if e[1] == "e":
-            eidx[e[0].replace("\ufe0f", "")] = (e, n)
-            n += 1
-    for w in ("⚠", "⚡", "☢", "☣", "☠", "⛔", "🚫", "🚸", "🚧", "🛑", "🚨", "🔞",
-              "🚭", "🚯", "🚱", "🚳", "🚷", "🚼", "☡", "❗", "❓", "‼", "⁉", "⭕",
-              "❌", "✅", "💢", "💥", "🆘"):
-        key = w.replace("\ufe0f", "")
-        if key in eidx:
-            e, idx = eidx[key]
-            add_lang(entries, seen, e[0], "w", "注意符号", "Warning Signs",
-                     e[4], e[5], (e[6] + " 注意 警告 禁止").strip(), dup=True, img=idx)
-        else:
-            add_lang(entries, seen, w, "w", "注意符号", "Warning Signs",
-                     f"注意符号 {w}", unicodedata.name(w, "").lower(),
-                     "warning caution danger 注意 警告 禁止")
+    # 注音符号（台湾）：声母、韵母、介音，以及注音扩展和声调符号
+    for cp in list(range(0x3105, 0x3130)) + list(range(0x31A0, 0x31C0)):
+        ch = chr(cp)
+        if not valid(ch):
+            continue
+        add_lang(entries, seen, ch, "z", "注音符号", "Bopomofo",
+                 f"注音符号 {ch}", f"bopomofo {unicodedata.name(ch, '').lower()}",
+                 "bopomofo zhuyin 注音 注音符号 台湾")
+    for ch, zh, en in (("ˉ", "注音 阴平", "bopomofo tone 1"),
+                       ("ˊ", "注音 阳平", "bopomofo tone 2"),
+                       ("ˇ", "注音 上声", "bopomofo tone 3"),
+                       ("ˋ", "注音 去声", "bopomofo tone 4"),
+                       ("˙", "注音 轻声", "bopomofo neutral tone")):
+        add_lang(entries, seen, ch, "z", "注音符号", "Bopomofo", zh, en,
+                 "bopomofo zhuyin 注音 声调", dup=True)
 
 
 
