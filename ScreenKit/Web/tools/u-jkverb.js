@@ -162,6 +162,8 @@
 			a = alts[i];
 			html += '<div class="pz-alt">';
 			html += '<div class="pz-head"><span class="pz-lemma">' + esc(a.lemma) + "</span>";
+			var note = kindname(a.kind, a.irr);
+			if (note) html += '<span class="pz-kind">' + esc(note) + "</span>";
 			if (a.mean) html += '<span class="pz-mean">' + esc(a.mean) + "</span>";
 			for (j = 0; j < (a.tags || []).length; j++) html += '<span class="pz-tag">' + esc(a.tags[j]) + "</span>";
 			html += "</div>";
@@ -185,6 +187,15 @@
 			html += "</tbody></table></div>";
 		}
 		out.innerHTML = html;
+	}
+
+	function kindname(k, irr){
+		var s = k === "a" ? tx("web.jkverb.adj", "形容词")
+			: k === "itda" ? "있다"
+			: k === "v" ? tx("web.jkverb.verb", "动词") : "";
+		var cls = { hada: "하다", reo: "러", reu: "르", eu: "으", d: "ㄷ", b: "ㅂ", s: "ㅅ", h: "ㅎ", si: "시", noa: "놓" };
+		if (s && cls[irr]) s += "（" + cls[irr] + "）";
+		return s;
 	}
 
 	function timestr(ms){

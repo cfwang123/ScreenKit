@@ -1589,6 +1589,7 @@ html[data-ufont] .uwide .emjcell .emjg { font-family: var(--ufont), sans-serif; 
 .pz-alt { margin: 10px 0 18px; }
 .pz-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 6px; }
 .pz-lemma { font-size: 18px; font-weight: 600; }
+.pz-kind { font-size: 13px; color: var(--muted); }
 .pz-mean { color: var(--ink); }
 .pz-tag { font-size: 12px; line-height: 18px; color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 0 8px; }
 .pz-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -1600,4 +1601,4 @@ html[data-ufont] .uwide .emjcell .emjg { font-family: var(--ufont), sans-serif; 
 @media (max-width: 760px) {
 	.pz-tbl th, .pz-tbl td { padding: 4px 6px; }
 }
-.pz-time { margin: 0 0 8px; font-size: 12px; color: var(--muted); }
+.pz-time { margin: 0 0 8px; font-size: 12px; color: var(--muted); text-align: right; }
