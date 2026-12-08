@@ -131,6 +131,8 @@ public sealed class OcrOptions {
 	public string HotkeyWebHome = "Ctrl+Alt+H";
 	/// <summary>文档查看器：打开或关闭。默认空 = 不注册。</summary>
 	public string HotkeyMdRead = "";
+	/// <summary>符号输入面板：呼出/隐藏，不抢焦点。默认 Ctrl+Alt+4。空 = 不注册。</summary>
+	public string HotkeySymbol = "Ctrl+Alt+4";
 	/// <summary>输入法切换语言，轮到末尾后关闭。默认 Ctrl+`。</summary>
 	public string HotkeyImeCycle = "Ctrl+`";
 	/// <summary>输入法切到五笔；已经是五笔就关闭输入。默认 Ctrl+Alt+1。</summary>
@@ -653,6 +655,7 @@ public sealed class OcrOptions {
 		HotkeyDictSel = HotkeyDictSel ?? "",
 		HotkeyWebHome = HotkeyWebHome ?? "",
 		HotkeyMdRead = HotkeyMdRead ?? "",
+		HotkeySymbol = HotkeySymbol ?? "",
 		HotkeyImeCycle = HotkeyImeCycle ?? "",
 		HotkeyImeWubi = HotkeyImeWubi ?? "",
 		HotkeyImeJa = HotkeyImeJa ?? "",

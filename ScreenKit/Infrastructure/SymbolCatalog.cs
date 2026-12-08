@@ -1,0 +1,219 @@
+using System.ComponentModel;
+using System.Reflection;
+using System.Text;
+
+namespace ScreenKit;
+
+/// <summary>符号输入面板的一项。Text 可能是一个 emoji 组合（多个码位）。</summary>
+sealed class SymEntry : INotifyPropertyChanged {
+	public string Text { get; private set; }
+	public string Zh { get; private set; }
+	public string En { get; private set; }
+	public string Kw { get; private set; }
+	public string GroupZh { get; private set; }
+	public string GroupEn { get; private set; }
+	public char Cat { get; private set; }
+	public int Ord { get; private set; }
+	public int Img { get; private set; } = -1;
+	public string Tip { get; private set; }
+	public string Group => Loc.IsZh ? GroupZh : GroupEn;
+	internal string Lzh;
+	internal string Len;
+	internal string Lkw;
+	internal string Lcp;
+
+	bool sel;
+	public bool Sel {
+		get => sel;
+		set {
+			if (sel == value) return;
+			sel = value;
+			PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Sel)));
+		}
+	}
+
+	ImageSource pic;
+	bool pictried;
+	public ImageSource Pic {
+		get {
+			if (!pictried) {
+				pictried = true;
+				pic = EmojiAtlas.Get(Img);
+			}
+			return pic;
+		}
+	}
+	public bool HasPic => Img >= 0 && Pic != null;
+
+	public event PropertyChangedEventHandler PropertyChanged;
+
+	internal static SymEntry parse(string[] f, int ord) {
+		var zh = f[4] ?? "";
+		var en = f[5] ?? "";
+		var kw = f[6] ?? "";
+		var text = f[0];
+		var sb = new StringBuilder(24);
+		for (var i = 0; i < text.Length; i++) {
+			var cp = (int)text[i];
+			if (char.IsHighSurrogate(text[i]) && i + 1 < text.Length && char.IsLowSurrogate(text[i + 1])) {
+				cp = char.ConvertToUtf32(text[i], text[++i]);
+			}
+			var hex = cp.ToString("X");
+			if (sb.Length > 0) sb.Append(' ');
+			sb.Append("U+").Append(hex).Append(' ').Append(hex);
+		}
+		var cpText = sb.ToString().ToLowerInvariant();
+		var tip = zh.Length == 0 ? en : en.Length == 0 ? zh : zh + " / " + en;
+		return new SymEntry {
+			Text = text,
+			Zh = zh,
+			En = en,
+			Kw = kw,
+			GroupZh = f[2] ?? "",
+			GroupEn = f[3] ?? "",
+			Cat = (f[1] ?? "y")[0],
+			Ord = ord,
+			Img = f.Length > 8 && int.TryParse(f[8], out var im) ? im : -1,
+			Tip = tip,
+			Lzh = zh.ToLowerInvariant(),
+			Len = en.ToLowerInvariant(),
+			Lkw = kw.ToLowerInvariant(),
+			Lcp = cpText,
+		};
+	}
+}
+
+/// <summary>面板里的一行：分类标题，或最多 cols 个符号格。</summary>
+sealed class SymRow {
+	public string Header { get; set; }
+	public List<SymEntry> Cells { get; set; }
+	public int Cols { get; set; }
+	public bool IsHeader => Header != null;
+}
+
+/// <summary>符号输入面板的全部数据。嵌入资源 symbol-data.tsv，首次用到时读入。</summary>
+static class SymbolCatalog {
+	public const char All = ' ';
+	public const char Emoji = 'e';
+	public const char Symbol = 'y';
+	public const char Number = 'n';
+	public const char Punct = 'p';
+
+	static readonly object gate = new();
+	static List<SymEntry> all;
+
+	public static IReadOnlyList<SymEntry> Items {
+		get {
+			ensure();
+			return all;
+		}
+	}
+
+	public static string CatName(char c) => c switch {
+		Emoji => Loc.T("sym.emoji"),
+		Symbol => Loc.T("sym.symbol"),
+		Number => Loc.T("sym.number"),
+		Punct => Loc.T("sym.punct"),
+		_ => Loc.T("sym.all"),
+	};
+
+	static void ensure() {
+		if (all != null) return;
+		lock (gate) {
+			if (all != null) return;
+			var list = new List<SymEntry>(6500);
+			try {
+				var asm = Assembly.GetExecutingAssembly();
+				using var st = asm.GetManifestResourceStream("ScreenKit.Resources.symbol-data.tsv");
+				if (st != null) {
+					using var rd = new StreamReader(st, new UTF8Encoding(false));
+					string line;
+					while ((line = rd.ReadLine()) != null) {
+						if (line.Length == 0) continue;
+						var f = line.Split('\t');
+						if (f.Length < 7 || f[0].Length == 0) continue;
+						list.Add(SymEntry.parse(f, list.Count));
+					}
+				}
+			}
+			catch (Exception ex) {
+				try { CaptureLog.Info("SymbolCatalog load: " + ex.Message); } catch { }
+			}
+			all = list;
+		}
+	}
+
+	public static List<SymEntry> Filter(string query, char cat) {
+		ensure();
+		var q = (query ?? "").Trim();
+		var items = new List<SymEntry>();
+		if (q.Length == 0) {
+			foreach (var it in all) {
+				if (cat == All || it.Cat == cat) items.Add(it);
+			}
+			return items;
+		}
+		var terms = q.ToLowerInvariant().Split(new[] { ' ', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+		if (terms.Length == 0) return Filter("", cat);
+		var hits = new List<(SymEntry it, int score)>();
+		foreach (var it in all) {
+			if (cat != All && it.Cat != cat) continue;
+			var worst = 9;
+			foreach (var t in terms) {
+				var sc = score(it, t);
+				if (sc == 0) {
+					worst = 0;
+					break;
+				}
+				if (sc < worst) worst = sc;
+			}
+			if (worst > 0) hits.Add((it, worst));
+		}
+		hits.Sort((a, b) => {
+			var d = b.score - a.score;
+			if (d != 0) return d;
+			d = a.it.Zh.Length - b.it.Zh.Length;
+			if (d != 0) return d;
+			return a.it.Ord - b.it.Ord;
+		});
+		items = new List<SymEntry>(hits.Count);
+		foreach (var h in hits) items.Add(h.it);
+		return items;
+	}
+
+	static int score(SymEntry it, string t) {
+		if (it.Lzh == t || it.Len == t) return 5;
+		if (it.Lzh.StartsWith(t, StringComparison.Ordinal) || it.Len.StartsWith(t, StringComparison.Ordinal)) return 4;
+		if (it.Lkw.Length > 0 && it.Lkw.IndexOf(t, StringComparison.Ordinal) >= 0) return 3;
+		if (it.Lcp.IndexOf(t, StringComparison.Ordinal) >= 0) return 2;
+		if (it.Lzh.IndexOf(t, StringComparison.Ordinal) >= 0 || it.Len.IndexOf(t, StringComparison.Ordinal) >= 0) return 1;
+		return 0;
+	}
+
+	public static List<SymRow> Rows(IReadOnlyList<SymEntry> items, int cols, bool group) {
+		var rows = new List<SymRow>();
+		if (cols < 1) cols = 1;
+		string last = null;
+		SymRow cur = null;
+		var n = 0;
+		foreach (var it in items) {
+			if (group && it.Group != last) {
+				rows.Add(new SymRow { Header = it.Group });
+				last = it.Group;
+				cur = null;
+				n = 0;
+			}
+			if (cur == null || n >= cols) {
+				cur = new SymRow { Cells = new List<SymEntry>(cols), Cols = cols };
+				rows.Add(cur);
+				n = 0;
+			}
+			cur.Cells.Add(it);
+			n++;
+		}
+		return rows;
+	}
+
+	public static string CountText(int n, bool searching) =>
+		Loc.T(searching ? "sym.hit" : "sym.count", n);
+}

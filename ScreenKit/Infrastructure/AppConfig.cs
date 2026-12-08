@@ -94,6 +94,8 @@ static class AppConfig {
 				o.HotkeyWebHome = (hkweb ?? "").Trim();
 			if (map.TryGetValue("hotkey_mdread", out var hkmd))
 				o.HotkeyMdRead = (hkmd ?? "").Trim();
+			if (map.TryGetValue("hotkey_symbol", out var hksym))
+				o.HotkeySymbol = (hksym ?? "").Trim();
 			if (map.TryGetValue("hotkey_ime_cycle", out var hkic))
 				o.HotkeyImeCycle = (hkic ?? "").Trim();
 			if (map.TryGetValue("hotkey_ime_wubi", out var hkiw))
@@ -710,6 +712,8 @@ static class AppConfig {
 		sb.AppendLine($"hotkey_web_home = \"{esc((o.HotkeyWebHome ?? "").Trim())}\"");
 		sb.AppendLine("# 文档查看器（打开或关闭；默认空=不注册）");
 		sb.AppendLine($"hotkey_mdread = \"{esc((o.HotkeyMdRead ?? "").Trim())}\"");
+		sb.AppendLine("# 符号输入面板（不抢焦点；默认 Ctrl+Alt+4；留空=不注册）");
+		sb.AppendLine($"hotkey_symbol = \"{esc((o.HotkeySymbol ?? "").Trim())}\"");
 		sb.AppendLine("# 切换语言，最后一项之后关闭。默认 Ctrl+`");
 		sb.AppendLine($"hotkey_ime_cycle = \"{esc((o.HotkeyImeCycle ?? "").Trim())}\"");
 		sb.AppendLine("# 五笔 / 日语 / 韩语：不是这门语言就切过去，已经是这门语言就关闭输入");

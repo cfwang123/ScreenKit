@@ -115,6 +115,7 @@ public partial class SettingsWindow : Window {
 		bindhotkey(ehotkeydictsel, bhkdictselcap, bhkdictselclear);
 		bindhotkey(ehotkeyweb, bhkwebcap, bhkwebclear);
 		bindhotkey(ehotkeymdread, bhkmdreadcap, bhkmdreadclear);
+		bindhotkey(ehotkeysymbol, bhksymbolcap, bhksymbolclear);
 		bindhotkey(ehotkeyimecycle, bhkimecyclecap, bhkimecycleclear);
 		bindhotkey(ehotkeyimewubi, bhkimewubicap, bhkimewubiclear);
 		bindhotkey(ehotkeyimeja, bhkimejacap, bhkimejaclear);
@@ -306,6 +307,7 @@ public partial class SettingsWindow : Window {
 			lbhkhintDict.Text = Loc.T("set.hotkey.dict");
 			lbhkhintweb.Text = Loc.T("set.hotkey.webhome");
 			lbhkhintmdread.Text = Loc.T("set.hotkey.mdread");
+			lbhkhintsymbol.Text = Loc.T("set.hotkey.symbol.hint");
 			lbhkhintImeCycle.Text = Loc.T("set.hotkey.ime.cycle");
 			lbhkhintImeWubi.Text = Loc.T("set.hotkey.ime.wubi");
 			lbhkhintImeJa.Text = Loc.T("set.hotkey.ime.ja");
@@ -630,6 +632,7 @@ public partial class SettingsWindow : Window {
 		ehotkeydictsel.Text = GlobalHotkey.Display(o.HotkeyDictSel);
 		ehotkeyweb.Text = GlobalHotkey.Display(o.HotkeyWebHome);
 		ehotkeymdread.Text = GlobalHotkey.Display(o.HotkeyMdRead);
+		ehotkeysymbol.Text = GlobalHotkey.Display(o.HotkeySymbol);
 		cbdictselbar.IsChecked = o.DictSelBar;
 		edictlimit.Text = Compat.Clamp(o.DictLimit < 1 ? 1000 : o.DictLimit, 1, DictDb.SEARCH_MAX).ToString();
 		edicthold.Text = OnnxIdle.ClampMin(o.DictDbHoldMin).ToString();
@@ -920,6 +923,7 @@ public partial class SettingsWindow : Window {
 		if (!tryreadhotkey(ehotkeydictsel, Loc.T("set.hotkey.dictsel"), out Result.HotkeyDictSel, tabsetdict)) return false;
 		if (!tryreadhotkey(ehotkeyweb, Loc.T("set.hotkey.webhome"), out Result.HotkeyWebHome, tabsethk)) return false;
 		if (!tryreadhotkey(ehotkeymdread, Loc.T("set.hotkey.mdread"), out Result.HotkeyMdRead, tabsethk)) return false;
+		if (!tryreadhotkey(ehotkeysymbol, Loc.T("set.hotkey.symbol"), out Result.HotkeySymbol, tabsethk)) return false;
 		Result.DictSelBar = cbdictselbar.IsChecked == true;
 		if (!tryint(edictlimit, Loc.T("set.dict.limit"), 1, DictDb.SEARCH_MAX, out var dictLimit, tabsetdict)) return false;
 		Result.DictLimit = dictLimit;

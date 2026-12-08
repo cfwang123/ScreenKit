@@ -36,6 +36,8 @@
   <ItemGroup>
     <None Include="Assets\app.ico" CopyToOutputDirectory="PreserveNewest" Link="Assets\app.ico" />
     <None Include="Assets\cast.ico" CopyToOutputDirectory="PreserveNewest" Link="Assets\cast.ico" Condition="Exists('Assets\cast.ico')" />
+    <None Include="Assets\emoji-atlas.png" CopyToOutputDirectory="PreserveNewest" Link="Assets\emoji-atlas.png" Condition="Exists('Assets\emoji-atlas.png')" />
+    <None Include="Assets\emoji-OFL.txt" CopyToOutputDirectory="PreserveNewest" Link="Assets\emoji-OFL.txt" Condition="Exists('Assets\emoji-OFL.txt')" />
     <None Include="..\LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\LICENSE')" />
     <None Include="..\THIRD_PARTY_NOTICES.md" Link="THIRD_PARTY_NOTICES.md" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\THIRD_PARTY_NOTICES.md')" />
     <!-- WeText C++ ITN：processor_pipe + 中文 FST（需事先编译/拷贝到 ScreenKit/wetext） -->
@@ -103,6 +105,7 @@
     <EmbeddedResource Include="SendFile\web\d.css" LogicalName="web.d.css" />
     <EmbeddedResource Include="SendFile\web\m.css" LogicalName="web.m.css" />
     <EmbeddedResource Include="Soap\demo.wsdl" LogicalName="ScreenKit.Soap.demo.wsdl" />
+    <EmbeddedResource Include="Infrastructure\symbol-data.tsv" LogicalName="ScreenKit.Resources.symbol-data.tsv" />
   </ItemGroup>
 
   <!-- .NET Framework 程序集引用 -->
@@ -182,6 +185,8 @@
     <!-- 输入法词库只读 ime.db。8.0 支持 net48；勿用 10.0 -->
     <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.11" />
     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.10" />
+    <!-- WPF 彩色 emoji。net40 版本带 Typography.OpenFont/GlyphLayout，运行时需要 Stfu -->
+    <PackageReference Include="Emoji.Wpf" Version="0.3.4" />
   </ItemGroup>
 
   <!--

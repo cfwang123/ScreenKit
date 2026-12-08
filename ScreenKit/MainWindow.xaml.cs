@@ -82,6 +82,7 @@ public partial class MainWindow : Window {
 	GlobalHotkey hotkeyDictSel; // 划词浮窗开关
 	GlobalHotkey hotkeyWeb; // web 工具主页
 	GlobalHotkey hotkeyMdRead; // 文档查看器
+	GlobalHotkey hotkeySymbol; // 符号输入面板
 	GlobalHotkey hotkeyImeCycle;
 	GlobalHotkey hotkeyImeWubi;
 	GlobalHotkey hotkeyImeJa;
@@ -106,6 +107,7 @@ public partial class MainWindow : Window {
 	ShotHistoryWindow histwin;
 	TextToolWindow textToolWin;
 	MdReadWindow mdReadWin;
+	SymbolWindow symbolWin;
 	DocToMdWindow doc2mdWin;
 	PasswordWindow pwGenWin;
 	SciCalcWindow sciCalcWin;
@@ -994,6 +996,13 @@ public partial class MainWindow : Window {
 					try { setstatus(ex.Message); } catch { }
 				}
 			}));
+			hotkeySymbol = new GlobalHotkey(this, 0x700F);
+			hotkeySymbol.Fired += () => Dispatcher.BeginInvoke(new Action(() => {
+				try { togglesymbol(); }
+				catch (Exception ex) {
+					try { setstatus(ex.Message); } catch { }
+				}
+			}));
 			hotkeyImeCycle = new GlobalHotkey(this, 0x7010);
 			hotkeyImeCycle.Fired += () => Dispatcher.BeginInvoke(new Action(() => {
 				try {
@@ -1081,6 +1090,7 @@ public partial class MainWindow : Window {
 					|| (hotkeyDictSel != null && !string.IsNullOrWhiteSpace(opt.HotkeyDictSel) && !hotkeyDictSel.IsRegistered)
 					|| (hotkeyWeb != null && !string.IsNullOrWhiteSpace(opt.HotkeyWebHome) && !hotkeyWeb.IsRegistered)
 					|| (hotkeyMdRead != null && !string.IsNullOrWhiteSpace(opt.HotkeyMdRead) && !hotkeyMdRead.IsRegistered)
+					|| (hotkeySymbol != null && !string.IsNullOrWhiteSpace(opt.HotkeySymbol) && !hotkeySymbol.IsRegistered)
 					|| (hotkeyImeCycle != null && !string.IsNullOrWhiteSpace(opt.HotkeyImeCycle) && !hotkeyImeCycle.IsRegistered)
 					|| (hotkeyImeWubi != null && !string.IsNullOrWhiteSpace(opt.HotkeyImeWubi) && !hotkeyImeWubi.IsRegistered)
 					|| (hotkeyImeJa != null && !string.IsNullOrWhiteSpace(opt.HotkeyImeJa) && !hotkeyImeJa.IsRegistered)
@@ -1150,6 +1160,10 @@ public partial class MainWindow : Window {
 		if (hotkeyMdRead != null) {
 			hotkeyMdRead.Attach();
 			if (!hotkeyMdRead.Register(opt.HotkeyMdRead)) errs.Add(hotkeyMdRead.LastError);
+		}
+		if (hotkeySymbol != null) {
+			hotkeySymbol.Attach();
+			if (!hotkeySymbol.Register(opt.HotkeySymbol)) errs.Add(hotkeySymbol.LastError);
 		}
 		// ime.db 未安装：输入法菜单已禁用，热键也不注册，避免占住组合键
 		var imeok = ImeLex.DbInstalled;
@@ -4380,6 +4394,7 @@ public partial class MainWindow : Window {
 			|| !string.Equals(old.HotkeyDictSel, opt.HotkeyDictSel, StringComparison.OrdinalIgnoreCase)
 			|| !string.Equals(old.HotkeyWebHome, opt.HotkeyWebHome, StringComparison.OrdinalIgnoreCase)
 			|| !string.Equals(old.HotkeyMdRead, opt.HotkeyMdRead, StringComparison.OrdinalIgnoreCase)
+			|| !string.Equals(old.HotkeySymbol, opt.HotkeySymbol, StringComparison.OrdinalIgnoreCase)
 			|| !string.Equals(old.HotkeyImeCycle, opt.HotkeyImeCycle, StringComparison.OrdinalIgnoreCase)
 			|| !string.Equals(old.HotkeyImeWubi, opt.HotkeyImeWubi, StringComparison.OrdinalIgnoreCase)
 			|| !string.Equals(old.HotkeyImeJa, opt.HotkeyImeJa, StringComparison.OrdinalIgnoreCase)
@@ -4868,6 +4883,23 @@ public partial class MainWindow : Window {
 			if (w == null) return;
 		}
 		showontop(w);
+	}
+
+	void togglesymbol() {
+		try {
+			if (symbolWin == null) {
+				var w = new SymbolWindow { Owner = null, ShowInTaskbar = false };
+				w.Closed += (_, _) => {
+					if (ReferenceEquals(symbolWin, w)) symbolWin = null;
+				};
+				symbolWin = w;
+			}
+			symbolWin.ShowPanel();
+		}
+		catch (Exception ex) {
+			try { CaptureLog.Info("symbol: toggle ex " + ex); } catch { }
+			try { setstatus(ex.Message); } catch { }
+		}
 	}
 
 	/// <summary>窗口是否已经是前台（含它的子窗口、弹出层）。</summary>
@@ -6048,6 +6080,7 @@ public partial class MainWindow : Window {
 		else if (id == "mem") openmem();
 		else if (id == "trpopup") showtranslatepopup();
 		else if (id == "texttool") opentexttool();
+		else if (id == "symbol") togglesymbol();
 		else if (id == "mdread") openmdread();
 		else if (id == "doc2md") opendoc2md();
 		else if (id == "pwgen") openpwgen();
