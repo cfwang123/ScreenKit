@@ -2,24 +2,26 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:emj="clr-namespace:Emoji.Wpf;assembly=Emoji.Wpf"
-        Title="符号输入" Width="410" Height="440" MinWidth="320" MinHeight="300"
+        Title="符号输入" Width="460" Height="430" MinWidth="380" MinHeight="280"
         WindowStyle="ToolWindow" ShowInTaskbar="False" Topmost="True" ShowActivated="False"
         ResizeMode="CanResizeWithGrip" Background="{StaticResource BgApp}"
         FontFamily="Segoe UI, Microsoft YaHei UI"
         AutomationProperties.AutomationId="symbol.panel">
 	<Window.Resources>
-		<Style x:Key="SymTab" TargetType="RadioButton">
-			<Setter Property="Margin" Value="0,0,3,0"/>
-			<Setter Property="Padding" Value="8,2"/>
-			<Setter Property="FontSize" Value="11"/>
+		<Style x:Key="SymTabV" TargetType="RadioButton">
+			<Setter Property="Height" Value="30"/>
+			<Setter Property="Margin" Value="0,0,0,1"/>
+			<Setter Property="Padding" Value="7,0"/>
+			<Setter Property="FontSize" Value="12"/>
 			<Setter Property="Cursor" Value="Hand"/>
 			<Setter Property="Foreground" Value="{StaticResource TextMuted}"/>
 			<Setter Property="Focusable" Value="False"/>
+			<Setter Property="HorizontalContentAlignment" Value="Left"/>
 			<Setter Property="Template">
 				<Setter.Value>
 					<ControlTemplate TargetType="RadioButton">
-						<Border x:Name="bd" Background="Transparent" CornerRadius="11" Padding="{TemplateBinding Padding}">
-							<ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+						<Border x:Name="bd" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}">
+							<ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
 						</Border>
 						<ControlTemplate.Triggers>
 							<Trigger Property="IsChecked" Value="True">
@@ -43,14 +45,14 @@
 			<Setter Property="Background" Value="Transparent"/>
 			<Setter Property="BorderThickness" Value="0"/>
 			<Setter Property="Padding" Value="0"/>
-			<Setter Property="Height" Value="35"/>
-			<Setter Property="Margin" Value="1"/>
+			<Setter Property="Height" Value="28"/>
+			<Setter Property="Margin" Value="0"/>
 			<Setter Property="Cursor" Value="Hand"/>
 			<Setter Property="Focusable" Value="False"/>
 			<Setter Property="Template">
 				<Setter.Value>
 					<ControlTemplate TargetType="Button">
-						<Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="6">
+						<Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="4">
 							<ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
 						</Border>
 						<ControlTemplate.Triggers>
@@ -86,7 +88,11 @@
 		</Style>
 	</Window.Resources>
 
-	<Grid Margin="8,6,8,6">
+	<Grid Margin="6,5,6,5">
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="74"/>
+			<ColumnDefinition Width="*"/>
+		</Grid.ColumnDefinitions>
 		<Grid.RowDefinitions>
 			<RowDefinition Height="Auto"/>
 			<RowDefinition Height="Auto"/>
@@ -94,38 +100,40 @@
 			<RowDefinition Height="Auto"/>
 		</Grid.RowDefinitions>
 
-		<Border Grid.Row="0" Background="{StaticResource BgPanel}" BorderBrush="{StaticResource BorderSoft}"
-		        BorderThickness="1" CornerRadius="7" Margin="0,0,0,6">
+		<Border Grid.Column="0" Grid.RowSpan="4" BorderBrush="{StaticResource BorderSoft}"
+		        BorderThickness="0,0,1,0" Margin="0,0,6,0" Padding="0,0,3,0">
+			<StackPanel>
+				<RadioButton x:Name="cbcatall" GroupName="symcat" Tag=" " IsChecked="True" Content="全部"
+				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.all"/>
+				<RadioButton x:Name="cbcatemoji" GroupName="symcat" Tag="e" Content="表情"
+				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.emoji"/>
+				<RadioButton x:Name="cbcatsymbol" GroupName="symcat" Tag="y" Content="符号"
+				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.symbol"/>
+				<RadioButton x:Name="cbcatnumber" GroupName="symcat" Tag="n" Content="数字"
+				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.number"/>
+				<RadioButton x:Name="cbcatpunct" GroupName="symcat" Tag="p" Content="标点"
+				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.punct"/>
+			</StackPanel>
+		</Border>
+
+		<Border Grid.Column="1" Grid.Row="0" Background="{StaticResource BgPanel}" BorderBrush="{StaticResource BorderSoft}"
+		        BorderThickness="1" CornerRadius="7" Margin="0,0,0,3" Height="30">
 			<Grid>
-				<TextBox x:Name="esearch" BorderThickness="0" Background="Transparent" Padding="9,5"
+				<TextBox x:Name="esearch" BorderThickness="0" Background="Transparent" Padding="8,3"
 				         FontSize="12" VerticalContentAlignment="Center"
 				         TextChanged="onsearchchanged" PreviewKeyDown="onsearchkey"
 				         PreviewMouseLeftButtonDown="onsearchmousedown"
 				         AutomationProperties.AutomationId="symbol.search"/>
-				<TextBlock x:Name="lbsearchhint" Text="搜索符号（中文或英文）" Margin="10,0,0,0"
+				<TextBlock x:Name="lbsearchhint" Text="搜索符号（中文或英文）" Margin="9,0,0,0"
 				           VerticalAlignment="Center" IsHitTestVisible="False"
 				           Foreground="{StaticResource TextMuted}" FontSize="12"/>
 			</Grid>
 		</Border>
 
-		<DockPanel Grid.Row="1" Margin="0,0,0,6" LastChildFill="False">
-			<TextBlock x:Name="lbcount" DockPanel.Dock="Right" VerticalAlignment="Center"
-			           Foreground="{StaticResource TextMuted}" FontSize="10" Margin="6,0,1,0"/>
-			<StackPanel Orientation="Horizontal">
-				<RadioButton x:Name="cbcatall" GroupName="symcat" Tag=" " IsChecked="True" Content="全部"
-				             Style="{StaticResource SymTab}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.all"/>
-				<RadioButton x:Name="cbcatemoji" GroupName="symcat" Tag="e" Content="表情"
-				             Style="{StaticResource SymTab}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.emoji"/>
-				<RadioButton x:Name="cbcatsymbol" GroupName="symcat" Tag="y" Content="符号"
-				             Style="{StaticResource SymTab}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.symbol"/>
-				<RadioButton x:Name="cbcatnumber" GroupName="symcat" Tag="n" Content="数字"
-				             Style="{StaticResource SymTab}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.number"/>
-				<RadioButton x:Name="cbcatpunct" GroupName="symcat" Tag="p" Content="标点"
-				             Style="{StaticResource SymTab}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.punct"/>
-			</StackPanel>
-		</DockPanel>
+		<TextBlock x:Name="lbcount" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Right"
+		           Foreground="{StaticResource TextMuted}" FontSize="9.5" Margin="0,0,2,2"/>
 
-		<Grid Grid.Row="2">
+		<Grid Grid.Column="1" Grid.Row="2">
 			<ListBox x:Name="lst" BorderThickness="0" Background="Transparent"
 			         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
 			         VirtualizingStackPanel.IsVirtualizing="True"
@@ -135,8 +143,8 @@
 				<ListBox.ItemTemplate>
 					<DataTemplate>
 						<Grid>
-							<TextBlock Text="{Binding Header}" FontSize="10" FontWeight="SemiBold"
-							           Foreground="{StaticResource TextMuted}" Margin="4,6,0,2">
+							<TextBlock Text="{Binding Header}" FontSize="9.5" FontWeight="SemiBold"
+							           Foreground="{StaticResource TextMuted}" Margin="2,5,0,1">
 								<TextBlock.Style>
 									<Style TargetType="TextBlock">
 										<Setter Property="Visibility" Value="Collapsed"/>
@@ -169,7 +177,7 @@
 										<Button Style="{StaticResource SymCell}" Tag="{Binding}" Click="oncell"
 										        ToolTip="{Binding Tip}" AutomationProperties.Name="{Binding Tip}">
 											<Grid>
-												<Image Source="{Binding Pic}" Width="22" Height="22" Stretch="Uniform"
+												<Image Source="{Binding Pic}" Width="18" Height="18" Stretch="Uniform"
 												       RenderOptions.BitmapScalingMode="HighQuality" SnapsToDevicePixels="True">
 													<Image.Style>
 														<Style TargetType="Image">
@@ -182,7 +190,7 @@
 														</Style>
 													</Image.Style>
 												</Image>
-												<emj:TextBlock Text="{Binding Text}" FontSize="19"
+												<emj:TextBlock Text="{Binding Text}" FontSize="17"
 												               FontFamily="Segoe UI Emoji, Segoe UI Symbol, Segoe UI"
 												               HorizontalAlignment="Center" VerticalAlignment="Center">
 													<emj:TextBlock.Style>
@@ -210,7 +218,7 @@
 			           Foreground="{StaticResource TextMuted}" FontSize="12" Visibility="Collapsed"/>
 		</Grid>
 
-		<TextBlock x:Name="lbhint" Grid.Row="3" Margin="1,4,1,0" FontSize="10"
+		<TextBlock x:Name="lbhint" Grid.Column="1" Grid.Row="3" Margin="1,3,1,0" FontSize="9.5"
 		           Foreground="{StaticResource TextMuted}" TextWrapping="Wrap"
 		           Text="输入文字搜索 · 点击符号插入到光标处 · Esc 关闭"/>
 	</Grid>

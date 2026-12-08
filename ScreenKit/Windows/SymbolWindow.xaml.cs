@@ -49,7 +49,7 @@ public partial class SymbolWindow : Window {
 	List<SymRow> rows = new();
 	int selindex = -1;
 	char cat = SymbolCatalog.All;
-	int cellcols = 9;
+	int cellcols = 12;
 
 	public SymbolWindow() {
 		InitializeComponent();
@@ -120,8 +120,8 @@ public partial class SymbolWindow : Window {
 	}
 
 	int calcCols() {
-		var w = ActualWidth > 0 ? ActualWidth : Width;
-		return Math.Max(5, (int)((w - 22) / 37));
+		var w = lst.ActualWidth > 0 ? lst.ActualWidth : Math.Max(200, Width - 86);
+		return Math.Max(6, (int)((w - 8) / 30));
 	}
 
 	void oncat(object sender, RoutedEventArgs e) {

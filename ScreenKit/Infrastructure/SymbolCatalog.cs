@@ -69,17 +69,23 @@ sealed class SymEntry : INotifyPropertyChanged {
 			Zh = zh,
 			En = en,
 			Kw = kw,
-			GroupZh = f[2] ?? "",
-			GroupEn = f[3] ?? "",
 			Cat = (f[1] ?? "y")[0],
 			Ord = ord,
 			Img = f.Length > 8 && int.TryParse(f[8], out var im) ? im : -1,
 			Tip = tip,
+			GroupZh = coarse(f[2] ?? ""),
+			GroupEn = coarse(f[3] ?? ""),
 			Lzh = zh.ToLowerInvariant(),
 			Len = en.ToLowerInvariant(),
 			Lkw = kw.ToLowerInvariant(),
 			Lcp = cpText,
 		};
+	}
+
+	static string coarse(string s) {
+		if (string.IsNullOrEmpty(s)) return "";
+		var i = s.IndexOf(" · ", StringComparison.Ordinal);
+		return i > 0 ? s.Substring(0, i) : s;
 	}
 }
 
