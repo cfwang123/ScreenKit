@@ -113,7 +113,6 @@ static class ToolCatalog {
 		new() { Id = "time", NameKey = "web.cat.time", Glyph = "\uE787", Fa = "calendar-days" },
 		new() { Id = "image", NameKey = "web.cat.image", Glyph = "\uEB9F", Fa = "image" },
 		new() { Id = "info", NameKey = "web.cat.info", TipKey = "menu.info.tip", Glyph = "\uE946", Fa = "circle-info" },
-		new() { Id = "talk", NameKey = "web.cat.talk", Glyph = "\uE8F2", Fa = "comments" },
 		new() { Id = "net", NameKey = "tray.netgroup", TipKey = "menu.netgroup.tip", Glyph = "\uE839", Fa = "network-wired" },
 		new() { Id = "files", NameKey = "menu.cat.file", WebKey = "web.cat.files", Glyph = "\uE8B7", Fa = "folder" },
 		new() { Id = "sys", NameKey = "menu.cat.sys", Glyph = "\uE770", Fa = "microchip" },
@@ -226,8 +225,6 @@ static class ToolCatalog {
 		new() { Id = "u-asc", Cat = "info", Place = ToolPlace.Menu | ToolPlace.Tray | ToolPlace.Tab, Kind = ToolKind.None, Web = WebKind.Tool, NameKey = "web.tool.asc", Glyph = "\uE946", Fa = "table-list", Title = "按类别查看 0x00-0x7F，点一下选中并复制", Search = "ascii 码表 字符 控制字符 转义 0x41" },
 		new() { Id = "u-gbk", Cat = "info", Place = ToolPlace.Menu | ToolPlace.Tray | ToolPlace.Tab, Kind = ToolKind.None, Web = WebKind.Tool, NameKey = "web.tool.gbk", Glyph = "\uE946", Fa = "font", Title = "按首字节查看 GBK", Search = "gbk 码表 国标" },
 		new() { Id = "u-morse", Cat = "info", Place = ToolPlace.Menu | ToolPlace.Tray | ToolPlace.Tab, Kind = ToolKind.None, Web = WebKind.Tool, NameKey = "web.tool.morse", Glyph = "\uE946", Fa = "ellipsis", Title = "字母、数字、标点和信号的国际摩斯码，点一下复制试听，也可输入一段文字整段播放", Search = "摩斯 摩尔斯 码表 morse 点划 电报 试听 播放 声音 文本" },
-		// ---------- talk ----------
-		new() { Id = "chat", Cat = "talk", Place = ToolPlace.Menu | ToolPlace.Tray | ToolPlace.Tab, Kind = ToolKind.None, Web = WebKind.Tool, NameKey = "web.tool.chat", Glyph = "\uE8F2", Fa = "comments", Title = "进入前填写昵称和性别，可以发文字、图片和文件，Ctrl+V 可粘贴图片或文件", Search = "聊天室 昵称 性别 图片 文件 粘贴" },
 		// ---------- net ----------
 		new() { Id = "net", Cat = "net", Place = ToolPlace.Menu | ToolPlace.Tray | ToolPlace.Tab, Kind = ToolKind.Act, Open = "net", NameKey = "menu.net", TrayKey = "tray.net", TipKey = "menu.net.tip", Glyph = "\uE839" },
 		new() { Id = "httpdbg", Cat = "net", Place = ToolPlace.Menu | ToolPlace.Tray | ToolPlace.Tab, Kind = ToolKind.Act, Open = "httpdbg", NameKey = "menu.httpdbg", TrayKey = "tray.httpdbg", TipKey = "menu.httpdbg.tip", Glyph = "\uE774" },
@@ -242,6 +239,7 @@ static class ToolCatalog {
 		new() { Id = "ftp", Cat = "net", Place = ToolPlace.Menu | ToolPlace.Tray | ToolPlace.Tab, Kind = ToolKind.Act, Open = "ftp", NameKey = "menu.ftp", TrayKey = "tray.ftp", TipKey = "menu.ftp.tip", Glyph = "\uE8B7" },
 		new() { Id = "sql", Cat = "net", Place = ToolPlace.Menu | ToolPlace.Tray | ToolPlace.Tab, Kind = ToolKind.Act, Open = "sql", NameKey = "menu.sql", TrayKey = "tray.sql", TipKey = "menu.sql.tip", Glyph = "\uE8F1" },
 		new() { Id = "sqlconv", Cat = "net", Place = ToolPlace.Menu | ToolPlace.Tray | ToolPlace.Tab, Kind = ToolKind.Act, Open = "sqlconv", NameKey = "menu.sqlconv", TipKey = "menu.sqlconv.tip", Glyph = "\uE8AB" },
+		new() { Id = "chat", Cat = "net", Place = ToolPlace.Menu | ToolPlace.Tray | ToolPlace.Tab, Kind = ToolKind.None, Web = WebKind.Tool, NameKey = "web.tool.chat", Glyph = "\uE8F2", Fa = "comments", Title = "进入前填写昵称和性别，可以发文字、图片和文件，Ctrl+V 可粘贴图片或文件", Search = "聊天室 昵称 性别 图片 文件 粘贴" },
 		// ---------- files ----------
 		new() { Id = "rename", Cat = "files", Place = ToolPlace.Menu | ToolPlace.Tray | ToolPlace.Tab, Kind = ToolKind.Act, Open = "rename", NameKey = "menu.rename", TrayKey = "tray.rename", TipKey = "menu.rename.tip", Glyph = "\uE8AC" },
 		new() { Id = "fastcopy", Cat = "files", Place = ToolPlace.Menu | ToolPlace.Tray | ToolPlace.Tab, Kind = ToolKind.Act, Open = "fastcopy", NameKey = "menu.fastcopy", TrayKey = "tray.fastcopy", TipKey = "menu.fastcopy.tip", Glyph = "\uE8C8" },

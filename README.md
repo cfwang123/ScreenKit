@@ -197,7 +197,7 @@ This program receives while it is running, and that can be turned off in Setting
   - **ASCII chart**: ASCII characters
   - **GBK chart**: GBK characters
   - **Morse code**: Morse code
-- **Talk**
+- **Network**
   - **Chat room**: Send text, pictures, and files
 - **Files**
   - **File transfer**: Move files between the phone and this PC on the same LAN
