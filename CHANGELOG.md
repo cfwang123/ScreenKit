@@ -8,6 +8,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 
 ## Versions / 版本索引
 
+- [v1.0.44 (2026-12-09)](#v1044-2026-12-09)
 - [v1.0.43 (2026-12-06)](#v1043-2026-12-06)
 - [v1.0.42 (2026-11-25)](#v1042-2026-11-25)
 - [v1.0.41 (2026-11-24)](#v1041-2026-11-24)
@@ -53,7 +54,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - [v1.0.1 (2026-08-07)](#v101-2026-08-07)
 - [v1.0.0 (2026-08-01)](#v100-2026-08-01)
 
-## unreleased
+## v1.0.44 (2026-12-09)
 
 ### English
 

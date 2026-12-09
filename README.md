@@ -2,7 +2,7 @@
 
 Windows desktop tool (`ScreenKit.exe`, window title ScreenKit): screenshot recognition, annotation, recording, speech, translation, a dictionary, and face, plus file transfer and screencast with the Android companion. This PC also has an HTTP API and a browser tools page.
 
-**Current version: 1.0.43** · [Releases](https://github.com/cfwang123/ScreenKit/releases/latest) · [Changelog](CHANGELOG.md) · [中文](README.zh.md)
+**Current version: 1.0.44** · [Releases](https://github.com/cfwang123/ScreenKit/releases/latest) · [Changelog](CHANGELOG.md) · [中文](README.zh.md)
 
 ![Main window](docs/1%20screenshot.en.png)
 
@@ -46,7 +46,7 @@ Windows desktop tool (`ScreenKit.exe`, window title ScreenKit): screenshot recog
 The main window, or **Tools → Dictionary**. Look up Chinese, English, Japanese, and Korean.
 
 - Language filter: All, Chinese, Japanese, Korean, English.
-- Pure Latin input is romanized for Japanese and Korean search (romaji to hiragana, Korean romanization to Hangul), such as `watashi` and `hanguk`.
+- Pure Latin input is romanized for Japanese and Korean search (romaji to hiragana, Korean romanization to Hangul), such as `watashi` and `hanguk`. Inflected Japanese and Korean words are restored to the dictionary form first, so 読んだ finds 読む and 읽었어요 finds 읽다.
 - `?` is a wildcard for one or more characters, such as `col?r` for color and colour, or `w?rd` for ward and word.
 - A hit has pronunciation, part of speech, senses, phrases, and examples, all of which can be spoken; **Export** writes every hit of this search. A verb, adjective, or noun also has a forms tab. An English verb can take one or two objects, chosen from the part of speech by default, or typed in.
 - Double-click, drag, or right-click inside an entry to pop up the lookup window, up to 100 hits. Dictionary entries always do this.
@@ -87,7 +87,7 @@ This program receives while it is running, and that can be turned off in Setting
 - **Fast copy**: Copy, cut, delete to the Recycle Bin, or make a symbolic or hard link, and register an Explorer cascade menu. Counting the source list and starting a transfer each open a progress window that updates the file count, total size, copied count, and copied size, and can be cancelled. **Count files** reports just the file count and size.
 - **Hash**: MD5, SHA-1, and SHA-256. Paste an expected value to compare.
 - **Text tools**: Base64, URL, hex, escapes, case, whitespace, counts, JSON pretty-print, and more.
-- **Symbol input**: A hotkey (Ctrl+Alt+4 by default) opens a panel that never takes focus; search emoji, symbols, numbers, and punctuation by Chinese or English name, then click to insert at the caret. Emoji use the same color font as the web tools.
+- **Symbol input**: A hotkey (Ctrl+Alt+4 by default) opens a panel that never takes focus; search emoji, symbols, numbers, and punctuation by Chinese or English name, then click to insert at the caret. Categories cover pinyin, Vietnamese, Thai, and Russian letters, Japanese kana, and Bopomofo (Zhuyin). Emoji use the same color font as the web tools.
 - **Document reader**: Open or drop Markdown, Word (.docx/.doc), PDF, Excel (.xlsx/.xls), CSV, images and text or code files — several at once — and each opens as a tab in a self-drawn title bar. A tab is parsed only when you switch to it. Zoom, page through, search, and click images to view them full size; Markdown also exports to Word (needs Word installed) or PDF (printed by Edge/Chrome). Recent files lists the last ten, and the tabs that were open when you closed the window come back next time; drag a tab to reorder, drag it out into its own window, or drag it back to merge. The Word/Excel parsers install from Install features → Tools → Document reader and are not part of the download.
 - **Media player**: Open **Tools → Media Player** or drop files and folders on it to play video and audio in one window. Subtitles and lyrics load automatically beside the file, and a karaoke-style progress mask tints the text as it plays; the window switches between the normal window and fullscreen. The right sidebar has three pages: **Study** lists every word of the current line on its own row with its gloss, a Lookup button that opens the dictionary and a TTS button; **Subtitles** lists the whole subtitle track so any line can be played as audio or jumped to, and how many extra seconds are played before and after a line is configurable (0s by default); **Playlist** runs in sequential, shuffle, repeat-one, or repeat-all mode. Clicking a word in the subtitle selects it in the Study page and playback keeps going; the sidebar can be collapsed.
 - **Word/PDF to MD**: Convert a .docx or a text PDF to Markdown, then preview, copy, or save it. Images are extracted into the chosen folder (default `images/001.png`; `{name}` becomes the document name), and PDF text comes from the installed PDFium; scanned pages need PDF recognition first.
@@ -171,6 +171,7 @@ This program receives while it is running, and that can be turned off in Setting
   - **Placeholder image**: Make a placeholder picture
   - **Random colors**: A set of random colors
 - **Lookup**
+  - **JA/KO form analysis**: Enter an inflected Japanese or Korean form to get the dictionary form, part of speech, and gloss, with one row per ending for grammar, meaning, cumulative form, rule, and contraction, covering standard, dialect, and classical forms.
   - **Japanese conjugation**: Enter the dictionary form or pick a word from the dropdown; auto tells a verb from an i-adjective, na-adjective or noun, and the type can be set by hand. Verbs are listed by class with auxiliaries, politeness, dialect forms and N5-N1 patterns; adjectives and nouns get their own patterns and literary forms, and rough, written, character-speech and sentence-ending groups are listed separately. Each form has a speak button.
   - **Korean word forms**: Pick verb, adjective or noun, type a word or choose one from the list. Forms are grouped by speech level, grammar pattern, contraction, colloquial and literary ending, classical ending, character speech, in-group slang, rough endings, dialect, North Korean, DPRK broadcast or Yanbian. Each form has a speak button.
   - **Russian word forms**: Pick a type and enter the base form; every form is listed at once. Verbs show tense, mood, participles and gerunds; each participle is expanded into a full declension table (masculine, neuter, feminine, plural, with animate and inanimate accusatives), short passive forms follow separately. Adjectives and nouns get their full declension, each form with a speak button.
