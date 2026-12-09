@@ -403,7 +403,7 @@ Reverse form analysis: give an inflected Japanese or Korean form, get the dictio
 { "lang": "ko", "q": "먹으세요", "ui": "zh" }
 ```
 
-**Response `data`:** `ok`, `err` (`empty` / `toolong` / `none`), `q`, `lang`, `ms` (`dict` lookup ms, `calc` compute ms), `alts`. Each `alts` item: `lemma` dictionary form, `kind`, `irr` irregular class, `mean` gloss, `tags`, `verified` (found in dictionary), `layers`. Each layer: `g` grammar (e.g. `-으시-`), `m` meaning, `c` cumulative form (last one equals the input), `r` rule, `s` contraction. The first layer is the dictionary form itself.
+**Response `data`:** `ok`, `err` (`empty` / `toolong` / `none`), `q`, `lang`, `ms` (`dict` lookup ms, `calc` compute ms), `alts`. Each `alts` item: `lemma` dictionary form, `kind`, `irr` irregular class, `mean` gloss, `tags`, `verified` (found in dictionary), `layers`. Each layer: `g` grammar (e.g. `-(으)시-`), `m` meaning, `c` cumulative form (last one equals the input), `r` rule, `s` contraction. The first layer is the dictionary form itself.
 
 ---
 ## 5.5.3 GET/POST `/api/fx`

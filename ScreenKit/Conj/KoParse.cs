@@ -37,7 +37,7 @@ static partial class KoConj {
 	}
 
 	static readonly KoGram[] KOG = {
-		new() { Id = "si", Gram = "-으시-", Mean = "主体敬语", Cat = "先语末语尾", Rule = "接词干；带收音 → 으시", Close = "close", Freq = 8 },
+		new() { Id = "si", Gram = "-(으)시-", Mean = "主体敬语，插在词干和词尾之间", Cat = "先语末语尾", Rule = "接词干；带收音 → 으시", Close = "close", Freq = 8 },
 		new() { Id = "past", Gram = "-았/었-", Mean = "过去", Cat = "先语末语尾", Rule = "接词干；末元音 아/오 → 았，其余 → 었", Close = "close", Freq = 9 },
 		new() { Id = "get", Gram = "-겠-", Mean = "推测·意志", Cat = "先语末语尾", Rule = "接词干或先语末", Close = "close", Freq = 6 },
 		new() { Id = "hey", Gram = "-아/어요", Mean = "해요体·准敬阶", Cat = "语末语尾", Rule = "接词干或先语末", Terminal = true, Freq = 10 },
@@ -397,7 +397,7 @@ static partial class KoConj {
 			alt.Layers.Add(new ParseLayer { Gram = l.Gram, Mean = l.Mean, Cum = hcum + " " + l.Cum, Rule = l.Rule, Con = l.Con });
 		}
 		var tags = new List<string>();
-		if (t.Layers.Exists(l => l.Gram == "-으시-")) tags.Add("敬语");
+		if (t.Layers.Exists(l => l.Gram == "-(으)시-")) tags.Add("敬语");
 		tags.Add(t.Layers.Exists(l => l.Gram == "-았/었-") ? "过去" : "现在");
 		if (t.Layers.Count > 1) tags.Add(t.Layers[^1].Mean);
 		alt.Tags = tags;

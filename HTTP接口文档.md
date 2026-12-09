@@ -422,7 +422,7 @@ ScreenKit --jpyomi "東京" --mono
 { "lang": "ko", "q": "먹으세요", "ui": "zh" }
 ```
 
-**响应 `data`：** `ok`、`err`（`empty` / `toolong` / `none`）、`q`、`lang`、`ms`（`dict` 查词毫秒、`calc` 计算毫秒）、`alts`。`alts` 每项：`lemma` 辞书形、`kind` 词性、`irr` 不规则类型、`mean` 释义、`tags` 标签、`verified` 是否在词典里、`layers` 逐层数组。`layers` 每项：`g` 语法（如 `-으시-`）、`m` 意思（主体敬语）、`c` 累积形（`먹으시다`，最后一层等于输入）、`r` 变形规则、`s` 缩略应用过程。第一层是辞书形本身。
+**响应 `data`：** `ok`、`err`（`empty` / `toolong` / `none`）、`q`、`lang`、`ms`（`dict` 查词毫秒、`calc` 计算毫秒）、`alts`。`alts` 每项：`lemma` 辞书形、`kind` 词性、`irr` 不规则类型、`mean` 释义、`tags` 标签、`verified` 是否在词典里、`layers` 逐层数组。`layers` 每项：`g` 语法（如 `-(으)시-`）、`m` 意思（主体敬语，插在词干和词尾之间）、`c` 累积形（`먹으시다`，最后一层等于输入）、`r` 变形规则、`s` 缩略应用过程。第一层是辞书形本身。
 
 ---
 ## 5.5.3 GET/POST `/api/fx`
