@@ -59,28 +59,30 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 
 #### Added
 
-- Dictionary: restore inflected Japanese words to their dictionary form before lookup, as with Korean
-- Japanese/Korean form analysis: turn an inflected form into the dictionary form, gloss and one row per suffix (grammar, meaning, cumulative form, rule, contraction), covering standard, dialect and classical forms
-- Add a symbol input panel for emoji, symbols, numbers and punctuation, searchable by Chinese or English name and inserted at the caret without taking focus
-- Symbol panel: pinyin and Vietnamese/Thai/Russian letter tabs
-- Symbol panel: Japanese kana and Bopomofo (Zhuyin) categories
-- Number notation tool: added an output type selector; defaults to all, or shows a single result type
+- JA/KO form analysis: turn an inflected form back into its dictionary form, part of speech and gloss, with one row per suffix for grammar, meaning, cumulative form, rule and contraction, covering standard, dialect and classical forms; the tool page and `GET /api/conj/parse` use the same data
+  - Restores the honorific past form; the heading above a result shows the sample's comment, and the lookup and analysis time are shown for each result
+  - More Korean samples for complex endings
+- Symbol input panel (`Ctrl+Alt+4`): emoji, symbols, numbers and punctuation, searched by Chinese or English name and inserted at the caret without taking focus
+  - Categories include pinyin, Vietnamese, Thai and Russian letters, plus Japanese kana and Bopomofo (Zhuyin)
+- Dictionary: Japanese lookups restore basic verb and i-adjective inflections to the dictionary form before searching, as Korean lookups do
+- Number notation: added an output type selector that defaults to all results or narrows to one type
 
 #### Fixed
 
 - Korean dictionary: -haeyo / -haesseoyo forms (e.g. ilhaeyo) now restore to -hada (ilhada)
-- Symbol panel: clicking the search box now really takes keyboard focus
+- Symbol panel: clicking the search box now really gives it keyboard focus
 - Tool pages: text inputs no longer show the browser's history/autocomplete suggestions
 
 ### 中文
 
 #### 新增
 
-- 词典：查日语单词时先把活用形还原为词头再查，和韩语一致
-- 日语/韩语词形分析：输入变形后的词，反推辞书形与释义，按语尾逐层列出语法、意思、累积形、变形规则、缩略应用过程，含方言和古语
-- 新增符号输入面板：表情、符号、数字、标点，支持中英文名称搜索，点一下插入到光标处且不抢焦点
-- 符号面板新增拼音、越南语、泰语、俄语字母分类
-- 符号面板新增日文假名、注音符号分类
+- 日韩语变形分析：输入变形后的词，反推辞书形、词性和释义，按语尾逐层列出语法、意思、累积形、变形规则和缩略应用过程，含方言和古语；工具页和 `GET /api/conj/parse` 用同一份数据
+  - 可以还原敬语过去 `-으셨-`；结果标题带上所选示例的注释，每条结果标出查词和计算耗时
+  - 补充复杂语尾的韩语示例
+- 符号输入面板（`Ctrl+Alt+4`）：表情、符号、数字和标点，支持中英文名称搜索，点一下插入到光标处且不抢焦点
+  - 分类含拼音、越南语、泰语、俄语字母，以及日文假名和注音符号
+- 词典：查日语单词时先把动词和い形容词的基本活用还原为词头再查，与韩语一致
 - 数字表记转换：新增输出类型选择，默认全部，也可只显示某一种结果
 
 #### 修复
