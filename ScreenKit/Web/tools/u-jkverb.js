@@ -66,7 +66,7 @@
 			F.CreateDOM(t, { x: "p.kv-hint.hint", name: "pzHint" }),
 			F.CreateDOM(t, { x: "div.row.pz-row", name: "pzRow", c: [
 				{ x: "label.kv-type", name: "pzLang", c: sel },
-				{ x: "label.kv-word", name: "pzWord", c: SK.combo("pz-in", "먹으세요", "输入变形后的词，如 먹으세요、食べさせられました") }
+				{ x: "label.kv-word", name: "pzWord", c: SK.combo("pz-in", "먹고 싶었어요", "输入变形后的词，如 먹으세요、食べさせられました") }
 			] }),
 			F.CreateDOM(t, { x: "div.pz-out", name: "pzOut" })
 		];
