@@ -397,7 +397,7 @@ Reverse form analysis: give an inflected Japanese or Korean form, get the dictio
 |------|------|------|
 | `lang` | string | `auto` (default, guess by script), `ko`, `ja` |
 | `q` / `word` | string | Inflected form, e.g. `먹으세요`, `食べさせられました`. Empty returns 802 |
-| `ui` | string | Gloss language: `zh` prefix for Chinese, `ko` / `ja` / `en` for the rest; defaults to the UI language |
+| `ui` | string | `zh` prefix for Chinese; anything else (including `en`, `ko`, `ja`) uses English for the row annotations and the gloss, since other languages have no separate text. Defaults to the UI language |
 
 ```json
 { "lang": "ko", "q": "먹으세요", "ui": "zh" }

@@ -69,6 +69,46 @@ static partial class JpConj {
 		return map;
 	}
 
+	/// <summary>JAG 的英文栏，按 Id 对应。界面语言是 en（以及 zh 以外）时取这里的释义、分类和规则，中文表不动。</summary>
+	static readonly Dictionary<string, (string Mean, string Cat, string Rule)> JAGEN = new(StringComparer.Ordinal) {
+		["masu"] = ("polite", "auxiliary", "Attach to the stem (ren'yōkei)"),
+		["past"] = ("past", "auxiliary", "Attach to the stem; godan verbs take the onbin"),
+		["te"] = ("connective", "auxiliary", "Attach to the stem; godan verbs take the onbin"),
+		["nai"] = ("negative", "auxiliary", "Attach to the irrealis (mizenkei)"),
+		["tai"] = ("want to", "auxiliary", "Attach to the stem (ren'yōkei)"),
+		["caus"] = ("causative", "auxiliary", "Attach to the irrealis (mizenkei)"),
+		["pass"] = ("passive · potential", "auxiliary", "Attach to the irrealis (mizenkei)"),
+		["caus5"] = ("causative (godan)", "auxiliary", "Attach to the irrealis (mizenkei)"),
+		["nasai"] = ("polite imperative", "auxiliary verb", "Attach to the stem (ren'yōkei)"),
+		["pass5"] = ("passive · potential (godan)", "auxiliary", "Attach to the irrealis (mizenkei)"),
+		["teiru"] = ("progressive", "auxiliary verb", "te-form + いる, one layer"),
+		["teoku"] = ("do in advance", "auxiliary verb", "te-form + おく, one layer"),
+		["temiru"] = ("try doing", "auxiliary verb", "te-form + みる, one layer"),
+		["teshimau"] = ("do completely · regret", "auxiliary verb", "te-form + しまう, one layer"),
+		["tekudasai"] = ("please do", "auxiliary verb", "Attach to the te-form"),
+		["masen"] = ("negative (polite)", "auxiliary", "Attach to the stem; ません = ませ + ん"),
+		["deshita"] = ("past (polite)", "auxiliary", "Attach to ません; standard ませんでした"),
+		["takunai"] = ("don't want to", "auxiliary", "Attach to the stem of たい, one layer"),
+		["ba"] = ("conditional", "auxiliary", "Attach to the hypothetical (kateikei)"),
+		["tara"] = ("conditional (if / when)", "auxiliary", "te-form + たら"),
+		["nara"] = ("conditional (if it is)", "auxiliary", "Attach to the dictionary form"),
+		["vol"] = ("volition · invitation", "auxiliary", "Ichidan: stem + よう; godan: mizenkei + う"),
+		["mei"] = ("imperative", "conjugated form", "Godan: imperative form; ichidan: stem + ろ"),
+		["kansaihen"] = ("Kansai negative", "dialect · auxiliary", "Kansai; attach to the mizenkei; standard -ない"),
+		["kansaimahen"] = ("Kansai negative (polite)", "dialect · auxiliary", "Kansai; attach to the stem; standard -ません"),
+		["kyushun"] = ("Kyushu negative", "dialect · auxiliary", "Kyushu; attach to the mizenkei; standard -ない"),
+		["hiroshimatoru"] = ("Hiroshima progressive", "dialect · auxiliary", "Hiroshima; attach to the stem; standard -ている"),
+		["bunpozu"] = ("classical negative", "classical · auxiliary", "Literary; attach to the mizenkei; standard -ない"),
+		["bunpoki"] = ("classical past", "classical · auxiliary", "Literary; attach to the stem; standard -た"),
+	};
+
+	static string gmean(JaGram g, bool en) =>
+		!en ? g.Mean : (JAGEN.TryGetValue(g.Id, out var e) ? e.Mean : g.Mean);
+
+	static string grule(JaGram g, bool en) =>
+		!en ? g.Cat + "。" + g.Rule
+		: (JAGEN.TryGetValue(g.Id, out var e) ? e.Cat + ". " + e.Rule : g.Cat + "。" + g.Rule);
+
 	static readonly Dictionary<char, string[]> JCOL = new() {
 		['う'] = new[] { "わ", "い", "う", "え", "お", "って", "った" },
 		['く'] = new[] { "か", "き", "く", "け", "こ", "いて", "いた" },
@@ -193,9 +233,12 @@ static partial class JpConj {
 		return list.OrderByDescending(x => x.Surf.Length).ThenBy(x => x.Surf, StringComparer.Ordinal).ToArray();
 	}
 
-	internal static List<ParseAlt> ParseJa(string q) => ParseJa(q, null);
+	internal static List<ParseAlt> ParseJa(string q) => ParseJa(q, null, false);
 
-	internal static List<ParseAlt> ParseJa(string q, Func<string, bool> known) {
+	internal static List<ParseAlt> ParseJa(string q, Func<string, bool> known) => ParseJa(q, known, false);
+
+	/// <summary>en 为真时语法注释取 JAGEN 的英文栏，中文栏保持原样。</summary>
+	internal static List<ParseAlt> ParseJa(string q, Func<string, bool> known, bool en) {
 		var alts = new List<ParseAlt>();
 		var input = normja(q);
 		if (input.Length == 0) return alts;
@@ -210,7 +253,7 @@ static partial class JpConj {
 				foreach (var cls in jaclasses(lemma)) {
 					var text = composeja(lemma, cls, ids, null);
 					if (text == null || text != input) continue;
-					var alt = buildaltja(lemma, cls, ids);
+					var alt = buildaltja(lemma, cls, ids, en);
 					if (alt == null) continue;
 					var key = alt.Lemma + "\u0001" + string.Join(",", ids);
 					if (!seen.Add(key)) continue;
@@ -231,13 +274,13 @@ static partial class JpConj {
 				var alt = new ParseAlt {
 					Lemma = lemma, Kind = jacls_kind(cls), Verified = known != null && known(lemma),
 					Score = known != null && known(lemma) ? 100 : 0,
-					Layers = { new ParseLayer { Gram = lemma, Mean = "", Cum = lemma, Rule = baseruleja(cls), Con = "" } },
+					Layers = { new ParseLayer { Gram = lemma, Mean = "", Cum = lemma, Rule = baseruleja(cls, en), Con = "" } },
 				};
 				alts.Add(alt);
 				break;
 			}
 		}
-		var cop = copulaja(input, known);
+		var cop = copulaja(input, known, en);
 		if (cop != null && !alts.Exists(x => x.Lemma == cop.Lemma)) alts.Add(cop);
 		var best = new List<ParseAlt>();
 		foreach (var a in alts.OrderByDescending(x => x.Verified).ThenByDescending(x => x.Score).ThenBy(x => x.Layers.Count)) {
@@ -348,7 +391,15 @@ static partial class JpConj {
 
 	static string jacls_kind(string cls) => cls == "ai" ? "a" : "v";
 
-	static string baseruleja(string cls) => cls switch {
+	static string baseruleja(string cls, bool en) => en ? cls switch {
+		"1" => "godan verb",
+		"2" => "ichidan verb",
+		"3s" => "suru verb (する)",
+		"3k" => "kuru verb (来る)",
+		"3z" => "zuru verb (ずる)",
+		"ai" => "i-adjective",
+		_ => "verb",
+	} : cls switch {
 		"1" => "五段动词",
 		"2" => "一段动词",
 		"3s" => "サ变动词（する）",
@@ -473,43 +524,46 @@ static partial class JpConj {
 		};
 		return st.Head + tail;
 	}
-	static ParseAlt buildaltja(string lemma, string cls, string[] ids) {
+	static ParseAlt buildaltja(string lemma, string cls, string[] ids, bool en) {
 		var alt = new ParseAlt { Lemma = lemma, Kind = jacls_kind(cls), Verified = true };
-		alt.Layers.Add(new ParseLayer { Gram = lemma, Mean = "", Cum = lemma, Rule = baseruleja(cls), Con = "" });
+		alt.Layers.Add(new ParseLayer { Gram = lemma, Mean = "", Cum = lemma, Rule = baseruleja(cls, en), Con = "" });
 		var prefix = new List<string>();
 		foreach (var id in ids) {
 			if (!JAGM.TryGetValue(id, out var g)) return null;
 			prefix.Add(id);
 			var cum = composeja(lemma, cls, prefix.ToArray(), null);
 			alt.Layers.Add(new ParseLayer {
-				Gram = g.Gram, Mean = g.Mean, Cum = cum ?? "", Rule = g.Cat + "。" + g.Rule, Con = "",
+				Gram = g.Gram, Mean = gmean(g, en), Cum = cum ?? "", Rule = grule(g, en), Con = "",
 			});
 			alt.Score += g.Freq;
 		}
 		var tags = new List<string>();
-		if (ids.Contains("teiru") || ids.Contains("hiroshimatoru")) tags.Add("进行");
-		tags.Add(ids.Contains("past") || ids.Contains("deshita") ? "过去" : "现在");
-		if (ids.Length > 0) tags.Add(JAGM[ids[^1]].Mean);
+		if (ids.Contains("teiru") || ids.Contains("hiroshimatoru")) tags.Add(en ? "progressive" : "进行");
+		tags.Add(ids.Contains("past") || ids.Contains("deshita") ? (en ? "past" : "过去") : (en ? "present" : "现在"));
+		if (ids.Length > 0) {
+			var lm = gmean(JAGM[ids[^1]], en);
+			if (!tags.Contains(lm)) tags.Add(lm);
+		}
 		alt.Tags = tags;
 		return alt;
 	}
 
-	static readonly (string Suf, string Gram, string Mean, bool Past)[] JACOP = {
-		("じゃありませんでした", "-じゃありませんでした", "否定过去（丁宁）", true),
-		("ではありませんでした", "-ではありませんでした", "否定过去（丁宁）", true),
-		("じゃなかった", "-じゃなかった", "否定过去", true),
-		("ではなかった", "-ではなかった", "否定过去", true),
-		("でした", "-でした", "过去（丁宁）", true),
-		("だった", "-だった", "过去", true),
-		("じゃない", "-じゃない", "否定", false),
-		("ではない", "-ではない", "否定", false),
-		("です", "-です", "丁宁判断", false),
-		("だ", "-だ", "判断", false),
-		("なら", "-なら", "条件", false),
-		("な", "-な", "连体", false),
+	static readonly (string Suf, string Gram, string Mean, string En, bool Past)[] JACOP = {
+		("じゃありませんでした", "-じゃありませんでした", "否定过去（丁宁）", "negative past (polite)", true),
+		("ではありませんでした", "-ではありませんでした", "否定过去（丁宁）", "negative past (polite)", true),
+		("じゃなかった", "-じゃなかった", "否定过去", "negative past", true),
+		("ではなかった", "-ではなかった", "否定过去", "negative past", true),
+		("でした", "-でした", "过去（丁宁）", "past (polite)", true),
+		("だった", "-だった", "过去", "past", true),
+		("じゃない", "-じゃない", "否定", "negative", false),
+		("ではない", "-ではない", "否定", "negative", false),
+		("です", "-です", "丁宁判断", "polite copula", false),
+		("だ", "-だ", "判断", "copula", false),
+		("なら", "-なら", "条件", "conditional", false),
+		("な", "-な", "连体", "attributive", false),
 	};
 
-	static ParseAlt copulaja(string input, Func<string, bool> known) {
+	static ParseAlt copulaja(string input, Func<string, bool> known, bool en) {
 		foreach (var c in JACOP) {
 			if (!input.EndsWith(c.Suf, StringComparison.Ordinal)) continue;
 			var lemma = input[..^c.Suf.Length];
@@ -519,9 +573,12 @@ static partial class JpConj {
 				Verified = known != null && known(lemma),
 				Score = known != null && known(lemma) ? 100 : 0,
 			};
-			alt.Layers.Add(new ParseLayer { Gram = lemma, Mean = "", Cum = lemma, Rule = "名词 / な形容词", Con = "" });
-			alt.Layers.Add(new ParseLayer { Gram = c.Gram, Mean = c.Mean, Cum = input, Rule = "判断助动词，接名词或な形容词", Con = "" });
-			alt.Tags = new List<string> { c.Past ? "过去" : "现在", c.Mean };
+			alt.Layers.Add(new ParseLayer { Gram = lemma, Mean = "", Cum = lemma, Rule = en ? "noun / na-adjective" : "名词 / な形容词", Con = "" });
+			alt.Layers.Add(new ParseLayer {
+				Gram = c.Gram, Mean = en ? c.En : c.Mean, Cum = input,
+				Rule = en ? "Copula attached to a noun or na-adjective" : "判断助动词，接名词或な形容词", Con = "",
+			});
+			alt.Tags = new List<string> { c.Past ? (en ? "past" : "过去") : (en ? "present" : "现在"), en ? c.En : c.Mean };
 			return alt;
 		}
 		return null;

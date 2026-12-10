@@ -555,7 +555,8 @@ static class Cli {
 				case "--test-conj-parse": {
 					var pw = Next();
 					var pl = i + 1 < args.Length && args[i + 1].Length > 0 && args[i + 1][0] != '-' ? Next() : "auto";
-					return testconjparse(pw, pl);
+					var pu = i + 1 < args.Length && args[i + 1].Length > 0 && args[i + 1][0] != '-' ? Next() : "zh";
+					return testconjparse(pw, pl, pu);
 				}
 				case "--conj-json": {
 					var jl = "ja";
@@ -8967,10 +8968,10 @@ INSERT INTO ja_word(reading,text,rank) VALUES('きょう','今日',1);";
 		return 0;
 	}
 
-	static int testconjparse(string word, string lang) {
+	static int testconjparse(string word, string lang, string ui = "zh") {
 		if (string.IsNullOrWhiteSpace(word)) word = "먹으세요";
 		DictDb.Init(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "dict3.bin"));
-		var r = ConjParse.Parse(lang, word, "zh");
+		var r = ConjParse.Parse(lang, word, ui);
 		if (!r.Ok) {
 			Out($"[conj-parse] {r.Q} lang={r.Lang} err={r.Err}");
 			return 1;

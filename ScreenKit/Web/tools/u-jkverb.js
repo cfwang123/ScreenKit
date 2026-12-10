@@ -5,35 +5,36 @@
 	if (typeof SK === "undefined" || !SK.regutil) return;
 
 	var PICKMEAN = {};
+	// 示例注释跟着界面英文走，不再按界面语言另做一套。
 	var PICKS = [
-		["ko", "먹고 싶었어요", "想吃（过去）"],
-		["ko", "먹을 수 없었어요", "没能吃成"],
-		["ko", "먹어야 했어요", "必须吃了"],
-		["ko", "먹지 말아요", "别吃"],
-		["ko", "먹지 마세요", "请不要吃"],
-		["ko", "먹을 거예요", "打算吃"],
-		["ko", "먹고 싶지 않았어요", "不想吃（过去）"],
-		["ko", "먹으셨어요", "吃了（敬语·过去）"],
-		["ko", "가셨겠네요", "原来去了呀"],
-		["ko", "먹으시겠어요", "您要吃吗"],
-		["ko", "읽으시겠어요", "您要读吗"],
-		["ko", "도와 드렸어요", "帮了（敬语）"],
-		["ko", "먹었네요", "吃了呀"],
-		["ko", "먹을까요", "要吃吗"],
-		["ko", "먹는군요", "原来在吃"],
-		["ko", "공부해야 했어요", "必须学习了"],
-		["ko", "살 수 있어요", "能住"],
-		["ko", "몰라요", "不知道"],
-		["ko", "갔어요", "去了"],
-		["ko", "먹나", "吃吗（庆尚）"],
-		["ko", "먹슴다", "吃（咸镜）"],
-		["ja", "食べさせられました", "被迫吃了"],
-		["ja", "食べています", "正在吃"],
-		["ja", "書かなかった", "没写"],
-		["ja", "飲んでいる", "正在喝"],
-		["ja", "食べへん", "不吃（关西）"],
-		["ja", "食べず", "不吃（文言）"],
-		["ja", "静かだった", "安静（过去）"]
+		["ko", "먹고 싶었어요", "wanted to eat"],
+		["ko", "먹을 수 없었어요", "could not eat"],
+		["ko", "먹어야 했어요", "had to eat"],
+		["ko", "먹지 말아요", "don't eat"],
+		["ko", "먹지 마세요", "please don't eat"],
+		["ko", "먹을 거예요", "will eat · intend to eat"],
+		["ko", "먹고 싶지 않았어요", "didn't want to eat"],
+		["ko", "먹으셨어요", "ate (honorific, past)"],
+		["ko", "가셨겠네요", "so (he) went"],
+		["ko", "먹으시겠어요", "will you eat?"],
+		["ko", "읽으시겠어요", "will you read?"],
+		["ko", "도와 드렸어요", "helped (humble)"],
+		["ko", "먹었네요", "ate, I see"],
+		["ko", "먹을까요", "shall we eat?"],
+		["ko", "먹는군요", "so (he) is eating"],
+		["ko", "공부해야 했어요", "had to study"],
+		["ko", "살 수 있어요", "can live"],
+		["ko", "몰라요", "don't know"],
+		["ko", "갔어요", "went"],
+		["ko", "먹나", "eat? (Gyeongsang)"],
+		["ko", "먹슴다", "eat (Hamgyong)"],
+		["ja", "食べさせられました", "was made to eat"],
+		["ja", "食べています", "is eating"],
+		["ja", "書かなかった", "didn't write"],
+		["ja", "飲んでいる", "is drinking"],
+		["ja", "食べへん", "doesn't eat (Kansai)"],
+		["ja", "食べず", "without eating (literary)"],
+		["ja", "静かだった", "was quiet"]
 	];
 
 	SK.regutil("u-jkverb", {
@@ -199,11 +200,11 @@
 	}
 
 	function kindname(k, irr){
-		var s = k === "a" ? tx("web.jkverb.adj", "形容词")
+		var s = k === "a" ? tx("web.jkverb.adj", "adjective")
 			: k === "itda" ? "있다"
-			: k === "v" ? tx("web.jkverb.verb", "动词") : "";
+			: k === "v" ? tx("web.jkverb.verb", "verb") : "";
 		var cls = { hada: "하다", reo: "러", reu: "르", eu: "으", d: "ㄷ", b: "ㅂ", s: "ㅅ", h: "ㅎ", si: "시", noa: "놓" };
-		if (s && cls[irr]) s += "（" + cls[irr] + "）";
+		if (s && cls[irr]) s += " (" + cls[irr] + ")";
 		return s;
 	}
 

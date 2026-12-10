@@ -54,6 +54,20 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - [v1.0.1 (2026-08-07)](#v101-2026-08-07)
 - [v1.0.0 (2026-08-01)](#v100-2026-08-01)
 
+## unreleased
+
+### English
+
+#### Changed
+
+- JA/KO form analysis: row annotations (meaning, rule, contraction, tags, irregular class) and the sample glosses are now English; a Chinese UI keeps Chinese, every other UI language uses English
+
+### 中文
+
+#### 变更
+
+- 日韩语变形分析：逐层注释（意思、规则、缩略过程、标签、不规则类型）和示例注释改为英文；界面是中文时仍用中文，其它界面语言一律用英文
+
 ## v1.0.44 (2026-12-09)
 
 ### English

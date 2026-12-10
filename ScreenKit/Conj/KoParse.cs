@@ -97,6 +97,88 @@ static partial class KoConj {
 		return map;
 	}
 
+	/// <summary>KOG 的英文栏，按 Id 对应。界面语言是 en（以及 zh 以外）时取这里的释义、分类和规则，中文表不动。</summary>
+	static readonly Dictionary<string, (string Mean, string Cat, string Rule)> KOGEN = new(StringComparer.Ordinal) {
+		["si"] = ("subject honorific", "pre-final ending", "Attach to the stem; after a consonant → 으시"),
+		["past"] = ("past", "pre-final ending", "Attach to the stem; stem-final 아/오 → 았, otherwise → 었"),
+		["get"] = ("conjecture · volition", "pre-final ending", "Attach to the stem or after a pre-final ending"),
+		["hey"] = ("polite speech (해요 style)", "final ending", "Attach to the stem or after a pre-final ending"),
+		["hap"] = ("formal polite (합니다 style)", "final ending", "After a consonant → 습니다; open syllable → ㅂ니다"),
+		["haq"] = ("formal polite question", "final ending", "After a consonant → 습니까; open syllable → ㅂ니까"),
+		["da"] = ("plain style (한다 style)", "final ending", "Verbs → 는다; adjectives → 다"),
+		["eo"] = ("casual speech (반말)", "final ending", "Attach to the stem; the final vowel contracts with 아/어"),
+		["go"] = ("and · sequential", "connective ending", "Attach to the stem"),
+		["ji"] = ("assertion", "connective ending", "Attach to the stem"),
+		["seo"] = ("so · because", "connective ending", "Attach to the stem; the final vowel contracts with 아/어"),
+		["myeon"] = ("if · when", "connective ending", "After a consonant → 으면"),
+		["nikka"] = ("because (can precede a command)", "connective ending", "After a consonant → 으니까"),
+		["jiman"] = ("but", "connective ending", "Attach to the stem"),
+		["neunde"] = ("background, setting the scene", "connective ending", "Verbs → 는데; adjectives → 은데"),
+		["reo"] = ("in order to (go / come)", "connective ending", "After a consonant → 으러"),
+		["ryeogo"] = ("intend to", "connective ending", "After a consonant → 으려고"),
+		["ge"] = ("manner · adverbial", "connective ending", "Attach to the stem"),
+		["dorok"] = ("so that · until", "connective ending", "Attach to the stem"),
+		["goitda"] = ("be doing (progressive)", "auxiliary construction", "Verb stem + 고 + 있다, one layer"),
+		["jianh"] = ("negation (long form)", "auxiliary construction", "Stem + 지 + 않다, one layer"),
+		["sipio"] = ("honorific imperative", "final ending", "After a consonant → 으십시오"),
+		["bsida"] = ("formal polite proposal (let's)", "final ending", "After a consonant → 읍시다"),
+		["ja"] = ("let's (plain)", "final ending", "Attach to the stem"),
+		["hao"] = ("하오 style (older formal)", "final ending", "Open syllable → 오; closed syllable → 소"),
+		["gsna"] = ("Gyeongsang question", "dialect · final ending", "Gyeongsang; attach to the stem; standard -느냐"),
+		["gsno"] = ("Gyeongsang exclamation", "dialect · final ending", "Gyeongsang; attach to the stem; standard -네"),
+		["jejusuda"] = ("Jeju declarative", "dialect · final ending", "Jeju; verbs take the 해 form, adjectives the stem"),
+		["hamseum"] = ("Hamgyong declarative", "dialect · final ending", "Hamgyong; standard 니다"),
+		["munhwabne"] = ("Munhwaŏ (North Korea) declarative", "dialect · final ending", "North Korean standard; standard 니다"),
+		["archeura"] = ("archaic imperative", "classical · final ending", "Attach to the stem; after a consonant → 으라"),
+		["archnoni"] = ("archaic declarative", "classical · connective ending", "Attach to the stem"),
+		["archgeon"] = ("archaic contrast", "classical · connective ending", "Attach to the stem"),
+		["goSip"] = ("want to", "auxiliary construction", "Stem + 고 + 싶다, one layer"),
+		["suit"] = ("can · ability", "auxiliary construction", "ㄹ form + 수 + 있다, one layer"),
+		["suitN"] = ("cannot", "auxiliary construction", "ㄹ form + 수 + 없다, one layer"),
+		["yaHada"] = ("must · have to", "auxiliary construction", "아/어 form + 야 + 하다, one layer"),
+		["jiMal"] = ("prohibition (don't)", "auxiliary construction", "Stem + 지 + 말다, one layer"),
+		["jiMaseyo"] = ("please don't", "final ending", "Stem + 지 마세요"),
+		["lGeo"] = ("future · intention", "final ending", "ㄹ form + 거예요"),
+		["lGeoPast"] = ("past future (was going to)", "final ending", "ㄹ form + 거였어요"),
+		["lKka"] = ("shall I / we …? (suggestion)", "final ending", "ㄹ form + 까요"),
+		["lGe"] = ("I'll (promise)", "final ending", "ㄹ form + 게요"),
+		["neyo"] = ("mild exclamation", "final ending", "Attach to the stem or after a pre-final ending"),
+		["gunyo"] = ("realization (I see)", "final ending", "Verbs → 는군요; adjectives → 군요"),
+		["deora"] = ("recollection · hearsay", "final ending", "Attach to the stem or after a pre-final ending"),
+		["jiyo"] = ("confirmation (right?)", "final ending", "Attach to the stem"),
+		["janha"] = ("you know · as you know", "final ending", "Attach to the stem"),
+		["geodeun"] = ("because (giving the reason)", "final ending", "Attach to the stem"),
+		["neundeyo"] = ("background · softening", "final ending", "Verbs → 는데요; adjectives → 은데요"),
+	};
+
+	static string gmean(KoGram g, bool en) =>
+		!en ? g.Mean : (KOGEN.TryGetValue(g.Id, out var e) ? e.Mean : g.Mean);
+
+	static string grule(KoGram g, bool en) =>
+		!en ? g.Cat + "。" + g.Rule
+		: (KOGEN.TryGetValue(g.Id, out var e) ? e.Cat + ". " + e.Rule : g.Cat + "。" + g.Rule);
+
+	/// <summary>缩略过程栏里的固定说法，英文界面换英文。</summary>
+	static string conen(string s) => s switch {
+		"시 + 었 → 셨（缩略）" => "시 + 었 → 셨 (contracted)",
+		"词干末元音与 았/었 缩合" => "stem-final vowel contracts with 았/었",
+		"시 + 어 → 세（缩略），요 保留" => "시 + 어 → 세 (contracted), 요 kept",
+		"词干末元音与 아/어 缩合" => "stem-final vowel contracts with 아/어",
+		"ㅂ 并入前一音节" => "ㅂ merges into the previous syllable",
+		"带收音 → 습니다" => "after a consonant → 습니다",
+		_ => s,
+	};
+
+	/// <summary>方言标签原来是代码，英文界面给个看得懂的名字。</summary>
+	static string tagkoen(string tag) => tag switch {
+		"gs" => "Gyeongsang",
+		"jj" => "Jeju",
+		"hg" => "Hamgyong",
+		"kp" => "Munhwaŏ",
+		"arch" => "archaic",
+		_ => tag,
+	};
+
 	static readonly KoPeel[] KOP = buildpeel();
 
 	static KoPeel[] buildpeel() {
@@ -259,9 +341,12 @@ static partial class KoConj {
 	}
 
 
-	internal static List<ParseAlt> ParseKo(string q) => ParseKo(q, null);
+	internal static List<ParseAlt> ParseKo(string q) => ParseKo(q, null, false);
 
-	internal static List<ParseAlt> ParseKo(string q, Func<string, bool> known) {
+	internal static List<ParseAlt> ParseKo(string q, Func<string, bool> known) => ParseKo(q, known, false);
+
+	/// <summary>en 为真时语法注释取 KOGEN 的英文栏，中文栏保持原样。</summary>
+	internal static List<ParseAlt> ParseKo(string q, Func<string, bool> known, bool en) {
 		var alts = new List<ParseAlt>();
 		var input = normko(q);
 		if (input.Length == 0) return alts;
@@ -279,7 +364,7 @@ static partial class KoConj {
 				var full = extra.Concat(ids).ToArray();
 				var text = composeko(lemma, full, null);
 				if (text == null || squashtext(text) != squashtext(input)) continue;
-				var alt = buildaltko(lemma, full);
+				var alt = buildaltko(lemma, full, en);
 				if (alt == null) continue;
 				var key = alt.Lemma + "\u0001" + string.Join(",", full);
 				if (!seen.Add(key)) continue;
@@ -302,18 +387,18 @@ static partial class KoConj {
 					Lemma = input, Kind = kind, Irr = irr == "reg" ? "" : irr,
 					Verified = known != null && known(input),
 					Score = known != null && known(input) ? 100 : 0,
-					Layers = { new ParseLayer { Gram = input, Mean = "", Cum = input, Rule = baseruleko(kind, irr, bare), Con = "" } },
+					Layers = { new ParseLayer { Gram = input, Mean = "", Cum = input, Rule = baseruleko(kind, irr, bare, en), Con = "" } },
 				};
 				alts.Add(alt);
 			}
 		}
 		if (input.IndexOf(' ') > 0) {
-			var ph = phraseko(input, known);
+			var ph = phraseko(input, known, en);
 			if (ph != null) alts.Add(ph);
 		}
 		foreach (var neg in new[] { "안 ", "못 " }) {
 			if (!input.StartsWith(neg, StringComparison.Ordinal)) continue;
-			var sub = ParseKo(input[neg.Length..], known);
+			var sub = ParseKo(input[neg.Length..], known, en);
 			if (sub.Count == 0) continue;
 			var one = sub[0];
 			var pre = new ParseAlt {
@@ -321,8 +406,11 @@ static partial class KoConj {
 				Verified = one.Verified, Score = one.Score + 3,
 			};
 			pre.Layers.Add(new ParseLayer {
-				Gram = neg.Trim(), Mean = neg == "안 " ? "短否定" : "不能（短否定）",
-				Cum = neg + one.Layers[0].Cum, Rule = "副词，放在谓词前，与后面分写", Con = "",
+				Gram = neg.Trim(),
+				Mean = neg == "안 " ? (en ? "short negation" : "短否定") : (en ? "cannot (short negation)" : "不能（短否定）"),
+				Cum = neg + one.Layers[0].Cum,
+				Rule = en ? "Adverb before the predicate, written separately" : "副词，放在谓词前，与后面分写",
+				Con = "",
 			});
 			for (var k = 1; k < one.Layers.Count; k++) {
 				var l = one.Layers[k];
@@ -352,7 +440,7 @@ static partial class KoConj {
 		"-아/어", "-고", "-지", "-아/어서", "-게", "-도록",
 	};
 
-	static string auxmean(string lemma) => lemma switch {
+	static string auxmean(string lemma, bool en) => en ? auxmeanen(lemma) : lemma switch {
 		"주다" => "补助（为别人做）",
 		"드리다" => "补助（谦让，为别人做）",
 		"있다" => "补助（正在/状态）",
@@ -370,13 +458,33 @@ static partial class KoConj {
 		_ => "补助动词",
 	};
 
-	static ParseAlt phraseko(string input, Func<string, bool> known) {
+	static string auxmeanen(string lemma) => lemma switch {
+		"주다" => "auxiliary (do for someone)",
+		"드리다" => "auxiliary (humbly do for someone)",
+		"있다" => "auxiliary (progress / state)",
+		"계시다" => "auxiliary (progress / state, honorific)",
+		"보다" => "auxiliary (try)",
+		"버리다" => "auxiliary (do completely, regret)",
+		"놓다" => "auxiliary (do in advance)",
+		"두다" => "auxiliary (leave done)",
+		"가다" => "auxiliary (keep on)",
+		"오다" => "auxiliary (has been …ing)",
+		"싶다" => "auxiliary (want to)",
+		"말다" => "auxiliary (prohibition)",
+		"않다" => "auxiliary (negation)",
+		"대다" => "auxiliary (do over and over)",
+		_ => "auxiliary verb",
+	};
+
+	static readonly string[] TAGKO = { "honorific", "past", "present" };
+
+	static ParseAlt phraseko(string input, Func<string, bool> known, bool en) {
 		var at = input.LastIndexOf(' ');
 		if (at <= 0 || at >= input.Length - 1) return null;
 		var head = input[..at];
 		var tail = input[(at + 1)..];
-		var ha = ParseKo(head, known);
-		var ta = ParseKo(tail, known);
+		var ha = ParseKo(head, known, en);
+		var ta = ParseKo(tail, known, en);
 		var h = ha.FirstOrDefault(x => x.Verified) ?? ha.FirstOrDefault();
 		if (h == null || h.Layers.Count < 2) return null;
 		if (!CONNKO.Contains(h.Layers[^1].Gram)) return null;
@@ -390,15 +498,15 @@ static partial class KoConj {
 		};
 		foreach (var l in h.Layers) alt.Layers.Add(new ParseLayer { Gram = l.Gram, Mean = l.Mean, Cum = l.Cum, Rule = l.Rule, Con = l.Con });
 		alt.Layers.Add(new ParseLayer {
-			Gram = t.Lemma, Mean = auxmean(t.Lemma), Cum = hcum + " " + t.Lemma,
-			Rule = "补助动词，接连接形，与前面分写", Con = "",
+			Gram = t.Lemma, Mean = auxmean(t.Lemma, en), Cum = hcum + " " + t.Lemma,
+			Rule = en ? "Auxiliary verb after a connective form, written separately" : "补助动词，接连接形，与前面分写", Con = "",
 		});
 		foreach (var l in t.Layers.Skip(1)) {
 			alt.Layers.Add(new ParseLayer { Gram = l.Gram, Mean = l.Mean, Cum = hcum + " " + l.Cum, Rule = l.Rule, Con = l.Con });
 		}
 		var tags = new List<string>();
-		if (t.Layers.Exists(l => l.Gram == "-(으)시-")) tags.Add("敬语");
-		tags.Add(t.Layers.Exists(l => l.Gram == "-았/었-") ? "过去" : "现在");
+		if (t.Layers.Exists(l => l.Gram == "-(으)시-")) tags.Add(en ? TAGKO[0] : "敬语");
+		tags.Add(t.Layers.Exists(l => l.Gram == "-았/었-") ? (en ? TAGKO[1] : "过去") : (en ? TAGKO[2] : "现在"));
 		if (t.Layers.Count > 1) tags.Add(t.Layers[^1].Mean);
 		alt.Tags = tags;
 		return alt;
@@ -869,14 +977,14 @@ static partial class KoConj {
 		return jn(s) + "을";
 	}
 
-	static ParseAlt buildaltko(string lemma, string[] ids) {
+	static ParseAlt buildaltko(string lemma, string[] ids, bool en) {
 		var stem = lemma[..^1];
 		var syls = decall(stem);
 		if (syls == null) return null;
 		var irr = classify(stem, syls);
 		var kind = decidekind(lemma, stem, syls, irr, "");
 		var alt = new ParseAlt { Lemma = lemma, Kind = kind, Irr = irr == "reg" ? "" : irr, Verified = true };
-		var baseRule = baseruleko(kind, irr, stem);
+		var baseRule = baseruleko(kind, irr, stem, en);
 		alt.Layers.Add(new ParseLayer { Gram = lemma, Mean = "", Cum = lemma, Rule = baseRule, Con = "" });
 		var st = new KoState { Word = lemma, S = decall(stem) };
 		st.Irr = irr;
@@ -887,28 +995,47 @@ static partial class KoConj {
 			if (!applyko(st, id)) return null;
 			prefix.Add(id);
 			if (!KOGM.TryGetValue(id, out var g)) return null;
-			var mean = id == "eo" && prefix.Count < ids.Length ? "连接" : g.Mean;
+			var mean = id == "eo" && prefix.Count < ids.Length ? (en ? "connective" : "连接") : gmean(g, en);
 			var cum = composeko(lemma, prefix.ToArray(), g.Close);
 			alt.Layers.Add(new ParseLayer {
-				Gram = g.Gram, Mean = mean, Cum = cum ?? "", Rule = g.Cat + "。" + g.Rule,
-				Con = st.Con, Surf = "",
+				Gram = g.Gram, Mean = mean, Cum = cum ?? "", Rule = grule(g, en),
+				Con = en ? conen(st.Con) : st.Con, Surf = "",
 			});
 			alt.Score += g.Freq;
-			if (!string.IsNullOrEmpty(g.Tag) && alt.Tags.IndexOf(g.Tag) < 0) alt.Tags.Add(g.Tag);
+			if (!string.IsNullOrEmpty(g.Tag) && alt.Tags.IndexOf(g.Tag) < 0) alt.Tags.Add(en ? tagkoen(g.Tag) : g.Tag);
 		}
 		var hasHon = ids.Contains("si");
 		var past = ids.Contains("past");
 		var tags = new List<string>();
-		if (hasHon) tags.Add("敬语");
-		tags.Add(past ? "过去" : "现在");
+		if (hasHon) tags.Add(en ? TAGKO[0] : "敬语");
+		tags.Add(past ? (en ? TAGKO[1] : "过去") : (en ? TAGKO[2] : "现在"));
 		if (ids.Length > 0) {
 			var lastg = KOGM[ids[^1]];
-			if (lastg.Terminal) tags.Add(lastg.Mean);
+			if (lastg.Terminal) {
+				var lm = gmean(lastg, en);
+				if (!tags.Contains(lm)) tags.Add(lm);
+			}
 		}
 		alt.Tags = tags;
 		return alt;
 	}
-	static string baseruleko(string kind, string irr, string stem) {
+	static string baseruleko(string kind, string irr, string stem, bool en) {
+		if (en) {
+			switch (irr) {
+				case "b": return "ㅂ irregular";
+				case "d": return "ㄷ irregular";
+				case "s": return "ㅅ irregular";
+				case "reu": return "르 irregular";
+				case "h": return "ㅎ irregular";
+				case "eu": return "ㅡ irregular";
+				case "reo": return "러 irregular";
+				case "hada": return "하다 verb";
+				case "noa": return "놓 special conjugation";
+				case "si": return "ㅅ irregular (시)";
+			}
+			var ke = kind == "a" ? "adjective" : kind == "itda" ? "있다" : "verb";
+			return $"{ke} stem {stem} + dictionary ending -다";
+		}
 		switch (irr) {
 			case "b": return "ㅂ 不规则";
 			case "d": return "ㄷ 不规则";

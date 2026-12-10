@@ -8,11 +8,14 @@ namespace ScreenKit;
 static class ConjParse {
 	// 词头是否在词典里，跨请求复用。词典装好后同一进程里结果不变。
 	static readonly ConcurrentDictionary<string, bool> _known = new();
-	/// <summary>lang 可给 ko / ja，也给 auto 按文字猜。ui 决定释义语言。</summary>
+	/// <summary>lang 可给 ko / ja，也给 auto 按文字猜。ui 决定释义语言。
+	/// 界面语言只有 zh 用中文栏；其它语言一律走英文栏（解析注释和词典释义都是），不再另做翻译。</summary>
 	public static ParseResult Parse(string lang, string q, string ui) {
 		var r = new ParseResult { Q = (q ?? "").Trim() };
 		if (r.Q.Length == 0) { r.Err = "empty"; return r; }
 		if (r.Q.Length > 60) { r.Err = "toolong"; return r; }
+		var gui = iszh(ui) ? "zh" : "en";
+		var en = gui == "en";
 		var l = picklang(lang, r.Q);
 		r.Lang = l;
 		var cache = new Dictionary<string, bool>(StringComparer.Ordinal);
@@ -47,7 +50,7 @@ static class ConjParse {
 		}
 		List<ParseAlt> alts;
 		try {
-			alts = l == "ko" ? KoConj.ParseKo(r.Q, known) : JpConj.ParseJa(r.Q, known);
+			alts = l == "ko" ? KoConj.ParseKo(r.Q, known, en) : JpConj.ParseJa(r.Q, known, en);
 		}
 		catch (Exception ex) {
 			r.Err = "fail: " + ex.Message;
@@ -56,7 +59,7 @@ static class ConjParse {
 		if (alts == null || alts.Count == 0) { r.Err = "none"; return r; }
 		foreach (var a in alts) {
 			swdict.Start();
-			try { a.Mean = meaning(a.Lemma, l, ui); }
+			try { a.Mean = meaning(a.Lemma, l, gui); }
 			catch { }
 			swdict.Stop();
 			if (a.Layers.Count > 0) a.Layers[0].Mean = a.Mean;
@@ -68,6 +71,9 @@ static class ConjParse {
 		r.Alts = alts;
 		return r;
 	}
+
+	static bool iszh(string ui) =>
+		(ui ?? "").Trim().ToLowerInvariant().StartsWith("zh", StringComparison.Ordinal);
 
 	static string picklang(string lang, string text) {
 		var l = (lang ?? "auto").Trim().ToLowerInvariant();
