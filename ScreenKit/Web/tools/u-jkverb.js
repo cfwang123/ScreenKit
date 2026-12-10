@@ -5,36 +5,36 @@
 	if (typeof SK === "undefined" || !SK.regutil) return;
 
 	var PICKMEAN = {};
-	// 示例注释跟着界面英文走，不再按界面语言另做一套。
+	// 中文界面示例说明用中文，其余界面用英文。
 	var PICKS = [
-		["ko", "먹고 싶었어요", "wanted to eat"],
-		["ko", "먹을 수 없었어요", "could not eat"],
-		["ko", "먹어야 했어요", "had to eat"],
-		["ko", "먹지 말아요", "don't eat"],
-		["ko", "먹지 마세요", "please don't eat"],
-		["ko", "먹을 거예요", "will eat · intend to eat"],
-		["ko", "먹고 싶지 않았어요", "didn't want to eat"],
-		["ko", "먹으셨어요", "ate (honorific, past)"],
-		["ko", "가셨겠네요", "so (he) went"],
-		["ko", "먹으시겠어요", "will you eat?"],
-		["ko", "읽으시겠어요", "will you read?"],
-		["ko", "도와 드렸어요", "helped (humble)"],
-		["ko", "먹었네요", "ate, I see"],
-		["ko", "먹을까요", "shall we eat?"],
-		["ko", "먹는군요", "so (he) is eating"],
-		["ko", "공부해야 했어요", "had to study"],
-		["ko", "살 수 있어요", "can live"],
-		["ko", "몰라요", "don't know"],
-		["ko", "갔어요", "went"],
-		["ko", "먹나", "eat? (Gyeongsang)"],
-		["ko", "먹슴다", "eat (Hamgyong)"],
-		["ja", "食べさせられました", "was made to eat"],
-		["ja", "食べています", "is eating"],
-		["ja", "書かなかった", "didn't write"],
-		["ja", "飲んでいる", "is drinking"],
-		["ja", "食べへん", "doesn't eat (Kansai)"],
-		["ja", "食べず", "without eating (literary)"],
-		["ja", "静かだった", "was quiet"]
+		["ko", "먹고 싶었어요", "想吃", "wanted to eat"],
+		["ko", "먹을 수 없었어요", "没能吃", "could not eat"],
+		["ko", "먹어야 했어요", "不得不吃", "had to eat"],
+		["ko", "먹지 말아요", "别吃", "don't eat"],
+		["ko", "먹지 마세요", "请不要吃", "please don't eat"],
+		["ko", "먹을 거예요", "要吃 · 打算吃", "will eat · intend to eat"],
+		["ko", "먹고 싶지 않았어요", "不想吃", "didn't want to eat"],
+		["ko", "먹으셨어요", "吃了（敬语·过去）", "ate (honorific, past)"],
+		["ko", "가셨겠네요", "（他）去了吧", "so (he) went"],
+		["ko", "먹으시겠어요", "您要吃吗？", "will you eat?"],
+		["ko", "읽으시겠어요", "您要读吗？", "will you read?"],
+		["ko", "도와 드렸어요", "帮了（谦让）", "helped (humble)"],
+		["ko", "먹었네요", "原来吃了", "ate, I see"],
+		["ko", "먹을까요", "要吃吗？", "shall we eat?"],
+		["ko", "먹는군요", "（他）原来在吃", "so (he) is eating"],
+		["ko", "공부해야 했어요", "不得不学习", "had to study"],
+		["ko", "살 수 있어요", "能活", "can live"],
+		["ko", "몰라요", "不知道", "don't know"],
+		["ko", "갔어요", "去了", "went"],
+		["ko", "먹나", "吃吗？（庆尚方言）", "eat? (Gyeongsang)"],
+		["ko", "먹슴다", "吃（咸镜方言）", "eat (Hamgyong)"],
+		["ja", "食べさせられました", "被迫吃了", "was made to eat"],
+		["ja", "食べています", "正在吃", "is eating"],
+		["ja", "書かなかった", "没写", "didn't write"],
+		["ja", "飲んでいる", "正在喝", "is drinking"],
+		["ja", "食べへん", "不吃（关西方言）", "doesn't eat (Kansai)"],
+		["ja", "食べず", "没吃（书面语）", "without eating (literary)"],
+		["ja", "静かだった", "很安静", "was quiet"]
 	];
 
 	SK.regutil("u-jkverb", {
@@ -103,16 +103,18 @@
 
 	function pickgroups(){
 		var groups = [], cur = null, i, row;
+		var lang = SK.langcode();
 		PICKMEAN = {};
 		for (i = 0; i < PICKS.length; i++) {
 			row = PICKS[i];
-			PICKMEAN[row[1]] = row[2];
+			var gloss = lang === "zh" ? row[2] : row[3];
+			PICKMEAN[row[1]] = gloss;
 			var name = tx("web.jkverb." + row[0], row[0] === "ko" ? "韩语" : "日语");
 			if (!cur || cur.g !== name) {
 				cur = { g: name, items: [] };
 				groups.push(cur);
 			}
-			cur.items.push({ v: row[1], t: row[1] + "  " + row[2] });
+			cur.items.push({ v: row[1], t: row[1] + "  " + gloss });
 		}
 		return groups;
 	}
