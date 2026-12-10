@@ -58,11 +58,19 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 
 ### English
 
+#### Added
+
+- Symbol panel: added Favorites as the first category; right-click any symbol to favorite or unfavorite it, with favorited symbols outlined in gold outside the Favorites tab
+
 #### Changed
 
 - JA/KO form analysis: row annotations (meaning, rule, contraction, tags, irregular class) and the sample glosses are now English; a Chinese UI keeps Chinese, every other UI language uses English
 
 ### 中文
+
+#### 新增
+
+- 符号输入面板：首个分类新增收藏分类；所有符号可右键收藏或取消收藏，非收藏分类下已收藏符号显示黄色边框
 
 #### 变更
 

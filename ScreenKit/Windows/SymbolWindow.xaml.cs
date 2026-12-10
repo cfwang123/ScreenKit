@@ -51,6 +51,7 @@ public partial class SymbolWindow : Window {
 	int selindex = -1;
 	char cat = SymbolCatalog.All;
 	int cellcols = 12;
+	bool menuopen;
 
 	public SymbolWindow() {
 		InitializeComponent();
@@ -113,6 +114,7 @@ public partial class SymbolWindow : Window {
 		lbsearchhint.Text = Loc.T("sym.ph");
 		lbhint.Text = Loc.T("sym.hint");
 		lbnone.Text = Loc.T("sym.none");
+		cbcatsfav.Content = Loc.T("sym.fav");
 		cbcatall.Content = Loc.T("sym.all");
 		cbcatemoji.Content = Loc.T("sym.emoji");
 		cbcatsymbol.Content = Loc.T("sym.symbol");
@@ -181,12 +183,29 @@ public partial class SymbolWindow : Window {
 		if (sender is Button b && b.Tag is SymEntry it) insert(it);
 	}
 
+	void oncellmenuopen(object sender, ContextMenuEventArgs e) {
+		if (sender is Button b && b.Tag is SymEntry it && b.ContextMenu?.Items[0] is MenuItem mi)
+			mi.Header = Loc.T(SymbolCatalog.IsFav(it.Text) ? "sym.unfav" : "sym.fav");
+		menuopen = true;
+	}
+
+	void oncellmenuclose(object sender, ContextMenuEventArgs e) {
+		menuopen = false;
+	}
+
+	void onfavclick(object sender, RoutedEventArgs e) {
+		if (sender is not MenuItem mi || mi.Parent is not ContextMenu cm || cm.PlacementTarget is not Button b || b.Tag is not SymEntry it) return;
+		SymbolCatalog.ToggleFav(it.Text);
+		paint(keepsel: true);
+	}
+
 	void paint(bool keepsel) {
 		var keep = keepsel && selindex >= 0 && selindex < view.Count ? view[selindex] : null;
 		var q = esearch.Text ?? "";
 		var searching = q.Trim().Length > 0;
 		view = SymbolCatalog.Filter(q, cat);
 		rows = SymbolCatalog.Rows(view, cellcols, !searching);
+		lst.Tag = cat != SymbolCatalog.Fav;
 		lst.ItemsSource = rows;
 		lbcount.Text = SymbolCatalog.CountText(view.Count, searching);
 		var empty = view.Count == 0;
@@ -323,7 +342,7 @@ public partial class SymbolWindow : Window {
 	}
 
 	IntPtr onmousehook(int code, IntPtr w, IntPtr l) {
-		if (code >= 0 && IsVisible) {
+		if (code >= 0 && IsVisible && !menuopen) {
 			try {
 				var msg = w.ToInt32();
 				if (msg == WM_LBUTTONDOWN || msg == WM_RBUTTONDOWN || msg == WM_MBUTTONDOWN) {

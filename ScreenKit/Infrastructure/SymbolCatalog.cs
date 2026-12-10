@@ -17,6 +17,7 @@ sealed class SymEntry : INotifyPropertyChanged {
 	public int Img { get; private set; } = -1;
 	public string Tip { get; private set; }
 	public string Group => Loc.IsZh ? GroupZh : GroupEn;
+	public bool IsFav => SymbolCatalog.IsFav(Text);
 	internal string Lzh;
 	internal string Len;
 	internal string Lkw;
@@ -100,6 +101,7 @@ sealed class SymRow {
 /// <summary>符号输入面板的全部数据。嵌入资源 symbol-data.tsv，首次用到时读入。</summary>
 static class SymbolCatalog {
 	public const char All = ' ';
+	public const char Fav = 'f';
 	public const char Emoji = 'e';
 	public const char Symbol = 'y';
 	public const char Number = 'n';
@@ -113,6 +115,49 @@ static class SymbolCatalog {
 
 	static readonly object gate = new();
 	static List<SymEntry> all;
+	static readonly object favgate = new();
+	static HashSet<string> favs;
+	static string FavPath => Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "symbol-fav.txt");
+
+	static HashSet<string> loadfavs() {
+		if (favs != null) return favs;
+		lock (favgate) {
+			if (favs != null) return favs;
+			var set = new HashSet<string>(StringComparer.Ordinal);
+			try {
+				if (File.Exists(FavPath)) {
+					foreach (var line in File.ReadAllLines(FavPath, Encoding.UTF8)) {
+						var s = line.Trim();
+						if (s.Length == 0) continue;
+						try { set.Add(Uri.UnescapeDataString(s)); } catch { }
+					}
+				}
+			}
+			catch (Exception ex) {
+				try { CaptureLog.Info("SymbolCatalog favorites load: " + ex.Message); } catch { }
+			}
+			favs = set;
+			return favs;
+		}
+	}
+
+	public static bool IsFav(string text) => !string.IsNullOrEmpty(text) && loadfavs().Contains(text);
+
+	public static bool ToggleFav(string text) {
+		if (string.IsNullOrEmpty(text)) return false;
+		var set = loadfavs();
+		bool now;
+		lock (favgate) {
+			now = !set.Remove(text);
+			if (now) set.Add(text);
+			var sb = new StringBuilder();
+			foreach (var s in set.OrderBy(x => x, StringComparer.Ordinal))
+				sb.AppendLine(Uri.EscapeDataString(s));
+			try { File.WriteAllText(FavPath, sb.ToString(), new UTF8Encoding(false)); }
+			catch (Exception ex) { try { CaptureLog.Info("SymbolCatalog favorites save: " + ex.Message); } catch { } }
+		}
+		return now;
+	}
 
 	public static IReadOnlyList<SymEntry> Items {
 		get {
@@ -122,6 +167,7 @@ static class SymbolCatalog {
 	}
 
 	public static string CatName(char c) => c switch {
+		Fav => Loc.T("sym.fav"),
 		Emoji => Loc.T("sym.emoji"),
 		Symbol => Loc.T("sym.symbol"),
 		Number => Loc.T("sym.number"),
@@ -165,11 +211,12 @@ static class SymbolCatalog {
 		ensure();
 		var q = (query ?? "").Trim();
 		var items = new List<SymEntry>();
+		bool dedup = cat == All || cat == Fav;
 		if (q.Length == 0) {
 			var seenText = new HashSet<string>(StringComparer.Ordinal);
 			foreach (var it in all) {
-				if (cat != All && it.Cat != cat) continue;
-				if (cat == All && !seenText.Add(it.Text)) continue;
+				if (cat == Fav ? !IsFav(it.Text) : (cat != All && it.Cat != cat)) continue;
+				if (dedup && !seenText.Add(it.Text)) continue;
 				items.Add(it);
 			}
 			return items;
@@ -179,7 +226,7 @@ static class SymbolCatalog {
 		var hits = new List<(SymEntry it, int score)>();
 		var hitText = new HashSet<string>(StringComparer.Ordinal);
 		foreach (var it in all) {
-			if (cat != All && it.Cat != cat) continue;
+			if (cat == Fav ? !IsFav(it.Text) : (cat != All && it.Cat != cat)) continue;
 			var worst = 9;
 			foreach (var t in terms) {
 				var sc = score(it, t);
@@ -190,7 +237,7 @@ static class SymbolCatalog {
 				if (sc < worst) worst = sc;
 			}
 			if (worst > 0) {
-				if (cat == All && !hitText.Add(it.Text)) continue;
+				if (dedup && !hitText.Add(it.Text)) continue;
 				hits.Add((it, worst));
 			}
 		}
