@@ -36,7 +36,6 @@
   <ItemGroup>
     <None Include="Assets\app.ico" CopyToOutputDirectory="PreserveNewest" Link="Assets\app.ico" />
     <None Include="Assets\cast.ico" CopyToOutputDirectory="PreserveNewest" Link="Assets\cast.ico" Condition="Exists('Assets\cast.ico')" />
-    <None Include="Assets\emoji.ttf" CopyToOutputDirectory="PreserveNewest" Link="Assets\emoji.ttf" Condition="Exists('Assets\emoji.ttf')" />
     <None Include="Assets\emoji-OFL.txt" CopyToOutputDirectory="PreserveNewest" Link="Assets\emoji-OFL.txt" Condition="Exists('Assets\emoji-OFL.txt')" />
     <None Include="..\LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\LICENSE')" />
     <None Include="..\THIRD_PARTY_NOTICES.md" Link="THIRD_PARTY_NOTICES.md" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\THIRD_PARTY_NOTICES.md')" />
@@ -348,6 +347,8 @@
       <!-- emoji 字体不进精简包：帮助 → 安装功能 里按需下载；开发机上仍有 web/ 副本 -->
       <_SlimWeb Remove="$(OutputPath)web\emoji.woff2" />
       <_SlimWeb Remove="$(OutputPath)web\emoji-OFL.txt" />
+      <!-- 面板 emoji 自绘用的 ttf 也不进精简包（缺字体时用系统 Segoe UI Emoji） -->
+      <_SlimAssets Remove="$(OutputPath)Assets\emoji.ttf" />
       <_SlimLang Include="$(OutputPath)lang\*.toml" Condition="Exists('$(OutputPath)lang')" />
       <!-- USB AOA 驱动与 SOAP 调试示例 WSDL：随包发布（net48 输出已有） -->
       <_SlimInf Include="$(OutputPath)winusb-aoa.inf" Condition="Exists('$(OutputPath)winusb-aoa.inf')" />
@@ -411,6 +412,7 @@
       <_SlimJunk Include="$(_SlimOut)\web\jname-s.txt;$(_SlimOut)\web\jname-g.txt" />
       <_SlimJunk Include="$(_SlimOut)\web\L.js" />
       <_SlimJunk Include="$(_SlimOut)\web\emoji.woff2;$(_SlimOut)\web\emoji-OFL.txt" />
+      <_SlimJunk Include="$(_SlimOut)\Assets\emoji.ttf" />
     </ItemGroup>
     <Delete Files="@(_SlimJunk)" TreatErrorsAsWarnings="true" Condition="'@(_SlimJunk)' != ''" />
     <Delete Files="$(OutputPath)WpfOCR.exe;$(OutputPath)WpfOCR.exe.config" TreatErrorsAsWarnings="true" />

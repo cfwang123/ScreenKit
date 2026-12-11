@@ -115,6 +115,7 @@ static class SymbolCatalog {
 
 	static readonly object gate = new();
 	static List<SymEntry> all;
+	static int hidden;
 	static readonly object favgate = new();
 	static HashSet<string> favs;
 	static string FavPath => Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "symbol-fav.txt");
@@ -166,6 +167,22 @@ static class SymbolCatalog {
 		}
 	}
 
+	/// <summary>本机画不出来、已被面板略过的条数。</summary>
+	public static int HiddenCount {
+		get {
+			ensure();
+			return hidden;
+		}
+	}
+
+	/// <summary>换了 emoji 字体之后重新载入，下次取列表时再筛一遍。</summary>
+	public static void Invalidate() {
+		lock (gate) {
+			all = null;
+			hidden = 0;
+		}
+	}
+
 	public static string CatName(char c) => c switch {
 		Fav => Loc.T("sym.fav"),
 		Emoji => Loc.T("sym.emoji"),
@@ -186,6 +203,7 @@ static class SymbolCatalog {
 		lock (gate) {
 			if (all != null) return;
 			var list = new List<SymEntry>(6500);
+			var skip = 0;
 			try {
 				var asm = Assembly.GetExecutingAssembly();
 				using var st = asm.GetManifestResourceStream("ScreenKit.Resources.symbol-data.tsv");
@@ -196,6 +214,10 @@ static class SymbolCatalog {
 						if (line.Length == 0) continue;
 						var f = line.Split('\t');
 						if (f.Length < 7 || f[0].Length == 0) continue;
+						if (!canshow(f[0])) {
+							skip++;
+							continue;
+						}
 						list.Add(SymEntry.parse(f, list.Count));
 					}
 				}
@@ -204,8 +226,13 @@ static class SymbolCatalog {
 				try { CaptureLog.Info("SymbolCatalog load: " + ex.Message); } catch { }
 			}
 			all = list;
+			hidden = skip;
+			if (skip > 0)
+				try { CaptureLog.Info($"SymbolCatalog: 略过 {skip} 个本机没有字形的符号"); } catch { }
 		}
 	}
+
+	static bool canshow(string text) => EmojiFont.CanDraw(text) || GlyphCoverage.Covers(text);
 
 	public static List<SymEntry> Filter(string query, char cat) {
 		ensure();

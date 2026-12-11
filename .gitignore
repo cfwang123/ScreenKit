@@ -140,6 +140,8 @@ record_*.log
 *.tif
 *.tiff
 !ScreenKit/Assets/**
+# emoji.ttf 由 scripts/gen_emoji_font.py 从 web/emoji.woff2 生成，不进仓库（安装功能会放到 web/）
+ScreenKit/Assets/emoji.ttf
 # README / docs screenshots (tracked for GitHub)
 !docs/
 !docs/**

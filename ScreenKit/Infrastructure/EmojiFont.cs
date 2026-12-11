@@ -5,7 +5,8 @@ namespace ScreenKit;
 
 /// <summary>
 /// emoji 自绘：遍历字体 COLR 图层 + CPAL 调色板，用 WPF 几何画彩色字形。
-/// 优先用随包的 Assets\emoji.ttf（COLR v1），缺失时回退到系统 Segoe UI Emoji（COLR v0）。
+/// 优先用「安装功能」放到 web\emoji.ttf 的字体（COLR v1），其次开发目录的 Assets\emoji.ttf，
+/// 都没有时回退到系统 Segoe UI Emoji（COLR v0）。
 /// 不依赖位图图集，任意尺寸都清晰；两边都没有时返回 null，调用方回退到文本渲染。
 /// </summary>
 static class EmojiFont {
@@ -63,6 +64,41 @@ static class EmojiFont {
 			g.Bounds.Left, g.Bounds.Right, g.Bounds.Top, g.Bounds.Bottom);
 	}
 
+	/// <summary>字体里有没有这个字形的彩色图层：只查表不画几何，面板加载时用它筛掉画不出的 emoji。</summary>
+	public static bool CanDraw(string text) {
+		if (string.IsNullOrEmpty(text)) return false;
+		ensure();
+		if (face == null) return false;
+		try {
+			var gid = shape(text);
+			if (gid == 0) return false;
+			return colrVer == 0
+				? v0base != null && v0base.ContainsKey(gid)
+				: basePaint != null && basePaint.ContainsKey(gid);
+		}
+		catch {
+			return false;
+		}
+	}
+
+	/// <summary>装/卸 web\emoji.ttf 之后重新挑字体，之前缓存的图和几何全部作废。</summary>
+	public static void Reset() {
+		lock (cache) cache.Clear();
+		lock (geoms) geoms.Clear();
+		shaped = null;
+		basePaint = null;
+		v0base = null;
+		face = null;
+		raw = null;
+		bundled = false;
+		colr = cpal = bgl = layerList = v0layers = -1;
+		cpalColors = cpalColorOff = 0;
+		colrVer = 0;
+		upem = 1024;
+		advanceEm = 1.245;
+		tried = false;
+	}
+
 	/// <summary>测试用：返回 gid 和图层数（0 表示没画出来）。</summary>
 	public static int Probe(string text, out int gid) {
 		ensure();
@@ -88,12 +124,16 @@ static class EmojiFont {
 			}
 		}
 		if (face == null) {
-			try { CaptureLog.Info("emoji: 没有可用的 emoji 字体（Assets/emoji.ttf 与系统 Segoe UI Emoji）"); } catch { }
+			try { CaptureLog.Info("emoji: 没有可用的 emoji 字体（web/emoji.ttf、Assets/emoji.ttf 与系统 Segoe UI Emoji）"); } catch { }
 		}
 	}
 
-	/// <summary>字体候选：随包的 emoji.ttf 优先，其次系统 / 用户安装的 Segoe UI Emoji。</summary>
+	/// <summary>
+	/// 字体候选：安装功能下载的 web\emoji.ttf 优先，其次开发目录的 Assets\emoji.ttf，
+	/// 最后是系统 / 用户安装的 Segoe UI Emoji。前两个是同一份字体，整形表与之对应。
+	/// </summary>
 	static IEnumerable<(string path, bool bundled)> candidates() {
+		yield return (Path.Combine(AppContext.BaseDirectory, "web", "emoji.ttf"), true);
 		yield return (Path.Combine(AppContext.BaseDirectory, "Assets", "emoji.ttf"), true);
 		var fonts = "";
 		try { fonts = Environment.GetFolderPath(Environment.SpecialFolder.Fonts); } catch { }

@@ -733,6 +733,10 @@ partial class InstallFeaturesWindow : Window {
 	void refreshfeat(FeatureItem it) {
 		if (it == null) return;
 		FeatureInstaller.RefreshState(it);
+		if (it.Kind == FeatureKind.EmojiFont) {
+			EmojiFont.Reset();
+			SymbolCatalog.Invalidate();
+		}
 	}
 
 	void afterpickchange() {

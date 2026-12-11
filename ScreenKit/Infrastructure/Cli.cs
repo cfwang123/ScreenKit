@@ -76,7 +76,7 @@ static class Cli {
 				or "--test-ort-lazy"
 				or "--test-ort-release"
 				or "--test-dict-search" or "--test-dict-bench" or "--test-dict-count" or "--test-dict-conj" or "--test-dict-install" or "--test-dict-sel" or "--test-dict-word" or "--test-dict-tts"
-				or "--test-emoji-font" or "--test-emoji-draw"
+				or "--test-emoji-font" or "--test-emoji-draw" or "--test-symbol-panel"
 				or "--conj-json" or "--test-conj-parse"
 				or "--test-dict-host" or "--test-dict-tr" or "--test-dict-web" or "--test-selbar"
 				or "--test-dict-scroll" or "--test-dict-select"
@@ -582,6 +582,8 @@ static class Cli {
 					if (i + 1 < args.Length && int.TryParse(args[i + 1], out var sz) && sz >= 8) { i++; size = sz; }
 					return testemojidraw(dir, size);
 				}
+				case "--test-symbol-panel":
+					return testsymbolpanel(Opt());
 				case "--test-dict-sel":
 					return testselcopy();				case "--test-dict-word":
 					return testdictword();
@@ -8917,7 +8919,7 @@ INSERT INTO ja_word(reading,text,rank) VALUES('きょう','今日',1);";
 		return Task.Run(testdictinstallwork).GetAwaiter().GetResult();
 	}
 
-	/// <summary>按「安装功能」装 emoji 字体，确认落盘到 web/emoji.woff2。</summary>
+	/// <summary>按「安装功能」装 emoji 字体，确认落盘到 web/emoji.woff2 与 web/emoji.ttf。</summary>
 	static int testemojifont() => Task.Run(() => {
 		Out("=== Emoji 字体安装 --test-emoji-font ===");
 		var log = new Progress<string>(s => Out(s));
@@ -8948,6 +8950,14 @@ INSERT INTO ja_word(reading,text,rank) VALUES('きょう','今日',1);";
 			Out("emoji.woff2 too small");
 			return 1;
 		}
+		// 面板自绘还要同目录的 SFNT 版
+		var ttf = Path.Combine(FeatureInstaller.BaseDir, "web", "emoji.ttf");
+		if (!File.Exists(ttf)) {
+			Out("missing web/emoji.ttf");
+			return 1;
+		}
+		Out("emoji.ttf " + new FileInfo(ttf).Length);
+		Out("font=" + EmojiFont.Source);
 		Out("probe=" + FeatureInstaller.Probe(FeatureKind.EmojiFont));
 		Out("install ok");
 		return 0;
@@ -8975,6 +8985,40 @@ INSERT INTO ja_word(reading,text,rank) VALUES('きょう','今日',1);";
 			return 1;
 		}
 		return code;
+	}
+
+	/// <summary>符号面板冒烟：把面板切到 emoji 分类渲染成 png，看真实列表里的自绘 emoji。</summary>
+	static int testsymbolpanel(string png) {
+		Out("=== 符号面板 --test-symbol-panel ===");
+		Out("font=" + EmojiFont.Source);
+		Out($"items={SymbolCatalog.Items.Count} hidden={SymbolCatalog.HiddenCount} cover={GlyphCoverage.Count}");
+		if (string.IsNullOrEmpty(png)) png = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "symbol-panel.png");
+		var w = new SymbolWindow { Width = 460, Height = 430, ShowInTaskbar = false };
+		try {
+			w.ShowPanel();
+			w.cbcatemoji.IsChecked = true;
+			w.UpdateLayout();
+			w.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle);
+			w.UpdateLayout();
+			var wd = (int)Math.Ceiling(w.ActualWidth);
+			var ht = (int)Math.Ceiling(w.ActualHeight);
+			if (wd < 50 || ht < 50) {
+				Err($"panel size {wd}x{ht}");
+				return 1;
+			}
+			var rtb = new RenderTargetBitmap(wd, ht, 96, 96, PixelFormats.Pbgra32);
+			rtb.Render(w);
+			savepng(rtb, png);
+			Out($"panel {wd}x{ht} -> {png}");
+			return 0;
+		}
+		catch (Exception ex) {
+			Err("panel: " + ex.Message);
+			return 1;
+		}
+		finally {
+			try { w.HidePanel(); w.Close(); } catch { }
+		}
 	}
 
 	static int emojidrawwork(string outDir, int size) {
@@ -10449,8 +10493,9 @@ ScreenKit CLI — Umi-OCR / Rapid PP-OCR + onnxgpu64（exe: ScreenKit.exe）
       --test-dict-bench  只读查询并计时：--test-dict-bench <词> [条数] [语言]，默认 1000 条、全部语言
       --test-dict-count <甲.bin> <乙.bin> [词...]  比较两个词库的全部命中数（不受 4000 条限制）。不给词时用 ing、tion 等命中很多的片段
       --test-dict-install  按安装功能下载 dict3.7z，解压出 exe 旁的 dict3.bin，再查 hello
-      --test-emoji-font  按安装功能下载 emoji.7z，解出 web/emoji.woff2
+      --test-emoji-font  按安装功能下载 emoji.7z / emoji.ttf，解出 web/emoji.woff2 与 web/emoji.ttf
       --test-emoji-draw [目录] [像素=64]  自绘 emoji.ttf 的 COLR 图层，全部 cat=e 渲染成对照图
+      --test-symbol-panel [png]  符号面板切到 emoji 分类渲染成 png（看真实列表显示）
       --test-dict-conj [词] [词性]  打印变形表全部分组与结果，词性 1/2/3/ai/an/n 可指定
       --conj-json [ja|ko|en] [out.json] [kind:词 ...]  导出变形表 JSON；不给词时每个类型取几个代表词
       --test-dict-sel  前台文本框选中 hello，Ctrl+C 读回

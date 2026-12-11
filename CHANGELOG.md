@@ -66,6 +66,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 #### Changed
 
 - JA/KO form analysis: row annotations (meaning, rule, contraction, tags, irregular class) and the sample glosses are now English; a Chinese UI keeps Chinese, every other UI language uses English
+- Symbol panel: hide entries no font on this machine can draw
 
 ### 中文
 
@@ -77,6 +78,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 #### 变更
 
 - 日韩语变形分析：逐层注释（意思、规则、缩略过程、标签、不规则类型）和示例注释改为英文；界面是中文时仍用中文，其它界面语言一律用英文
+- 符号输入面板：本机字体画不出来的符号不再显示，免得留一排方框
 
 ## v1.0.44 (2026-12-09)
 
