@@ -61,6 +61,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 #### Added
 
 - Symbol panel: added Favorites as the first category; right-click any symbol to favorite or unfavorite it, with favorited symbols outlined in gold outside the Favorites tab
+- Window manager: read a selected window's real text via UI Automation, splitting visible and offscreen/hidden content, with a WM_GETTEXT fallback for legacy controls.
 
 #### Changed
 
@@ -71,6 +72,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 #### 新增
 
 - 符号输入面板：首个分类新增收藏分类；所有符号可右键收藏或取消收藏，非收藏分类下已收藏符号显示黄色边框
+- 窗口管理：选中窗口后可用 UI Automation 读取真实文本，分成可见与不可见两部分，老式控件再用 WM_GETTEXT 补读。
 
 #### 变更
 

@@ -36,7 +36,7 @@
   <ItemGroup>
     <None Include="Assets\app.ico" CopyToOutputDirectory="PreserveNewest" Link="Assets\app.ico" />
     <None Include="Assets\cast.ico" CopyToOutputDirectory="PreserveNewest" Link="Assets\cast.ico" Condition="Exists('Assets\cast.ico')" />
-    <None Include="Assets\emoji-atlas.png" CopyToOutputDirectory="PreserveNewest" Link="Assets\emoji-atlas.png" Condition="Exists('Assets\emoji-atlas.png')" />
+    <None Include="Assets\emoji.ttf" CopyToOutputDirectory="PreserveNewest" Link="Assets\emoji.ttf" Condition="Exists('Assets\emoji.ttf')" />
     <None Include="Assets\emoji-OFL.txt" CopyToOutputDirectory="PreserveNewest" Link="Assets\emoji-OFL.txt" Condition="Exists('Assets\emoji-OFL.txt')" />
     <None Include="..\LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\LICENSE')" />
     <None Include="..\THIRD_PARTY_NOTICES.md" Link="THIRD_PARTY_NOTICES.md" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\THIRD_PARTY_NOTICES.md')" />
@@ -106,6 +106,7 @@
     <EmbeddedResource Include="SendFile\web\m.css" LogicalName="web.m.css" />
     <EmbeddedResource Include="Soap\demo.wsdl" LogicalName="ScreenKit.Soap.demo.wsdl" />
     <EmbeddedResource Include="Infrastructure\symbol-data.tsv" LogicalName="ScreenKit.Resources.symbol-data.tsv" />
+    <EmbeddedResource Include="Infrastructure\emoji-shape.tsv" LogicalName="ScreenKit.Resources.emoji-shape.tsv" />
   </ItemGroup>
 
   <!-- .NET Framework 程序集引用 -->

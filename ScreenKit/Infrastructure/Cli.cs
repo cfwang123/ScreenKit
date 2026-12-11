@@ -76,7 +76,7 @@ static class Cli {
 				or "--test-ort-lazy"
 				or "--test-ort-release"
 				or "--test-dict-search" or "--test-dict-bench" or "--test-dict-count" or "--test-dict-conj" or "--test-dict-install" or "--test-dict-sel" or "--test-dict-word" or "--test-dict-tts"
-				or "--test-emoji-font"
+				or "--test-emoji-font" or "--test-emoji-draw"
 				or "--conj-json" or "--test-conj-parse"
 				or "--test-dict-host" or "--test-dict-tr" or "--test-dict-web" or "--test-selbar"
 				or "--test-dict-scroll" or "--test-dict-select"
@@ -576,6 +576,12 @@ static class Cli {
 					return testdictinstall();
 				case "--test-emoji-font":
 					return testemojifont();
+				case "--test-emoji-draw": {
+					var dir = Opt();
+					var size = 64;
+					if (i + 1 < args.Length && int.TryParse(args[i + 1], out var sz) && sz >= 8) { i++; size = sz; }
+					return testemojidraw(dir, size);
+				}
 				case "--test-dict-sel":
 					return testselcopy();				case "--test-dict-word":
 					return testdictword();
@@ -7483,6 +7489,59 @@ INSERT INTO ja_word(reading,text,rank) VALUES('きょう','今日',1);";
 				}
 				// 命令行模式没有消息泵，WM_CLOSE 不会被处理，窗口由 finally 里的 DestroyProbe 收掉
 			}
+			Window tw = null;
+			try {
+				var box = new System.Windows.Controls.TextBox { AcceptsReturn = true, FontSize = 13 };
+				var sb0 = new StringBuilder();
+				for (var i = 0; i < 60; i++) sb0.AppendLine($"probe-line-{i}");
+				box.Text = sb0.ToString();
+				tw = new Window {
+					Title = "wintop-text-probe",
+					Width = 420,
+					Height = 200,
+					WindowStartupLocation = WindowStartupLocation.CenterScreen,
+					Content = box,
+				};
+				tw.Show();
+				tw.Activate();
+				pump();
+				var twh = new System.Windows.Interop.WindowInteropHelper(tw).Handle;
+				WinTextResult tr = null;
+				var th = new Thread(() => { try { tr = WinText.Extract(twh, null); } catch { } });
+				th.IsBackground = true;
+				th.Start();
+				var t0 = Environment.TickCount;
+				while (th.IsAlive && Environment.TickCount - t0 < 6000) {
+					pump();
+					Thread.Sleep(10);
+				}
+				var joined = tr == null ? "" : string.Join("\n", tr.Lines.Select(x => x.Text));
+				var hid = tr == null ? 0 : tr.Lines.Count(x => x.Hidden);
+				Out($"text lines={(tr == null ? 0 : tr.Lines.Count)} hidden={hid} elements={(tr == null ? 0 : tr.Elements)} fm={tr?.Framework}");
+				if (tr == null || tr.Lines.Count == 0) {
+					Err("FAIL: 文本提取为空");
+					bad++;
+				}
+				else {
+					if (joined.IndexOf("probe-line-1", StringComparison.Ordinal) < 0) {
+						Err("FAIL: 读不到可见文本");
+						bad++;
+					}
+					if (joined.IndexOf("probe-line-58", StringComparison.Ordinal) < 0) {
+						Err("FAIL: 读不到滚动区外文本");
+						bad++;
+					}
+					if (hid == 0) {
+						Err("FAIL: 没有不可见条目");
+						bad++;
+					}
+				}
+			}
+			catch (Exception ex) {
+				Err("FAIL: 文本提取异常 " + ex.Message);
+				bad++;
+			}
+			finally { try { tw?.Close(); } catch { } }
 			var list = WinTop.List();
 			Out("windows " + list.Count);
 			if (list.Count == 0) {
@@ -8894,6 +8953,105 @@ INSERT INTO ja_word(reading,text,rank) VALUES('きょう','今日',1);";
 		return 0;
 	}).GetAwaiter().GetResult();
 
+	/// <summary>自绘 emoji 冒烟：渲染 cat=e 全部条目成对照图，检查彩色图层和整形是否正常。</summary>
+	static int testemojidraw(string outDir, int size) {
+		int code = 1;
+		Exception threadEx = null;
+		var t = new Thread(() => {
+			try {
+				code = emojidrawwork(outDir, size);
+			}
+			catch (Exception ex) {
+				threadEx = ex;
+				code = 1;
+			}
+		});
+		t.SetApartmentState(ApartmentState.STA);
+		t.IsBackground = false;
+		t.Start();
+		t.Join();
+		if (threadEx != null) {
+			Err(threadEx.ToString());
+			return 1;
+		}
+		return code;
+	}
+
+	static int emojidrawwork(string outDir, int size) {
+		Out("=== emoji 自绘 --test-emoji-draw ===");
+		if (!EmojiFont.Ready) {
+			Err("没有可用的 emoji 字体（Assets/emoji.ttf 或系统 Segoe UI Emoji）");
+			return 1;
+		}
+		Out("font=" + EmojiFont.Source);
+		if (string.IsNullOrEmpty(outDir)) outDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "emoji-test");
+		Directory.CreateDirectory(outDir);
+		var items = SymbolCatalog.Filter("", SymbolCatalog.Emoji);
+		Out($"items={items.Count} size={size}");
+		var sw = System.Diagnostics.Stopwatch.StartNew();
+		var nogid = new List<string>();
+		foreach (var it in items) {
+			EmojiFont.Probe(it.Text, out var gid);
+			if (gid == 0) nogid.Add(it.Text + " " + it.Zh);
+		}
+		Out($"shape miss={nogid.Count}");
+		Out("probe glyph 6811 " + EmojiFont.ProbeGlyph(6811));
+		foreach (var s in nogid.Take(20)) Out("  miss " + s);
+
+		// 全量对照图：每格 size px
+		var cols = 24;
+		var rows = (items.Count + cols - 1) / cols;
+		var dv = new DrawingVisual();
+		var fail = 0;
+		using (var dc = dv.RenderOpen()) {
+			dc.DrawRectangle(Brushes.White, null, new Rect(0, 0, cols * size, rows * size));
+			for (var i = 0; i < items.Count; i++) {
+				var img = EmojiFont.Get(items[i].Text, size - 8);
+				if (img == null) {
+					fail++;
+					if (fail <= 10) Out("  fail " + items[i].Text + " " + items[i].Zh);
+					continue;
+				}
+				var x = i % cols * size + 4;
+				var y = i / cols * size + 4;
+				dc.DrawImage(img, new Rect(x, y, size - 8, size - 8));
+			}
+		}
+		var full = new RenderTargetBitmap(cols * size, rows * size, 96, 96, PixelFormats.Pbgra32);
+		full.Render(dv);
+		var sheet = Path.Combine(outDir, "sheet.png");
+		savepng(full, sheet);
+		Out($"draw fail={fail} elapsed={sw.ElapsedMilliseconds}ms");
+		Out("unsupported paint formats: " + string.Join(",", EmojiFont.Unsupported.OrderBy(x => x)));
+
+		// 大图：看渐变/细节
+		var samples = new[] { "\U0001F600", "\U0001F680", "\U0001F34E", "\U0001F469\u200D\U0001F469\u200D\U0001F467", "\U0001F3F3\uFE0F\u200D\U0001F308", "\U0001F44D\U0001F3FD" };
+		var big = 160;
+		var dv2 = new DrawingVisual();
+		using (var dc = dv2.RenderOpen()) {
+			dc.DrawRectangle(Brushes.White, null, new Rect(0, 0, big * samples.Length, big));
+			for (var i = 0; i < samples.Length; i++) {
+				EmojiFont.Probe(samples[i], out var gid);
+				var img = EmojiFont.Get(samples[i], big - 10);
+				Out($"sample gid={gid} img={(img == null ? "null" : "ok")} {samples[i]}");
+				if (img != null) dc.DrawImage(img, new Rect(i * big + 5, 5, big - 10, big - 10));
+			}
+		}
+		var rtb2 = new RenderTargetBitmap(big * samples.Length, big, 96, 96, PixelFormats.Pbgra32);
+		rtb2.Render(dv2);
+		savepng(rtb2, Path.Combine(outDir, "samples.png"));
+		Out("-> " + outDir);
+		Out("=== OK ===");
+		return fail == 0 ? 0 : 1;
+	}
+
+	static void savepng(BitmapSource bmp, string path) {
+		var enc = new PngBitmapEncoder();
+		enc.Frames.Add(BitmapFrame.Create(bmp));
+		using var fs = File.Create(path);
+		enc.Save(fs);
+	}
+
 	static int testdictinstallwork() {
 		Out("=== 词典安装 --test-dict-install ===");
 		var log = new Progress<string>(s => Out(s));
@@ -10292,6 +10450,7 @@ ScreenKit CLI — Umi-OCR / Rapid PP-OCR + onnxgpu64（exe: ScreenKit.exe）
       --test-dict-count <甲.bin> <乙.bin> [词...]  比较两个词库的全部命中数（不受 4000 条限制）。不给词时用 ing、tion 等命中很多的片段
       --test-dict-install  按安装功能下载 dict3.7z，解压出 exe 旁的 dict3.bin，再查 hello
       --test-emoji-font  按安装功能下载 emoji.7z，解出 web/emoji.woff2
+      --test-emoji-draw [目录] [像素=64]  自绘 emoji.ttf 的 COLR 图层，全部 cat=e 渲染成对照图
       --test-dict-conj [词] [词性]  打印变形表全部分组与结果，词性 1/2/3/ai/an/n 可指定
       --conj-json [ja|ko|en] [out.json] [kind:词 ...]  导出变形表 JSON；不给词时每个类型取几个代表词
       --test-dict-sel  前台文本框选中 hello，Ctrl+C 读回

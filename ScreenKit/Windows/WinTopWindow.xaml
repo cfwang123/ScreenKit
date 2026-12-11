@@ -208,6 +208,30 @@
 					<Border Background="{StaticResource BgPanel}" BorderBrush="{StaticResource BorderSoft}"
 					        BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,0,8">
 						<StackPanel>
+							<TextBlock x:Name="lbtext" FontWeight="SemiBold" Margin="0,0,0,6"/>
+							<WrapPanel>
+								<Button x:Name="bextract" Style="{StaticResource actBtn}"
+								        AutomationProperties.AutomationId="wintop.text.extract"/>
+								<Button x:Name="bcopytext" Style="{StaticResource actBtn}"
+								        AutomationProperties.AutomationId="wintop.text.copy"/>
+								<CheckBox x:Name="cshowhidden" VerticalAlignment="Center" Margin="0,0,12,4"
+								          AutomationProperties.AutomationId="wintop.text.hidden"/>
+								<CheckBox x:Name="cshowrect" VerticalAlignment="Center" Margin="0,0,0,4"
+								          AutomationProperties.AutomationId="wintop.text.rect"/>
+							</WrapPanel>
+							<TextBox x:Name="etext" Style="{StaticResource propRead}" Height="240"
+							         AcceptsReturn="True" TextWrapping="NoWrap" Margin="0,2,0,0"
+							         VerticalContentAlignment="Top" HorizontalContentAlignment="Left"
+							         VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+							         AutomationProperties.AutomationId="wintop.text.output"/>
+							<TextBlock x:Name="lbtextstat" Foreground="{StaticResource TextMuted}" FontSize="11"
+							           Margin="0,4,0,0" TextWrapping="Wrap"/>
+						</StackPanel>
+					</Border>
+
+					<Border Background="{StaticResource BgPanel}" BorderBrush="{StaticResource BorderSoft}"
+					        BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,0,8">
+						<StackPanel>
 							<TextBlock x:Name="lbact" FontWeight="SemiBold" Margin="0,0,0,6"/>
 							<WrapPanel>
 								<Button x:Name="bactivate" Style="{StaticResource actBtn}"/>

@@ -12,6 +12,7 @@ public partial class WinTopWindow : Window {
 	const int WM_MOUSEMOVE = 0x0200;
 	const int WM_LBUTTONDOWN = 0x0201;
 	const int WM_RBUTTONDOWN = 0x0204;
+	const int TEXT_TIMEOUT = 8000;
 
 	readonly List<Action> timerarr = new();
 	readonly List<Action> closearr = new();
@@ -28,6 +29,9 @@ public partial class WinTopWindow : Window {
 	int nextframe, mouseNext, mouseLeft, mouseDone, mouseCount;
 	string mouseBtn = "left", mouseMode = "click", mouseMethod = "post";
 	int mouseCx, mouseCy;
+	WinTextResult lasttext;
+	int textgen, textstart;
+	bool textbusy;
 
 	public WinTopWindow() {
 		InitializeComponent();
@@ -39,6 +43,7 @@ public partial class WinTopWindow : Window {
 		initactions();
 		initstyles();
 		initmsg();
+		inittext();
 		initmouse();
 		WindowEsc.Attach(this, onesc);
 		Loaded += (_, _) => {
@@ -101,6 +106,12 @@ public partial class WinTopWindow : Window {
 		bsettitle.Content = Loc.T("wintop.act.applytitle");
 		bclose.Content = Loc.T("wintop.act.close");
 		bbmclick.Content = "BM_CLICK";
+
+		lbtext.Text = Loc.T("wintop.text");
+		ToolBtnUi.Set(bextract, ToolBtnUi.Read, Loc.T("wintop.text.extract"));
+		ToolBtnUi.Set(bcopytext, ToolBtnUi.Copy, Loc.T("wintop.text.copy"));
+		cshowhidden.Content = Loc.T("wintop.text.hidden");
+		cshowrect.Content = Loc.T("wintop.text.rect");
 
 		lbstylebits.Text = Loc.T("wintop.style");
 
@@ -289,6 +300,125 @@ public partial class WinTopWindow : Window {
 		};
 	}
 
+	void inittext() {
+		timerarr.Add(ticktext);
+		bextract.Click += (_, _) => extracttext();
+		bcopytext.Click += (_, _) => {
+			var t = etext.Text ?? "";
+			if (t.Length == 0) return;
+			try { Clipboard.SetText(t); } catch { return; }
+			lbstat.Text = Loc.T("wintop.text.copied");
+		};
+		cshowhidden.Checked += (_, _) => rendertext();
+		cshowhidden.Unchecked += (_, _) => rendertext();
+		cshowrect.Checked += (_, _) => rendertext();
+		cshowrect.Unchecked += (_, _) => rendertext();
+		cshowhidden.IsChecked = true;
+		return;
+
+		void ticktext() {
+			if (!textbusy) return;
+			if (Environment.TickCount - textstart < TEXT_TIMEOUT + 500) return;
+			textgen++;
+			textbusy = false;
+			bextract.IsEnabled = true;
+			lbstat.Text = Loc.T("wintop.text.timeout");
+			lbtextstat.Text = Loc.T("wintop.text.timeout");
+		}
+
+		void extracttext() {
+			if (textbusy || !needhwnd()) return;
+			var h = curhwnd;
+			var gen = ++textgen;
+			textbusy = true;
+			textstart = Environment.TickCount;
+			bextract.IsEnabled = false;
+			lbtextstat.Text = Loc.T("wintop.text.running");
+			var t0 = Environment.TickCount;
+			var th = new Thread(() => {
+				var r = WinText.Extract(h, () => Environment.TickCount - t0 > TEXT_TIMEOUT);
+				Dispatcher.BeginInvoke(new Action(() => {
+					if (gen != textgen) return;
+					textbusy = false;
+					bextract.IsEnabled = true;
+					if (h != curhwnd) return;
+					lasttext = r;
+					rendertext();
+					lbstat.Text = Loc.T("wintop.text.done");
+				}));
+			}) { IsBackground = true, Name = "wintop-text" };
+			th.Start();
+		}
+	}
+
+	void cleartext() {
+		lasttext = null;
+		textgen++;
+		textbusy = false;
+		bextract.IsEnabled = true;
+		etext.Text = "";
+		lbtextstat.Text = "";
+	}
+
+	void rendertext() {
+		var r = lasttext;
+		if (r == null) {
+			etext.Text = "";
+			lbtextstat.Text = "";
+			return;
+		}
+		var nvis = 0;
+		var nhid = 0;
+		var vis = new List<WinTextLine>();
+		var hid = new List<WinTextLine>();
+		foreach (var l in r.Lines) {
+			if (l.Hidden) {
+				nhid++;
+				hid.Add(l);
+			}
+			else {
+				nvis++;
+				vis.Add(l);
+			}
+		}
+		var sb = new StringBuilder();
+		section(sb, Loc.T("wintop.text.sec.visible", nvis), vis);
+		if (cshowhidden.IsChecked == true) section(sb, Loc.T("wintop.text.sec.hidden", nhid), hid);
+		var body = sb.ToString();
+		if (body.Length > 200000) body = body.Substring(0, 200000) + Environment.NewLine + Loc.T("wintop.text.cut");
+		etext.Text = body;
+		var stat = Loc.T("wintop.text.stat", r.Elements, r.Lines.Count, nvis, nhid, r.Ms,
+			string.IsNullOrEmpty(r.Framework) ? "-" : r.Framework);
+		if (r.Lines.Count == 0 && r.Error.Length == 0) stat = Loc.T("wintop.text.none");
+		else if (r.Error.Length > 0) stat = $"{stat}  {Loc.T("wintop.text.fail", r.Error)}";
+		if (r.TimedOut) stat = $"{stat}  {Loc.T("wintop.text.timeout")}";
+		lbtextstat.Text = stat;
+		return;
+
+		void section(StringBuilder sb, string title, List<WinTextLine> lines) {
+			if (sb.Length > 0) sb.AppendLine();
+			sb.AppendLine(title);
+			if (lines.Count == 0) {
+				sb.AppendLine(Loc.T("wintop.text.emptysec"));
+				return;
+			}
+			var showrect = cshowrect.IsChecked == true;
+			foreach (var l in lines) {
+				sb.Append('[').Append(l.Kind);
+				if (l.Hidden) sb.Append('/').Append(Loc.T("wintop.text.off"));
+				sb.Append(']');
+				if (showrect) sb.Append(' ').Append(recttext(l.Bounds));
+				var text = (l.Text ?? "").Replace("\r\n", "\n").Replace('\r', '\n');
+				var parts = text.Split('\n');
+				sb.Append(' ').AppendLine(parts[0].TrimEnd());
+				for (var i = 1; i < parts.Length; i++) sb.Append("    ").AppendLine(parts[i].TrimEnd());
+			}
+		}
+	}
+
+	static string recttext(Rect r) =>
+		r.IsEmpty ? "(-)" : $"({r.X:0},{r.Y:0} {r.Width:0}x{r.Height:0})";
+
 	void initmouse() {
 		bcenter.Click += (_, _) => {
 			if (!needhwnd()) return;
@@ -461,10 +591,12 @@ public partial class WinTopWindow : Window {
 		if (!WinTop.IsAlive(h)) {
 			curhwnd = IntPtr.Zero;
 			clearprops();
+			cleartext();
 			frame?.Place(IntPtr.Zero);
 			return;
 		}
 		curhwnd = h;
+		cleartext();
 		var info = WinTop.Describe(h);
 		fillprops(info);
 		if (frame == null) frame = new WinTopFrame();

@@ -39,12 +39,12 @@ sealed class SymEntry : INotifyPropertyChanged {
 		get {
 			if (!pictried) {
 				pictried = true;
-				pic = EmojiAtlas.Get(Img);
+				pic = EmojiFont.Get(Text, 18);
 			}
 			return pic;
 		}
 	}
-	public bool HasPic => Img >= 0 && Pic != null;
+	public bool HasPic => Pic != null;
 
 	public event PropertyChangedEventHandler PropertyChanged;
 
