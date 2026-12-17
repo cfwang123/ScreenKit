@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Windows.Automation;
 using System.Windows.Interop;
 using System.Windows.Threading;
 
@@ -47,7 +48,7 @@ public partial class SymbolWindow : Window {
 	bool hooked;
 
 	List<SymEntry> view = new();
-	List<SymRow> rows = new();
+	SymbolGrid lst;
 	int selindex = -1;
 	char cat = SymbolCatalog.All;
 	int cellcols = 12;
@@ -55,6 +56,14 @@ public partial class SymbolWindow : Window {
 
 	public SymbolWindow() {
 		InitializeComponent();
+		lst = new SymbolGrid { Visibility = Visibility.Visible };
+		AutomationProperties.SetAutomationId(lst, "symbol.list");
+		Grid.SetColumn(lst, 1);
+		Grid.SetRow(lst, 2);
+		lgrid.Children.Insert(0, lst);
+		lst.EntryClicked += it => insert(it);
+		lst.FavChanged += () => paint(keepsel: true);
+		lst.MenuToggled += on => menuopen = on;
 		SourceInitialized += (_, _) => initwin();
 		Closed += (_, _) => {
 			unhook();
@@ -179,34 +188,13 @@ public partial class SymbolWindow : Window {
 		}
 	}
 
-	void oncell(object sender, RoutedEventArgs e) {
-		if (sender is Button b && b.Tag is SymEntry it) insert(it);
-	}
-
-	void oncellmenuopen(object sender, ContextMenuEventArgs e) {
-		if (sender is Button b && b.Tag is SymEntry it && b.ContextMenu?.Items[0] is MenuItem mi)
-			mi.Header = Loc.T(SymbolCatalog.IsFav(it.Text) ? "sym.unfav" : "sym.fav");
-		menuopen = true;
-	}
-
-	void oncellmenuclose(object sender, ContextMenuEventArgs e) {
-		menuopen = false;
-	}
-
-	void onfavclick(object sender, RoutedEventArgs e) {
-		if (sender is not MenuItem mi || mi.Parent is not ContextMenu cm || cm.PlacementTarget is not Button b || b.Tag is not SymEntry it) return;
-		SymbolCatalog.ToggleFav(it.Text);
-		paint(keepsel: true);
-	}
-
 	void paint(bool keepsel) {
 		var keep = keepsel && selindex >= 0 && selindex < view.Count ? view[selindex] : null;
 		var q = esearch.Text ?? "";
 		var searching = q.Trim().Length > 0;
 		view = SymbolCatalog.Filter(q, cat);
-		rows = SymbolCatalog.Rows(view, cellcols, !searching);
-		lst.Tag = cat != SymbolCatalog.Fav;
-		lst.ItemsSource = rows;
+		var rows = SymbolCatalog.Rows(view, cellcols, !searching);
+		lst.SetRows(rows, cellcols, cat != SymbolCatalog.Fav);
 		lbcount.Text = SymbolCatalog.CountText(view.Count, searching);
 		var empty = view.Count == 0;
 		lbnone.Visibility = empty ? Visibility.Visible : Visibility.Collapsed;
@@ -217,14 +205,15 @@ public partial class SymbolWindow : Window {
 		}
 		var idx = keep == null ? 0 : Math.Max(0, view.IndexOf(keep));
 		select(idx);
-		scrollto(view[idx]);
-		if (!keepsel) lst.ScrollIntoView(rows[0]);
+		lst.ScrollToEntry(view[idx]);
+		if (!keepsel) lst.ScrollToTop();
 	}
 
 	void select(int idx) {
 		if (selindex >= 0 && selindex < view.Count) view[selindex].Sel = false;
 		selindex = idx;
 		if (idx >= 0 && idx < view.Count) view[idx].Sel = true;
+		lst.Refresh();
 	}
 
 	void move(int delta) {
@@ -234,17 +223,7 @@ public partial class SymbolWindow : Window {
 		if (next >= view.Count) next = view.Count - 1;
 		if (next == selindex) return;
 		select(next);
-		scrollto(view[next]);
-	}
-
-	void scrollto(SymEntry it) {
-		if (it == null) return;
-		foreach (var row in rows) {
-			if (row.Cells == null || row.Cells.Count == 0) continue;
-			if (!ReferenceEquals(row.Cells[row.Cells.Count - 1], it) && row.Cells.IndexOf(it) < 0) continue;
-			lst.ScrollIntoView(row);
-			return;
-		}
+		lst.ScrollToEntry(view[next]);
 	}
 
 	void insertsel() {
