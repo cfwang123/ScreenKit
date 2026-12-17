@@ -8,6 +8,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 
 ## Versions / 版本索引
 
+- [v1.0.45 (2026-12-17)](#v1045-2026-12-17)
 - [v1.0.44 (2026-12-09)](#v1044-2026-12-09)
 - [v1.0.43 (2026-12-06)](#v1043-2026-12-06)
 - [v1.0.42 (2026-11-25)](#v1042-2026-11-25)
@@ -54,7 +55,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - [v1.0.1 (2026-08-07)](#v101-2026-08-07)
 - [v1.0.0 (2026-08-01)](#v100-2026-08-01)
 
-## unreleased
+## v1.0.45 (2026-12-17)
 
 ### English
 
@@ -3152,7 +3153,6 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 修复 PerMonitorV2 DPI 裁剪问题和副屏 DXGI 黑屏/拉伸问题。
 - OCR 忙碌状态不再阻止应用新截取的图片。
 - 修复屏幕录制 WASAPI 静音填充导致的音画不同步。
-
 
 
 
