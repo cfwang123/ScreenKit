@@ -55,6 +55,20 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - [v1.0.1 (2026-08-07)](#v101-2026-08-07)
 - [v1.0.0 (2026-08-01)](#v100-2026-08-01)
 
+## unreleased
+
+### English
+
+#### Changed
+
+- Symbol panel no longer closes on outside click or Esc, nor steals keystrokes; only the hotkey, close button or Alt+F4 closes it, and only the search box takes search input
+
+### 中文
+
+#### 变更
+
+- 符号面板不再点外部或 Esc 自动关闭，也不再抢输入；仅快捷键、关闭按钮或 Alt+F4 关闭，点搜索框才输入搜索词
+
 ## v1.0.45 (2026-12-17)
 
 ### English
