@@ -161,7 +161,7 @@ static class AutoKey {
 	[DllImport("user32.dll")]
 	static extern uint MapVirtualKey(uint code, uint mapType);
 
-	[DllImport("user32.dll")]
+	[DllImport("user32.dll", CharSet = CharSet.Unicode)]
 	static extern IntPtr SendMessageTimeout(IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam,
 		uint flags, uint timeout, out IntPtr result);
 

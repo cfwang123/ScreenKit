@@ -70,6 +70,10 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Symbol panel no longer closes on outside click or Esc, nor steals keystrokes; only the hotkey, close button or Alt+F4 closes it, and only the search box takes search input
 - Symbol panel: Japanese kana are now grouped by type (plain, small, voiced, semi-voiced) instead of interleaved by code point
 
+#### Fixed
+
+- Symbol panel: fix clicking a symbol not inserting in WezTerm; symbols are now delivered as window messages
+
 ### 中文
 
 #### 新增
@@ -82,6 +86,10 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 
 - 符号面板不再点外部或 Esc 自动关闭，也不再抢输入；仅快捷键、关闭按钮或 Alt+F4 关闭，点搜索框才输入搜索词
 - 符号输入面板：日文假名改为按类型连续排列（清音、小假名、浊音、半浊音），不再按码位把小假名和浊音插在清音中间
+
+#### 修复
+
+- 符号输入面板：修复在 WezTerm 下点击符号无法输入，符号改为窗口消息送入
 
 ## v1.0.45 (2026-12-17)
 

@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using System.Text;
 using Forms = System.Windows.Forms;
 
 namespace ScreenKit;
@@ -10,6 +11,11 @@ static class TextInjector {
 	const int INPUT_KEYBOARD = 1;
 	const uint KEYEVENTF_KEYUP = 0x0002;
 	const uint KEYEVENTF_UNICODE = 0x0004;
+	const uint WM_KEYDOWN = 0x0100;
+	const uint WM_KEYUP = 0x0101;
+	const uint WM_CHAR = 0x0102;
+	const uint SMTO_ABORTIFHUNG = 0x0002;
+	const ushort VK_RETURN = 0x0D;
 
 	// x64 上 INPUT 必须按官方布局（type + 对齐 + 与 MOUSEINPUT 同大的 union）
 	[StructLayout(LayoutKind.Sequential)]
@@ -59,6 +65,16 @@ static class TextInjector {
 
 	[DllImport("user32.dll")]
 	static extern uint GetClipboardSequenceNumber();
+
+	[DllImport("user32.dll", CharSet = CharSet.Unicode)]
+	static extern int GetClassName(IntPtr hwnd, StringBuilder name, int count);
+
+	[DllImport("user32.dll", CharSet = CharSet.Unicode)]
+	static extern IntPtr SendMessageTimeout(IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam,
+		uint flags, uint timeout, out IntPtr result);
+
+	[DllImport("user32.dll")]
+	static extern uint MapVirtualKey(uint code, uint mapType);
 
 	static readonly int InputSize = Marshal.SizeOf(typeof(INPUT));
 
@@ -127,9 +143,47 @@ static class TextInjector {
 		if (string.IsNullOrEmpty(text)) return true;
 		text = text.Replace("\r\n", "\n").Replace('\r', '\n');
 
+		var fg = GetForegroundWindow();
+		if (iswezterm(fg) && tryWezText(fg, text)) return true;
 		if (trySendInput(text)) return true;
 		return tryPasteClipboard(text);
 	}
+
+	static bool iswezterm(IntPtr hwnd) {
+		if (hwnd == IntPtr.Zero) return false;
+		var name = new StringBuilder(64);
+		if (GetClassName(hwnd, name, name.Capacity) <= 0) return false;
+		return name.ToString() == "org.wezfurlong.wezterm";
+	}
+
+	// WezTerm 会丢掉 SendInput 送进去的按键，改把 WM_CHAR/WM_KEYDOWN 直接送到它的窗口
+	static bool tryWezText(IntPtr hwnd, string text) {
+		try {
+			foreach (var ch in text) {
+				if (ch == '\n') {
+					if (!wezkey(hwnd, VK_RETURN, false)) return false;
+					if (!wezkey(hwnd, VK_RETURN, true)) return false;
+				}
+				else if (!wezmsg(hwnd, WM_CHAR, (IntPtr)(ushort)ch, (IntPtr)1)) return false;
+			}
+			return true;
+		}
+		catch (Exception ex) {
+			try { CaptureLog.Info("TextInjector.WezText ex: " + ex.Message); } catch { }
+			return false;
+		}
+	}
+
+	static bool wezkey(IntPtr hwnd, ushort vk, bool up) {
+		var scan = MapVirtualKey(vk, 4);
+		var lp = 1u | ((scan & 0xFFu) << 16);
+		if ((scan & 0xFF00u) != 0) lp |= 1u << 24;
+		if (up) lp |= (1u << 30) | (1u << 31);
+		return wezmsg(hwnd, up ? WM_KEYUP : WM_KEYDOWN, (IntPtr)vk, (IntPtr)lp);
+	}
+
+	static bool wezmsg(IntPtr hwnd, uint msg, IntPtr wp, IntPtr lp) =>
+		SendMessageTimeout(hwnd, msg, wp, lp, SMTO_ABORTIFHUNG, 80, out _) != IntPtr.Zero;
 
 	/// <summary>
 	/// 删除焦点处光标左侧 <paramref name="count"/> 个字符（Backspace）。
