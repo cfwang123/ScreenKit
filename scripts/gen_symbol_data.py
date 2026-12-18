@@ -194,30 +194,62 @@ UNIT_CPS = (
 FRAC_CPS = {0x00BC, 0x00BD, 0x00BE} | set(range(0x2150, 0x2160))
 CUR_CPS = set(range(0x20A0, 0x20D0)) | {0x0024, 0x00A2, 0x00A3, 0x00A4, 0x00A5}
 SHAPE_WORDS = ("SQUARE", "DIAMOND", "LOZENGE", "ELLIPSE", "HEXAGON", "PENTAGON",
-               "CIRCLE", "STAR", "OVAL", "CUSP", "TRIANGLE", "OCTAGON", "PENTAGON")
+               "CIRCLE", "STAR", "OVAL", "CUSP", "TRIANGLE", "OCTAGON")
+STAR_WORDS = ("STAR", "ASTERISK", "SPARKLE", "FLORETTE")
+WEATHER_WORDS = ("SUN", "CLOUD", "RAIN", "SNOW", "UMBRELLA", "LIGHTNING", "THUNDER",
+                 "FOG", "WIND", "CYCLONE", "TORNADO", "RAINBOW", "MOON", "COMET")
 MATH_RANGES = ((0x2200, 0x22FF), (0x27C0, 0x27EF), (0x2980, 0x29FF), (0x2A00, 0x2AFF))
 SHAPE_RANGES = ((0x2580, 0x259F), (0x25A0, 0x25FF), (0x1F780, 0x1F7FF))
 PLAY_RANGES = ((0x1F000, 0x1F02F), (0x1F0A0, 0x1F0FF))
+CAT_GROUPS = {
+    "A": ("星形装饰", "Stars & Sparkles"),
+    "w": ("天空和天气", "Sky & Weather"),
+    "Z": ("星座", "Zodiac"),
+}
+
+
+def name_has(name, stems):
+    for tok in re.split(r"[^A-Z]+", name):
+        if not tok:
+            continue
+        for s in stems:
+            if tok.startswith(s):
+                return True
+    return False
 
 
 def reclass(cp, ch, cat):
     """返回 (新 cat, group_zh, group_en)；不改则返回 None。只动符号(y)/数字(n)。"""
     if cat not in ("y", "n"):
         return None
+    name = unicodedata.name(ch, "")
     if cat == "n":
         if cp in FRAC_CPS:
             return "q", None, None
-        if 0x2460 <= cp <= 0x24FF or 0x1F100 <= cp <= 0x1F1FF:
+        if 0x2070 <= cp <= 0x209F or cp in (0x00B2, 0x00B3, 0x00B9):
+            return "i", "上下标", "Super/Subscripts"
+        if 0x2460 <= cp <= 0x24FF or 0x1F100 <= cp <= 0x1F1E5:
             if unicodedata.category(ch) == "No":
                 return "o", None, None
+            return "l", None, None
         return None
-    name = unicodedata.name(ch, "")
-    if any(a <= cp <= b for a, b in PLAY_RANGES):
+    if any(a <= cp <= b for a, b in PLAY_RANGES) or 0x1FA00 <= cp <= 0x1FA6F:
         return "j", None, None
     if cp in UNIT_CPS:
         return "u", "计量单位", "Units"
     if cp in CUR_CPS:
         return "c", "货币符号", "Currency Symbols"
+    if 0x4DC0 <= cp <= 0x4DFF or 0x2630 <= cp <= 0x2637:
+        return "b", "卦象", "Hexagrams"
+    if (0x2600 <= cp <= 0x27BF or 0x2B00 <= cp <= 0x2BFF) and name_has(name, STAR_WORDS):
+        return "A", "星形装饰", "Stars & Sparkles"
+    if 0x2600 <= cp <= 0x27BF and "LILITH" not in name and name_has(name, WEATHER_WORDS):
+        return "w", "天空和天气", "Sky & Weather"
+    if (0x2460 <= cp <= 0x24FF or 0x1F100 <= cp <= 0x1F1E5
+            or 0x3200 <= cp <= 0x32FF or 0x1F200 <= cp <= 0x1F2FF):
+        if unicodedata.category(ch) == "No":
+            return "o", None, None
+        return "l", None, None
     if any(a <= cp <= b for a, b in SHAPE_RANGES):
         return "s", None, None
     if 0x2B00 <= cp <= 0x2BFF and any(w in name for w in SHAPE_WORDS):
@@ -234,11 +266,20 @@ def reclass(cp, ch, cat):
 
 
 def apply_reclass(entries):
+    # 给表情行固定 img 序号，复制到新分类时沿用同一个图标
+    imgi = 0
+    for e in entries:
+        if e[1] == "e":
+            e.append(imgi)
+            imgi += 1
+    covered = set()
     for e in entries:
         text = e[0]
         if not text:
             continue
         cp = ord(text[0])
+        if e[1] not in ("y", "n"):
+            continue
         got = reclass(cp, text[0], e[1])
         if got is None:
             continue
@@ -246,6 +287,37 @@ def apply_reclass(entries):
         if got[1]:
             e[2] = got[1]
             e[3] = got[2]
+        covered.add((e[1], cp))
+    # 表情里属于天气/星座/星形/带圈文字的，复制一份进对应的新分类（原表情行保留）
+    copies = []
+    for e in entries:
+        if e[1] != "e" or not e[0]:
+            continue
+        text = e[0]
+        cp = ord(text[0])
+        name = unicodedata.name(text[0], "")
+        grp = e[2] or ""
+        targets = []
+        if grp == "旅行和地点 · 天空和天气":
+            targets.append("w")
+        elif grp == "符号 · 星座":
+            targets.append("Z")
+        elif grp == "符号 · 字母数字":
+            targets.append("l")
+        if name_has(name, STAR_WORDS) and not grp.startswith("笑脸和情感"):
+            targets.append("A")
+        for t in targets:
+            if (t, cp) in covered:
+                continue
+            covered.add((t, cp))
+            r = list(e)
+            r[1] = t
+            if t in CAT_GROUPS:
+                r[2], r[3] = CAT_GROUPS[t]
+            elif t == "l":
+                r[2], r[3] = "带圈字母数字", "Enclosed Alphanumerics"
+            copies.append(r)
+    entries.extend(copies)
 
 
 def block_of(cp):

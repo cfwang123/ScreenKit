@@ -111,9 +111,15 @@ public partial class SymbolWindow : Window {
 		cbcatcur.Content = Loc.T("sym.currency");
 		cbcatfrac.Content = Loc.T("sym.fraction");
 		cbcatcircle.Content = Loc.T("sym.circled");
+		cbcatsupsub.Content = Loc.T("sym.supsub");
+		cbcatenclosed.Content = Loc.T("sym.enclosed");
 		cbcatmath.Content = Loc.T("sym.math");
 		cbcatarrow.Content = Loc.T("sym.arrow");
 		cbcatshape.Content = Loc.T("sym.shape");
+		cbcatstar.Content = Loc.T("sym.star");
+		cbcatweather.Content = Loc.T("sym.weather");
+		cbcatzodiac.Content = Loc.T("sym.zodiac");
+		cbcatbagua.Content = Loc.T("sym.bagua");
 		cbcatbox.Content = Loc.T("sym.box");
 		cbcattech.Content = Loc.T("sym.tech");
 		cbcatplay.Content = Loc.T("sym.play");

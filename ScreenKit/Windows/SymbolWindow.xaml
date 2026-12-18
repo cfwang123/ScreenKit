@@ -94,17 +94,29 @@
 				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.fraction"/>
 				<RadioButton x:Name="cbcatcircle" GroupName="symcat" Tag="o" Content="带圈数字"
 				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.circled"/>
+				<RadioButton x:Name="cbcatsupsub" GroupName="symcat" Tag="i" Content="上下标"
+				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.supsub"/>
+				<RadioButton x:Name="cbcatenclosed" GroupName="symcat" Tag="l" Content="带圈文字"
+				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.enclosed"/>
 				<RadioButton x:Name="cbcatmath" GroupName="symcat" Tag="m" Content="数学"
 				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.math"/>
 				<RadioButton x:Name="cbcatarrow" GroupName="symcat" Tag="h" Content="箭头"
 				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.arrow"/>
 				<RadioButton x:Name="cbcatshape" GroupName="symcat" Tag="s" Content="形状"
 				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.shape"/>
+				<RadioButton x:Name="cbcatstar" GroupName="symcat" Tag="A" Content="星形装饰"
+				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.star"/>
+				<RadioButton x:Name="cbcatweather" GroupName="symcat" Tag="w" Content="天气"
+				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.weather"/>
+				<RadioButton x:Name="cbcatzodiac" GroupName="symcat" Tag="Z" Content="星座"
+				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.zodiac"/>
+				<RadioButton x:Name="cbcatbagua" GroupName="symcat" Tag="b" Content="卦象"
+				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.bagua"/>
 				<RadioButton x:Name="cbcatbox" GroupName="symcat" Tag="d" Content="制表符"
 				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.box"/>
 				<RadioButton x:Name="cbcattech" GroupName="symcat" Tag="x" Content="技术符号"
 				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.tech"/>
-				<RadioButton x:Name="cbcatplay" GroupName="symcat" Tag="j" Content="扑克麻将"
+				<RadioButton x:Name="cbcatplay" GroupName="symcat" Tag="j" Content="棋牌"
 				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.play"/>
 			</StackPanel>
 			</ScrollViewer>
