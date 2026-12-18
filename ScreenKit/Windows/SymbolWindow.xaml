@@ -44,7 +44,7 @@
 
 	<Grid Margin="6,5,6,5">
 		<Grid.ColumnDefinitions>
-			<ColumnDefinition Width="74"/>
+			<ColumnDefinition Width="90"/>
 			<ColumnDefinition Width="*"/>
 		</Grid.ColumnDefinitions>
 		<Grid.RowDefinitions>
@@ -56,6 +56,9 @@
 
 		<Border Grid.Column="0" Grid.RowSpan="4" BorderBrush="{StaticResource BorderSoft}"
 		        BorderThickness="0,0,1,0" Margin="0,0,6,0" Padding="0,0,3,0">
+			<ScrollViewer x:Name="catscroll" VerticalScrollBarVisibility="Auto"
+			              HorizontalScrollBarVisibility="Disabled" Focusable="False"
+			              PanningMode="VerticalOnly">
 			<StackPanel>
 				<RadioButton x:Name="cbcatsfav" GroupName="symcat" Tag="f" Content="收藏"
 				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.fav"/>
@@ -84,6 +87,7 @@
 				<RadioButton x:Name="cbcatzhuyin" GroupName="symcat" Tag="z" Content="注音符号"
 				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.zhuyin"/>
 			</StackPanel>
+			</ScrollViewer>
 		</Border>
 
 		<Border Grid.Column="1" Grid.Row="0" Background="{StaticResource BgPanel}" BorderBrush="{StaticResource BorderSoft}"

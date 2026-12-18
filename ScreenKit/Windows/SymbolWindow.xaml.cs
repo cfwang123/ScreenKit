@@ -73,6 +73,7 @@ public partial class SymbolWindow : Window {
 		cbcatall.IsChecked = true;
 		esearch.Text = "";
 		applylang();
+		catscroll.ScrollToTop();
 		cellcols = calcCols();
 		paint(keepsel: false);
 		position();
