@@ -100,6 +100,7 @@ public partial class SymbolWindow : Window {
 		cbcatnumber.Content = Loc.T("sym.number");
 		cbcatpunct.Content = Loc.T("sym.punct");
 		cbcatpinyin.Content = Loc.T("sym.pinyin");
+		cbcatgreek.Content = Loc.T("sym.greek");
 		cbcatviet.Content = Loc.T("sym.viet");
 		cbcatthai.Content = Loc.T("sym.thai");
 		cbcatrus.Content = Loc.T("sym.rus");

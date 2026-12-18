@@ -333,6 +333,17 @@ def addlang(entries, seen):
     ):
         add_lang(entries, seen, ch, "a", "拼音", "Pinyin", zh, en, "pinyin 拼音 声调 隔音")
 
+    # 希腊字母：大写、小写与常见带重音/分音符变体
+    greek = (
+        "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ"
+        "αβγδεζηθικλμνξοπρστυφχψω"
+        "ςΆάΈέΉήΊίΌόΎύΏώΪΫϊϋΐΰ"
+    )
+    for ch in greek:
+        add_lang(entries, seen, ch, "g", "希腊字母", "Greek",
+                 f"希腊字母 {ch}", f"greek {unicodedata.name(ch, '').lower()}",
+                 "greek greek alphabet 希腊 希腊字母 字母")
+
     # 越南语：拉丁字母加声调（不含 ASCII 本字）
     vn_vowels = ["a", "ă", "â", "e", "ê", "i", "o", "ô", "ơ", "u", "ư", "y"]
     vn_tones = [("", "平声", "level"), ("\u0300", "玄声", "grave"), ("\u0301", "锐声", "acute"),
@@ -368,9 +379,25 @@ def addlang(entries, seen):
                      f"俄语字母 {x}", f"russian {unicodedata.name(x, '').lower()}",
                      "russian russia cyrillic 俄语 西里尔")
 
-    # 日文假名：平假名、片假名、长音和重复记号
-    for cp in list(range(0x3041, 0x3097)) + [0x309D, 0x309E, 0x309F] + list(range(0x30A1, 0x3100)):
-        ch = chr(cp)
+    # 日文假名：同类连续排（清音、小假名、浊音、半浊音），避免按码位把小假名/浊音插在清音中间
+    kasmall = set("ぁぃぅぇぉっゃゅょゎゕゖァィゥェォッャュョヮヵヶ")
+    kavoice = set("がぎぐげござじずぜぞだぢづでどばびぶべぼゔゞガギグゲゴザジズゼゾダヂヅデドバビブベボヴヷヸヹヺヾ")
+    kasemi = set("ぱぴぷぺぽパピプペポ")
+    kasym = set("・ーヽゝゟヿ")
+
+    def kagrp(ch):
+        if ch in kasemi:
+            return 3
+        if ch in kavoice:
+            return 2
+        if ch in kasmall or "SMALL" in unicodedata.name(ch, ""):
+            return 1
+        if ch in kasym:
+            return 4
+        return 0
+
+    kacps = list(range(0x3041, 0x3097)) + [0x309D, 0x309E, 0x309F] + list(range(0x30A1, 0x3100))
+    for ch in sorted((chr(cp) for cp in kacps), key=lambda c: (kagrp(c), ord(c))):
         if not valid(ch):
             continue
         add_lang(entries, seen, ch, "k", "日文假名", "Japanese Kana",

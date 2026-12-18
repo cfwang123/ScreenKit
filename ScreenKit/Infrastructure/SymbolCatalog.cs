@@ -107,6 +107,7 @@ static class SymbolCatalog {
 	public const char Number = 'n';
 	public const char Punct = 'p';
 	public const char Pinyin = 'a';
+	public const char Greek = 'g';
 	public const char Viet = 'v';
 	public const char Thai = 't';
 	public const char Rus = 'r';
@@ -190,6 +191,7 @@ static class SymbolCatalog {
 		Number => Loc.T("sym.number"),
 		Punct => Loc.T("sym.punct"),
 		Pinyin => Loc.T("sym.pinyin"),
+		Greek => Loc.T("sym.greek"),
 		Viet => Loc.T("sym.viet"),
 		Thai => Loc.T("sym.thai"),
 		Rus => Loc.T("sym.rus"),

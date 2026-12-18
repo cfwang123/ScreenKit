@@ -71,6 +71,8 @@
 				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.punct"/>
 				<RadioButton x:Name="cbcatpinyin" GroupName="symcat" Tag="a" Content="拼音"
 				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.pinyin"/>
+				<RadioButton x:Name="cbcatgreek" GroupName="symcat" Tag="g" Content="希腊字母"
+				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.greek"/>
 				<RadioButton x:Name="cbcatviet" GroupName="symcat" Tag="v" Content="越南语"
 				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.viet"/>
 				<RadioButton x:Name="cbcatthai" GroupName="symcat" Tag="t" Content="泰语"
