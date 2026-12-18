@@ -64,6 +64,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Symbol panel: added a Greek alphabet category after Pinyin, with uppercase, lowercase and accented letters
 - Symbol panel: add categories for units, currency, fractions, circled numbers, math, arrows, shapes, box drawing, technical symbols, and playing cards/mahjong
 - Symbol panel: merge chess into the cards category as Games; add categories for super/subscripts, enclosed text, hexagrams, zodiac, weather, and stars
+- Symbol panel: add a Phonetics category with IPA symbols (vowels, consonants, modifiers) plus English phonetics in British DJ (48) and American KK (41) sets
 
 #### Changed
 
@@ -81,6 +82,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 符号输入面板：拼音之后新增希腊字母分类，收录大小写及常见带重音变体
 - 符号输入面板：新增单位、货币、分数、带圈数字、数学、箭头、形状、制表符、技术符号、扑克麻将分类
 - 符号输入面板：棋类并入扑克麻将成为棋牌分类，新增上下标、带圈文字、卦象、星座、天气、星形装饰分类
+- 符号输入面板：新增音标符号分类，收录 IPA 国际音标与修饰字母，以及英式 DJ（48 个）和美式 KK（41 个）英语音标
 
 #### 变更
 

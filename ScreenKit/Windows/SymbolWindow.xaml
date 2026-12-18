@@ -86,6 +86,8 @@
 				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.kana"/>
 				<RadioButton x:Name="cbcatzhuyin" GroupName="symcat" Tag="z" Content="注音符号"
 				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.zhuyin"/>
+				<RadioButton x:Name="cbcatphonetic" GroupName="symcat" Tag="I" Content="音标符号"
+				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.phonetic"/>
 				<RadioButton x:Name="cbcatunit" GroupName="symcat" Tag="u" Content="单位"
 				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.unit"/>
 				<RadioButton x:Name="cbcatcur" GroupName="symcat" Tag="c" Content="货币"

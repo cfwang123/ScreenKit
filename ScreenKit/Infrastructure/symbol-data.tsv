@@ -6960,6 +6960,271 @@ _	p	ASCII 符号	Basic Latin	下划线	LOW LINE		5168	-1
 🯷	y	遗留计算符号	Symbols for Legacy Computing		SEGMENTED DIGIT SEVEN		6959	-1
 🯸	y	遗留计算符号	Symbols for Legacy Computing		SEGMENTED DIGIT EIGHT		6960	-1
 🯹	y	遗留计算符号	Symbols for Legacy Computing		SEGMENTED DIGIT NINE		6961	-1
+ɐ	I	IPA 音标	IPA Symbols	次开央元音 ɐ	latin small letter turned a	ipa 国际音标 音标 元音	6962	-1
+ɑ	I	IPA 音标	IPA Symbols	开后不圆唇元音 ɑ	latin small letter alpha	ipa 国际音标 音标 元音	6963	-1
+ɒ	I	IPA 音标	IPA Symbols	开后圆唇元音 ɒ	latin small letter turned alpha	ipa 国际音标 音标 元音	6964	-1
+ɓ	I	IPA 音标	IPA Symbols	浊双唇内爆音 ɓ	latin small letter b with hook	ipa 国际音标 音标 辅音	6965	-1
+ɔ	I	IPA 音标	IPA Symbols	半开后圆唇元音 ɔ	latin small letter open o	ipa 国际音标 音标 元音	6966	-1
+ɕ	I	IPA 音标	IPA Symbols	清龈腭擦音 ɕ	latin small letter c with curl	ipa 国际音标 音标 辅音	6967	-1
+ɖ	I	IPA 音标	IPA Symbols	浊卷舌塞音 ɖ	latin small letter d with tail	ipa 国际音标 音标 辅音	6968	-1
+ɗ	I	IPA 音标	IPA Symbols	浊齿龈内爆音 ɗ	latin small letter d with hook	ipa 国际音标 音标 辅音	6969	-1
+ɘ	I	IPA 音标	IPA Symbols	半闭央不圆唇元音 ɘ	latin small letter reversed e	ipa 国际音标 音标 元音	6970	-1
+ə	I	IPA 音标	IPA Symbols	中央元音（schwa） ə	latin small letter schwa	ipa 国际音标 音标 元音	6971	-1
+ɚ	I	IPA 音标	IPA Symbols	卷舌中央元音 ɚ	latin small letter schwa with hook	ipa 国际音标 音标 元音	6972	-1
+ɛ	I	IPA 音标	IPA Symbols	半开前不圆唇元音 ɛ	latin small letter open e	ipa 国际音标 音标 元音	6973	-1
+ɜ	I	IPA 音标	IPA Symbols	半开央不圆唇元音 ɜ	latin small letter reversed open e	ipa 国际音标 音标 元音	6974	-1
+ɝ	I	IPA 音标	IPA Symbols	卷舌半开央元音 ɝ	latin small letter reversed open e with hook	ipa 国际音标 音标 元音	6975	-1
+ɞ	I	IPA 音标	IPA Symbols	半开央圆唇元音 ɞ	latin small letter closed reversed open e	ipa 国际音标 音标 元音	6976	-1
+ɟ	I	IPA 音标	IPA Symbols	浊硬腭塞音 ɟ	latin small letter dotless j with stroke	ipa 国际音标 音标 辅音	6977	-1
+ɠ	I	IPA 音标	IPA Symbols	浊软腭内爆音 ɠ	latin small letter g with hook	ipa 国际音标 音标 辅音	6978	-1
+ɡ	I	IPA 音标	IPA Symbols	浊软腭塞音 ɡ	latin small letter script g	ipa 国际音标 音标 辅音	6979	-1
+ɢ	I	IPA 音标	IPA Symbols	浊小舌塞音 ɢ	latin letter small capital g	ipa 国际音标 音标 辅音	6980	-1
+ɣ	I	IPA 音标	IPA Symbols	浊软腭擦音 ɣ	latin small letter gamma	ipa 国际音标 音标 辅音	6981	-1
+ɤ	I	IPA 音标	IPA Symbols	半闭后不圆唇元音 ɤ	latin small letter rams horn	ipa 国际音标 音标 元音	6982	-1
+ɥ	I	IPA 音标	IPA Symbols	浊硬腭近音（半元音） ɥ	latin small letter turned h	ipa 国际音标 音标 辅音	6983	-1
+ɦ	I	IPA 音标	IPA Symbols	浊声门擦音 ɦ	latin small letter h with hook	ipa 国际音标 音标 辅音	6984	-1
+ɧ	I	IPA 音标	IPA Symbols	清硬腭-软腭擦音 ɧ	latin small letter heng with hook	ipa 国际音标 音标 辅音	6985	-1
+ɨ	I	IPA 音标	IPA Symbols	闭央不圆唇元音 ɨ	latin small letter i with stroke	ipa 国际音标 音标 元音	6986	-1
+ɩ	I	IPA 音标	IPA Symbols	次闭前不圆唇元音 ɩ	latin small letter iota	ipa 国际音标 音标 元音	6987	-1
+ɪ	I	IPA 音标	IPA Symbols	次闭次前不圆唇元音 ɪ	latin letter small capital i	ipa 国际音标 音标 元音	6988	-1
+ɫ	I	IPA 音标	IPA Symbols	软腭化齿龈边音 ɫ	latin small letter l with middle tilde	ipa 国际音标 音标 辅音	6989	-1
+ɬ	I	IPA 音标	IPA Symbols	清齿龈边擦音 ɬ	latin small letter l with belt	ipa 国际音标 音标 辅音	6990	-1
+ɭ	I	IPA 音标	IPA Symbols	卷舌边近音 ɭ	latin small letter l with retroflex hook	ipa 国际音标 音标 辅音	6991	-1
+ɮ	I	IPA 音标	IPA Symbols	浊齿龈边擦音 ɮ	latin small letter lezh	ipa 国际音标 音标 辅音	6992	-1
+ɯ	I	IPA 音标	IPA Symbols	闭后不圆唇元音 ɯ	latin small letter turned m	ipa 国际音标 音标 元音	6993	-1
+ɰ	I	IPA 音标	IPA Symbols	浊软腭近音 ɰ	latin small letter turned m with long leg	ipa 国际音标 音标 辅音	6994	-1
+ɱ	I	IPA 音标	IPA Symbols	唇齿鼻音 ɱ	latin small letter m with hook	ipa 国际音标 音标 辅音	6995	-1
+ɲ	I	IPA 音标	IPA Symbols	硬腭鼻音 ɲ	latin small letter n with left hook	ipa 国际音标 音标 辅音	6996	-1
+ɳ	I	IPA 音标	IPA Symbols	卷舌鼻音 ɳ	latin small letter n with retroflex hook	ipa 国际音标 音标 辅音	6997	-1
+ɴ	I	IPA 音标	IPA Symbols	小舌鼻音 ɴ	latin letter small capital n	ipa 国际音标 音标 辅音	6998	-1
+ɵ	I	IPA 音标	IPA Symbols	半闭央圆唇元音 ɵ	latin small letter barred o	ipa 国际音标 音标 元音	6999	-1
+ɶ	I	IPA 音标	IPA Symbols	开前圆唇元音 ɶ	latin letter small capital oe	ipa 国际音标 音标 元音	7000	-1
+ɷ	I	IPA 音标	IPA Symbols	闭后圆唇元音（旧） ɷ	latin small letter closed omega	ipa 国际音标 音标 元音	7001	-1
+ɸ	I	IPA 音标	IPA Symbols	清双唇擦音 ɸ	latin small letter phi	ipa 国际音标 音标 辅音	7002	-1
+ɹ	I	IPA 音标	IPA Symbols	齿龈近音 ɹ	latin small letter turned r	ipa 国际音标 音标 辅音	7003	-1
+ɺ	I	IPA 音标	IPA Symbols	齿龈边闪音 ɺ	latin small letter turned r with long leg	ipa 国际音标 音标 辅音	7004	-1
+ɻ	I	IPA 音标	IPA Symbols	卷舌近音 ɻ	latin small letter turned r with hook	ipa 国际音标 音标 辅音	7005	-1
+ɼ	I	IPA 音标	IPA Symbols	长齿龈闪音（旧） ɼ	latin small letter r with long leg	ipa 国际音标 音标 辅音	7006	-1
+ɽ	I	IPA 音标	IPA Symbols	卷舌闪音 ɽ	latin small letter r with tail	ipa 国际音标 音标 辅音	7007	-1
+ɾ	I	IPA 音标	IPA Symbols	齿龈闪音 ɾ	latin small letter r with fishhook	ipa 国际音标 音标 辅音	7008	-1
+ɿ	I	IPA 音标	IPA Symbols	音节化浊齿龈擦音（旧） ɿ	latin small letter reversed r with fishhook	ipa 国际音标 音标 辅音	7009	-1
+ʀ	I	IPA 音标	IPA Symbols	浊小舌颤音 ʀ	latin letter small capital r	ipa 国际音标 音标 辅音	7010	-1
+ʁ	I	IPA 音标	IPA Symbols	浊小舌擦音 ʁ	latin letter small capital inverted r	ipa 国际音标 音标 辅音	7011	-1
+ʂ	I	IPA 音标	IPA Symbols	清卷舌擦音 ʂ	latin small letter s with hook	ipa 国际音标 音标 辅音	7012	-1
+ʃ	I	IPA 音标	IPA Symbols	清龈后擦音 ʃ	latin small letter esh	ipa 国际音标 音标 辅音	7013	-1
+ʄ	I	IPA 音标	IPA Symbols	浊硬腭内爆音 ʄ	latin small letter dotless j with stroke and hook	ipa 国际音标 音标 辅音	7014	-1
+ʅ	I	IPA 音标	IPA Symbols	音节化卷舌元音（旧） ʅ	latin small letter squat reversed esh	ipa 国际音标 音标 辅音	7015	-1
+ʆ	I	IPA 音标	IPA Symbols	浊龈腭颤音（旧） ʆ	latin small letter esh with curl	ipa 国际音标 音标 辅音	7016	-1
+ʇ	I	IPA 音标	IPA Symbols	清齿内爆音（旧） ʇ	latin small letter turned t	ipa 国际音标 音标 辅音	7017	-1
+ʈ	I	IPA 音标	IPA Symbols	清卷舌塞音 ʈ	latin small letter t with retroflex hook	ipa 国际音标 音标 辅音	7018	-1
+ʉ	I	IPA 音标	IPA Symbols	闭央圆唇元音 ʉ	latin small letter u bar	ipa 国际音标 音标 元音	7019	-1
+ʊ	I	IPA 音标	IPA Symbols	次闭次后圆唇元音 ʊ	latin small letter upsilon	ipa 国际音标 音标 元音	7020	-1
+ʋ	I	IPA 音标	IPA Symbols	唇齿近音 ʋ	latin small letter v with hook	ipa 国际音标 音标 辅音	7021	-1
+ʌ	I	IPA 音标	IPA Symbols	半开后不圆唇元音 ʌ	latin small letter turned v	ipa 国际音标 音标 元音	7022	-1
+ʍ	I	IPA 音标	IPA Symbols	清双唇软腭擦音 ʍ	latin small letter turned w	ipa 国际音标 音标 辅音	7023	-1
+ʎ	I	IPA 音标	IPA Symbols	硬腭边近音 ʎ	latin small letter turned y	ipa 国际音标 音标 辅音	7024	-1
+ʏ	I	IPA 音标	IPA Symbols	次闭前圆唇元音 ʏ	latin letter small capital y	ipa 国际音标 音标 元音	7025	-1
+ʐ	I	IPA 音标	IPA Symbols	浊卷舌擦音 ʐ	latin small letter z with retroflex hook	ipa 国际音标 音标 辅音	7026	-1
+ʑ	I	IPA 音标	IPA Symbols	浊龈腭擦音 ʑ	latin small letter z with curl	ipa 国际音标 音标 辅音	7027	-1
+ʒ	I	IPA 音标	IPA Symbols	浊龈后擦音 ʒ	latin small letter ezh	ipa 国际音标 音标 辅音	7028	-1
+ʓ	I	IPA 音标	IPA Symbols	浊龈腭擦音（旧） ʓ	latin small letter ezh with curl	ipa 国际音标 音标 辅音	7029	-1
+ʔ	I	IPA 音标	IPA Symbols	声门塞音 ʔ	latin letter glottal stop	ipa 国际音标 音标 辅音	7030	-1
+ʕ	I	IPA 音标	IPA Symbols	浊咽擦音 ʕ	latin letter pharyngeal voiced fricative	ipa 国际音标 音标 辅音	7031	-1
+ʖ	I	IPA 音标	IPA Symbols	会厌塞音 ʖ	latin letter inverted glottal stop	ipa 国际音标 音标 辅音	7032	-1
+ʗ	I	IPA 音标	IPA Symbols	齿龈搭嘴音 ʗ	latin letter stretched c	ipa 国际音标 音标 辅音	7033	-1
+ʘ	I	IPA 音标	IPA Symbols	双唇搭嘴音 ʘ	latin letter bilabial click	ipa 国际音标 音标 辅音	7034	-1
+ʙ	I	IPA 音标	IPA Symbols	双唇颤音 ʙ	latin letter small capital b	ipa 国际音标 音标 辅音	7035	-1
+ʚ	I	IPA 音标	IPA Symbols	闭开前圆唇元音（旧） ʚ	latin small letter closed open e	ipa 国际音标 音标 元音	7036	-1
+ʛ	I	IPA 音标	IPA Symbols	浊小舌内爆音 ʛ	latin letter small capital g with hook	ipa 国际音标 音标 辅音	7037	-1
+ʜ	I	IPA 音标	IPA Symbols	清会厌擦音 ʜ	latin letter small capital h	ipa 国际音标 音标 辅音	7038	-1
+ʝ	I	IPA 音标	IPA Symbols	浊硬腭擦音 ʝ	latin small letter j with crossed-tail	ipa 国际音标 音标 辅音	7039	-1
+ʞ	I	IPA 音标	IPA Symbols	软腭搭嘴音（旧） ʞ	latin small letter turned k	ipa 国际音标 音标 辅音	7040	-1
+ʟ	I	IPA 音标	IPA Symbols	软腭边近音 ʟ	latin letter small capital l	ipa 国际音标 音标 辅音	7041	-1
+ʠ	I	IPA 音标	IPA Symbols	清会厌内爆音（旧） ʠ	latin small letter q with hook	ipa 国际音标 音标 辅音	7042	-1
+ʡ	I	IPA 音标	IPA Symbols	会厌塞音 ʡ	latin letter glottal stop with stroke	ipa 国际音标 音标 辅音	7043	-1
+ʢ	I	IPA 音标	IPA Symbols	浊会厌擦音 ʢ	latin letter reversed glottal stop with stroke	ipa 国际音标 音标 辅音	7044	-1
+ʣ	I	IPA 音标	IPA Symbols	浊齿龈塞擦音 ʣ	latin small letter dz digraph	ipa 国际音标 音标 辅音	7045	-1
+ʤ	I	IPA 音标	IPA Symbols	浊龈后塞擦音 ʤ	latin small letter dezh digraph	ipa 国际音标 音标 辅音	7046	-1
+ʥ	I	IPA 音标	IPA Symbols	浊龈腭塞擦音 ʥ	latin small letter dz digraph with curl	ipa 国际音标 音标 辅音	7047	-1
+ʦ	I	IPA 音标	IPA Symbols	清齿龈塞擦音 ʦ	latin small letter ts digraph	ipa 国际音标 音标 辅音	7048	-1
+ʧ	I	IPA 音标	IPA Symbols	清龈后塞擦音 ʧ	latin small letter tesh digraph	ipa 国际音标 音标 辅音	7049	-1
+ʨ	I	IPA 音标	IPA Symbols	清龈腭塞擦音 ʨ	latin small letter tc digraph with curl	ipa 国际音标 音标 辅音	7050	-1
+ʩ	I	IPA 音标	IPA Symbols	唇齿-软腭擦音 ʩ	latin small letter feng digraph	ipa 国际音标 音标 辅音	7051	-1
+ʪ	I	IPA 音标	IPA Symbols	清齿龈边擦音 ʪ	latin small letter ls digraph	ipa 国际音标 音标 辅音	7052	-1
+ʫ	I	IPA 音标	IPA Symbols	浊齿龈边擦音 ʫ	latin small letter lz digraph	ipa 国际音标 音标 辅音	7053	-1
+ʬ	I	IPA 音标	IPA Symbols	双唇拍击音 ʬ	latin letter bilabial percussive	ipa 国际音标 音标 辅音	7054	-1
+ʭ	I	IPA 音标	IPA Symbols	齿叩音 ʭ	latin letter bidental percussive	ipa 国际音标 音标 辅音	7055	-1
+ʮ	I	IPA 音标	IPA Symbols	圆唇硬腭化齿龈闪音 ʮ	latin small letter turned h with fishhook	ipa 国际音标 音标 辅音	7056	-1
+ʯ	I	IPA 音标	IPA Symbols	圆唇硬腭化齿龈边闪音 ʯ	latin small letter turned h with fishhook and tail	ipa 国际音标 音标 辅音	7057	-1
+ʰ	I	IPA 修饰字母	IPA Modifier Letters	送气符号 ʰ	modifier letter small h	ipa 国际音标 音标 修饰字母 送气	7058	-1
+ʱ	I	IPA 修饰字母	IPA Modifier Letters	浊送气符号 ʱ	modifier letter small h with hook	ipa 国际音标 音标 修饰字母	7059	-1
+ʲ	I	IPA 修饰字母	IPA Modifier Letters	硬腭化 ʲ	modifier letter small j	ipa 国际音标 音标 修饰字母 硬腭化	7060	-1
+ʳ	I	IPA 修饰字母	IPA Modifier Letters	卷舌化 ʳ	modifier letter small r	ipa 国际音标 音标 修饰字母 卷舌	7061	-1
+ʴ	I	IPA 修饰字母	IPA Modifier Letters	卷舌近音修饰 ʴ	modifier letter small turned r	ipa 国际音标 音标 修饰字母	7062	-1
+ʵ	I	IPA 修饰字母	IPA Modifier Letters	卷舌浊擦音修饰 ʵ	modifier letter small turned r with hook	ipa 国际音标 音标 修饰字母	7063	-1
+ʶ	I	IPA 修饰字母	IPA Modifier Letters	小舌化 ʶ	modifier letter small capital inverted r	ipa 国际音标 音标 修饰字母	7064	-1
+ʷ	I	IPA 修饰字母	IPA Modifier Letters	圆唇化 ʷ	modifier letter small w	ipa 国际音标 音标 修饰字母 圆唇化	7065	-1
+ʸ	I	IPA 修饰字母	IPA Modifier Letters	硬腭化 ʸ	modifier letter small y	ipa 国际音标 音标 修饰字母	7066	-1
+ʹ	I	IPA 修饰字母	IPA Modifier Letters	第一角分符号 ʹ	modifier letter prime	ipa 国际音标 音标 修饰字母	7067	-1
+ʺ	I	IPA 修饰字母	IPA Modifier Letters	第二角分符号 ʺ	modifier letter double prime	ipa 国际音标 音标 修饰字母	7068	-1
+ʻ	I	IPA 修饰字母	IPA Modifier Letters	反转撇号 ʻ	modifier letter turned comma	ipa 国际音标 音标 修饰字母	7069	-1
+ʼ	I	IPA 修饰字母	IPA Modifier Letters	撇号（声门化） ʼ	modifier letter apostrophe	ipa 国际音标 音标 修饰字母	7070	-1
+ʽ	I	IPA 修饰字母	IPA Modifier Letters	反向撇号 ʽ	modifier letter reversed comma	ipa 国际音标 音标 修饰字母	7071	-1
+ʾ	I	IPA 修饰字母	IPA Modifier Letters	右半环 ʾ	modifier letter right half ring	ipa 国际音标 音标 修饰字母	7072	-1
+ʿ	I	IPA 修饰字母	IPA Modifier Letters	左半环 ʿ	modifier letter left half ring	ipa 国际音标 音标 修饰字母	7073	-1
+ˀ	I	IPA 修饰字母	IPA Modifier Letters	声门塞音修饰 ˀ	modifier letter glottal stop	ipa 国际音标 音标 修饰字母	7074	-1
+ˁ	I	IPA 修饰字母	IPA Modifier Letters	反向声门塞音修饰 ˁ	modifier letter reversed glottal stop	ipa 国际音标 音标 修饰字母	7075	-1
+˂	I	IPA 修饰字母	IPA Modifier Letters	左箭头修饰 ˂	modifier letter left arrowhead	ipa 国际音标 音标 修饰字母	7076	-1
+˃	I	IPA 修饰字母	IPA Modifier Letters	右箭头修饰 ˃	modifier letter right arrowhead	ipa 国际音标 音标 修饰字母	7077	-1
+˄	I	IPA 修饰字母	IPA Modifier Letters	上箭头修饰 ˄	modifier letter up arrowhead	ipa 国际音标 音标 修饰字母	7078	-1
+˅	I	IPA 修饰字母	IPA Modifier Letters	下箭头修饰 ˅	modifier letter down arrowhead	ipa 国际音标 音标 修饰字母	7079	-1
+ˆ	I	IPA 修饰字母	IPA Modifier Letters	抑扬符 ˆ	modifier letter circumflex accent	ipa 国际音标 音标 修饰字母	7080	-1
+ˇ	I	IPA 修饰字母	IPA Modifier Letters	倒折号 ˇ	caron	ipa 国际音标 音标 修饰字母	7081	-1
+ˈ	I	IPA 修饰字母	IPA Modifier Letters	主重音符号 ˈ	modifier letter vertical line	ipa 国际音标 音标 修饰字母 重音 主重音	7082	-1
+ˉ	I	IPA 修饰字母	IPA Modifier Letters	长音符 ˉ	modifier letter macron	ipa 国际音标 音标 修饰字母	7083	-1
+ˊ	I	IPA 修饰字母	IPA Modifier Letters	锐音符（阳平） ˊ	modifier letter acute accent	ipa 国际音标 音标 修饰字母	7084	-1
+ˋ	I	IPA 修饰字母	IPA Modifier Letters	重音符（去声） ˋ	modifier letter grave accent	ipa 国际音标 音标 修饰字母	7085	-1
+ˌ	I	IPA 修饰字母	IPA Modifier Letters	次重音符号 ˌ	modifier letter low vertical line	ipa 国际音标 音标 修饰字母 重音 次重音	7086	-1
+ˍ	I	IPA 修饰字母	IPA Modifier Letters	下长音符 ˍ	modifier letter low macron	ipa 国际音标 音标 修饰字母	7087	-1
+ˎ	I	IPA 修饰字母	IPA Modifier Letters	下重音符 ˎ	modifier letter low grave accent	ipa 国际音标 音标 修饰字母	7088	-1
+ˏ	I	IPA 修饰字母	IPA Modifier Letters	下锐音符 ˏ	modifier letter low acute accent	ipa 国际音标 音标 修饰字母	7089	-1
+ː	I	IPA 修饰字母	IPA Modifier Letters	长音符 ː	modifier letter triangular colon	ipa 国际音标 音标 修饰字母 长音 长元音	7090	-1
+ˑ	I	IPA 修饰字母	IPA Modifier Letters	半长音符 ˑ	modifier letter half triangular colon	ipa 国际音标 音标 修饰字母 半长音	7091	-1
+˒	I	IPA 修饰字母	IPA Modifier Letters	中右半环 ˒	modifier letter centred right half ring	ipa 国际音标 音标 修饰字母	7092	-1
+˓	I	IPA 修饰字母	IPA Modifier Letters	中左半环 ˓	modifier letter centred left half ring	ipa 国际音标 音标 修饰字母	7093	-1
+˔	I	IPA 修饰字母	IPA Modifier Letters	上钉形符号 ˔	modifier letter up tack	ipa 国际音标 音标 修饰字母	7094	-1
+˕	I	IPA 修饰字母	IPA Modifier Letters	下钉形符号 ˕	modifier letter down tack	ipa 国际音标 音标 修饰字母	7095	-1
+˖	I	IPA 修饰字母	IPA Modifier Letters	加号修饰 ˖	modifier letter plus sign	ipa 国际音标 音标 修饰字母	7096	-1
+˗	I	IPA 修饰字母	IPA Modifier Letters	减号修饰 ˗	modifier letter minus sign	ipa 国际音标 音标 修饰字母	7097	-1
+˘	I	IPA 修饰字母	IPA Modifier Letters	短音符 ˘	breve	ipa 国际音标 音标 修饰字母	7098	-1
+˙	I	IPA 修饰字母	IPA Modifier Letters	上点 ˙	dot above	ipa 国际音标 音标 修饰字母	7099	-1
+˚	I	IPA 修饰字母	IPA Modifier Letters	上圆环 ˚	ring above	ipa 国际音标 音标 修饰字母	7100	-1
+˛	I	IPA 修饰字母	IPA Modifier Letters	反尾形符 ˛	ogonek	ipa 国际音标 音标 修饰字母	7101	-1
+˜	I	IPA 修饰字母	IPA Modifier Letters	小波浪号 ˜	small tilde	ipa 国际音标 音标 修饰字母	7102	-1
+˝	I	IPA 修饰字母	IPA Modifier Letters	双锐音符 ˝	double acute accent	ipa 国际音标 音标 修饰字母	7103	-1
+˞	I	IPA 修饰字母	IPA Modifier Letters	卷舌钩 ˞	modifier letter rhotic hook	ipa 国际音标 音标 修饰字母 卷舌化	7104	-1
+˟	I	IPA 修饰字母	IPA Modifier Letters	交叉重音 ˟	modifier letter cross accent	ipa 国际音标 音标 修饰字母	7105	-1
+ˠ	I	IPA 修饰字母	IPA Modifier Letters	软腭化 ˠ	modifier letter small gamma	ipa 国际音标 音标 修饰字母 软腭化	7106	-1
+ˡ	I	IPA 修饰字母	IPA Modifier Letters	边音化 ˡ	modifier letter small l	ipa 国际音标 音标 修饰字母	7107	-1
+ˢ	I	IPA 修饰字母	IPA Modifier Letters	s 修饰 ˢ	modifier letter small s	ipa 国际音标 音标 修饰字母	7108	-1
+ˣ	I	IPA 修饰字母	IPA Modifier Letters	清化 ˣ	modifier letter small x	ipa 国际音标 音标 修饰字母 清化	7109	-1
+ˤ	I	IPA 修饰字母	IPA Modifier Letters	咽化 ˤ	modifier letter small reversed glottal stop	ipa 国际音标 音标 修饰字母 咽化	7110	-1
+˥	I	IPA 修饰字母	IPA Modifier Letters	超高平调 ˥	modifier letter extra-high tone bar	ipa 国际音标 音标 修饰字母 声调 调值 五度标记法	7111	-1
+˦	I	IPA 修饰字母	IPA Modifier Letters	高平调 ˦	modifier letter high tone bar	ipa 国际音标 音标 修饰字母 声调 调值 五度标记法	7112	-1
+˧	I	IPA 修饰字母	IPA Modifier Letters	中平调 ˧	modifier letter mid tone bar	ipa 国际音标 音标 修饰字母 声调 调值 五度标记法	7113	-1
+˨	I	IPA 修饰字母	IPA Modifier Letters	低平调 ˨	modifier letter low tone bar	ipa 国际音标 音标 修饰字母 声调 调值 五度标记法	7114	-1
+˩	I	IPA 修饰字母	IPA Modifier Letters	超低平调 ˩	modifier letter extra-low tone bar	ipa 国际音标 音标 修饰字母 声调 调值 五度标记法	7115	-1
+˪	I	IPA 修饰字母	IPA Modifier Letters	阴去调 ˪	modifier letter yin departing tone mark	ipa 国际音标 音标 修饰字母	7116	-1
+˫	I	IPA 修饰字母	IPA Modifier Letters	阳去调 ˫	modifier letter yang departing tone mark	ipa 国际音标 音标 修饰字母	7117	-1
+ˬ	I	IPA 修饰字母	IPA Modifier Letters	浊化标记 ˬ	modifier letter voicing	ipa 国际音标 音标 修饰字母 浊化	7118	-1
+˭	I	IPA 修饰字母	IPA Modifier Letters	不送气标记 ˭	modifier letter unaspirated	ipa 国际音标 音标 修饰字母 不送气	7119	-1
+ˮ	I	IPA 修饰字母	IPA Modifier Letters	双撇号 ˮ	modifier letter double apostrophe	ipa 国际音标 音标 修饰字母	7120	-1
+˯	I	IPA 修饰字母	IPA Modifier Letters	下箭头修饰 ˯	modifier letter low down arrowhead	ipa 国际音标 音标 修饰字母	7121	-1
+˰	I	IPA 修饰字母	IPA Modifier Letters	上箭头修饰 ˰	modifier letter low up arrowhead	ipa 国际音标 音标 修饰字母	7122	-1
+˱	I	IPA 修饰字母	IPA Modifier Letters	左下箭头修饰 ˱	modifier letter low left arrowhead	ipa 国际音标 音标 修饰字母	7123	-1
+˲	I	IPA 修饰字母	IPA Modifier Letters	右下箭头修饰 ˲	modifier letter low right arrowhead	ipa 国际音标 音标 修饰字母	7124	-1
+˳	I	IPA 修饰字母	IPA Modifier Letters	低圆环 ˳	modifier letter low ring	ipa 国际音标 音标 修饰字母	7125	-1
+˴	I	IPA 修饰字母	IPA Modifier Letters	中重音符 ˴	modifier letter middle grave accent	ipa 国际音标 音标 修饰字母	7126	-1
+˵	I	IPA 修饰字母	IPA Modifier Letters	中双重音符 ˵	modifier letter middle double grave accent	ipa 国际音标 音标 修饰字母	7127	-1
+˶	I	IPA 修饰字母	IPA Modifier Letters	中双锐音符 ˶	modifier letter middle double acute accent	ipa 国际音标 音标 修饰字母	7128	-1
+˷	I	IPA 修饰字母	IPA Modifier Letters	低波浪号 ˷	modifier letter low tilde	ipa 国际音标 音标 修饰字母	7129	-1
+˸	I	IPA 修饰字母	IPA Modifier Letters	升高冒号 ˸	modifier letter raised colon	ipa 国际音标 音标 修饰字母	7130	-1
+˹	I	IPA 修饰字母	IPA Modifier Letters	高调开始 ˹	modifier letter begin high tone	ipa 国际音标 音标 修饰字母	7131	-1
+˺	I	IPA 修饰字母	IPA Modifier Letters	高调结束 ˺	modifier letter end high tone	ipa 国际音标 音标 修饰字母	7132	-1
+˻	I	IPA 修饰字母	IPA Modifier Letters	低调开始 ˻	modifier letter begin low tone	ipa 国际音标 音标 修饰字母	7133	-1
+˼	I	IPA 修饰字母	IPA Modifier Letters	低调结束 ˼	modifier letter end low tone	ipa 国际音标 音标 修饰字母	7134	-1
+˽	I	IPA 修饰字母	IPA Modifier Letters	搁板符号 ˽	modifier letter shelf	ipa 国际音标 音标 修饰字母	7135	-1
+˾	I	IPA 修饰字母	IPA Modifier Letters	开搁板符号 ˾	modifier letter open shelf	ipa 国际音标 音标 修饰字母	7136	-1
+˿	I	IPA 修饰字母	IPA Modifier Letters	左下箭头 ˿	modifier letter low left arrow	ipa 国际音标 音标 修饰字母	7137	-1
+iː	I	英式音标 DJ 元音	British DJ Vowels	长元音 iː（see）	DJ long vowel iː (see)	长元音 单元音 元音 dj 英式音标 英语音标 iː	7138	-1
+ɪ	I	英式音标 DJ 元音	British DJ Vowels	短元音 ɪ（sit）	DJ short vowel ɪ (sit)	短元音 单元音 元音 dj 英式音标 英语音标 ɪ	7139	-1
+e	I	英式音标 DJ 元音	British DJ Vowels	短元音 e（bed）	DJ short vowel e (bed)	短元音 单元音 元音 dj 英式音标 英语音标 e	7140	-1
+æ	I	英式音标 DJ 元音	British DJ Vowels	短元音 æ（cat）	DJ short vowel æ (cat)	短元音 单元音 元音 dj 英式音标 英语音标 æ	7141	-1
+ɑː	I	英式音标 DJ 元音	British DJ Vowels	长元音 ɑː（car）	DJ long vowel ɑː (car)	长元音 单元音 元音 dj 英式音标 英语音标 ɑː	7142	-1
+ɒ	I	英式音标 DJ 元音	British DJ Vowels	短元音 ɒ（hot）	DJ short vowel ɒ (hot)	短元音 单元音 元音 dj 英式音标 英语音标 ɒ	7143	-1
+ɔː	I	英式音标 DJ 元音	British DJ Vowels	长元音 ɔː（saw）	DJ long vowel ɔː (saw)	长元音 单元音 元音 dj 英式音标 英语音标 ɔː	7144	-1
+ʊ	I	英式音标 DJ 元音	British DJ Vowels	短元音 ʊ（book）	DJ short vowel ʊ (book)	短元音 单元音 元音 dj 英式音标 英语音标 ʊ	7145	-1
+uː	I	英式音标 DJ 元音	British DJ Vowels	长元音 uː（too）	DJ long vowel uː (too)	长元音 单元音 元音 dj 英式音标 英语音标 uː	7146	-1
+ʌ	I	英式音标 DJ 元音	British DJ Vowels	短元音 ʌ（cup）	DJ short vowel ʌ (cup)	短元音 单元音 元音 dj 英式音标 英语音标 ʌ	7147	-1
+ɜː	I	英式音标 DJ 元音	British DJ Vowels	长元音 ɜː（bird）	DJ long vowel ɜː (bird)	长元音 单元音 元音 dj 英式音标 英语音标 ɜː	7148	-1
+ə	I	英式音标 DJ 元音	British DJ Vowels	中央元音 ə（about）	DJ schwa ə (about)	短元音 弱读 单元音 元音 dj 英式音标 英语音标 ə	7149	-1
+eɪ	I	英式音标 DJ 元音	British DJ Vowels	双元音 eɪ（day）	DJ diphthong eɪ (day)	双元音 元音 dj 英式音标 英语音标 eɪ	7150	-1
+aɪ	I	英式音标 DJ 元音	British DJ Vowels	双元音 aɪ（my）	DJ diphthong aɪ (my)	双元音 元音 dj 英式音标 英语音标 aɪ	7151	-1
+ɔɪ	I	英式音标 DJ 元音	British DJ Vowels	双元音 ɔɪ（boy）	DJ diphthong ɔɪ (boy)	双元音 元音 dj 英式音标 英语音标 ɔɪ	7152	-1
+əʊ	I	英式音标 DJ 元音	British DJ Vowels	双元音 əʊ（go）	DJ diphthong əʊ (go)	双元音 元音 dj 英式音标 英语音标 əʊ	7153	-1
+aʊ	I	英式音标 DJ 元音	British DJ Vowels	双元音 aʊ（now）	DJ diphthong aʊ (now)	双元音 元音 dj 英式音标 英语音标 aʊ	7154	-1
+ɪə	I	英式音标 DJ 元音	British DJ Vowels	双元音 ɪə（ear）	DJ diphthong ɪə (ear)	双元音 元音 dj 英式音标 英语音标 ɪə	7155	-1
+eə	I	英式音标 DJ 元音	British DJ Vowels	双元音 eə（air）	DJ diphthong eə (air)	双元音 元音 dj 英式音标 英语音标 eə	7156	-1
+ʊə	I	英式音标 DJ 元音	British DJ Vowels	双元音 ʊə（pure）	DJ diphthong ʊə (pure)	双元音 元音 dj 英式音标 英语音标 ʊə	7157	-1
+p	I	英式音标 DJ 辅音	British DJ Consonants	清爆破音 p（pen）	DJ voiceless plosive p (pen)	清辅音 爆破音 辅音 dj 英式音标 英语音标 p	7158	-1
+b	I	英式音标 DJ 辅音	British DJ Consonants	浊爆破音 b（bed）	DJ voiced plosive b (bed)	浊辅音 爆破音 辅音 dj 英式音标 英语音标 b	7159	-1
+t	I	英式音标 DJ 辅音	British DJ Consonants	清爆破音 t（ten）	DJ voiceless plosive t (ten)	清辅音 爆破音 辅音 dj 英式音标 英语音标 t	7160	-1
+d	I	英式音标 DJ 辅音	British DJ Consonants	浊爆破音 d（dog）	DJ voiced plosive d (dog)	浊辅音 爆破音 辅音 dj 英式音标 英语音标 d	7161	-1
+k	I	英式音标 DJ 辅音	British DJ Consonants	清爆破音 k（cat）	DJ voiceless plosive k (cat)	清辅音 爆破音 辅音 dj 英式音标 英语音标 k	7162	-1
+ɡ	I	英式音标 DJ 辅音	British DJ Consonants	浊爆破音 ɡ（go）	DJ voiced plosive ɡ (go)	浊辅音 爆破音 辅音 dj 英式音标 英语音标 ɡ	7163	-1
+f	I	英式音标 DJ 辅音	British DJ Consonants	清摩擦音 f（fan）	DJ voiceless fricative f (fan)	清辅音 摩擦音 辅音 dj 英式音标 英语音标 f	7164	-1
+v	I	英式音标 DJ 辅音	British DJ Consonants	浊摩擦音 v（van）	DJ voiced fricative v (van)	浊辅音 摩擦音 辅音 dj 英式音标 英语音标 v	7165	-1
+θ	I	英式音标 DJ 辅音	British DJ Consonants	清摩擦音 θ（think）	DJ voiceless fricative θ (think)	清辅音 摩擦音 辅音 dj 英式音标 英语音标 θ	7166	-1
+ð	I	英式音标 DJ 辅音	British DJ Consonants	浊摩擦音 ð（this）	DJ voiced fricative ð (this)	浊辅音 摩擦音 辅音 dj 英式音标 英语音标 ð	7167	-1
+s	I	英式音标 DJ 辅音	British DJ Consonants	清摩擦音 s（sun）	DJ voiceless fricative s (sun)	清辅音 摩擦音 辅音 dj 英式音标 英语音标 s	7168	-1
+z	I	英式音标 DJ 辅音	British DJ Consonants	浊摩擦音 z（zoo）	DJ voiced fricative z (zoo)	浊辅音 摩擦音 辅音 dj 英式音标 英语音标 z	7169	-1
+ʃ	I	英式音标 DJ 辅音	British DJ Consonants	清摩擦音 ʃ（she）	DJ voiceless fricative ʃ (she)	清辅音 摩擦音 辅音 dj 英式音标 英语音标 ʃ	7170	-1
+ʒ	I	英式音标 DJ 辅音	British DJ Consonants	浊摩擦音 ʒ（vision）	DJ voiced fricative ʒ (vision)	浊辅音 摩擦音 辅音 dj 英式音标 英语音标 ʒ	7171	-1
+h	I	英式音标 DJ 辅音	British DJ Consonants	清摩擦音 h（hot）	DJ voiceless fricative h (hot)	清辅音 摩擦音 辅音 dj 英式音标 英语音标 h	7172	-1
+tʃ	I	英式音标 DJ 辅音	British DJ Consonants	清塞擦音 tʃ（chair）	DJ voiceless affricate tʃ (chair)	清辅音 破擦音 辅音 dj 英式音标 英语音标 tʃ	7173	-1
+dʒ	I	英式音标 DJ 辅音	British DJ Consonants	浊塞擦音 dʒ（join）	DJ voiced affricate dʒ (join)	浊辅音 破擦音 辅音 dj 英式音标 英语音标 dʒ	7174	-1
+tr	I	英式音标 DJ 辅音	British DJ Consonants	清辅音连缀 tr（tree）	DJ consonant cluster tr (tree)	清辅音 破擦音 辅音 dj 英式音标 英语音标 tr	7175	-1
+dr	I	英式音标 DJ 辅音	British DJ Consonants	浊辅音连缀 dr（dry）	DJ consonant cluster dr (dry)	浊辅音 破擦音 辅音 dj 英式音标 英语音标 dr	7176	-1
+ts	I	英式音标 DJ 辅音	British DJ Consonants	清辅音连缀 ts（cats）	DJ consonant cluster ts (cats)	清辅音 破擦音 辅音 dj 英式音标 英语音标 ts	7177	-1
+dz	I	英式音标 DJ 辅音	British DJ Consonants	浊辅音连缀 dz（beds）	DJ consonant cluster dz (beds)	浊辅音 破擦音 辅音 dj 英式音标 英语音标 dz	7178	-1
+m	I	英式音标 DJ 辅音	British DJ Consonants	鼻音 m（man）	DJ nasal m (man)	浊辅音 鼻音 辅音 dj 英式音标 英语音标 m	7179	-1
+n	I	英式音标 DJ 辅音	British DJ Consonants	鼻音 n（no）	DJ nasal n (no)	浊辅音 鼻音 辅音 dj 英式音标 英语音标 n	7180	-1
+ŋ	I	英式音标 DJ 辅音	British DJ Consonants	鼻音 ŋ（sing）	DJ nasal ŋ (sing)	浊辅音 鼻音 辅音 dj 英式音标 英语音标 ŋ	7181	-1
+l	I	英式音标 DJ 辅音	British DJ Consonants	边音 l（light）	DJ lateral l (light)	浊辅音 流音 边音 辅音 dj 英式音标 英语音标 l	7182	-1
+r	I	英式音标 DJ 辅音	British DJ Consonants	近音 r（red）	DJ approximant r (red)	浊辅音 流音 辅音 dj 英式音标 英语音标 r	7183	-1
+j	I	英式音标 DJ 辅音	British DJ Consonants	半元音 j（yes）	DJ semivowel j (yes)	浊辅音 半元音 辅音 dj 英式音标 英语音标 j	7184	-1
+w	I	英式音标 DJ 辅音	British DJ Consonants	半元音 w（we）	DJ semivowel w (we)	浊辅音 半元音 辅音 dj 英式音标 英语音标 w	7185	-1
+i	I	美式音标 KK 元音	American KK Vowels	前元音 i（seat）	KK high front vowel i (seat)	单元音 元音 kk 美式音标 英语音标 i	7186	-1
+ɪ	I	美式音标 KK 元音	American KK Vowels	前元音 ɪ（sit）	KK near-high front vowel ɪ (sit)	单元音 元音 kk 美式音标 英语音标 ɪ	7187	-1
+e	I	美式音标 KK 元音	American KK Vowels	前元音 e（late）	KK mid front vowel e (late)	单元音 元音 kk 美式音标 英语音标 e	7188	-1
+ɛ	I	美式音标 KK 元音	American KK Vowels	前元音 ɛ（bed）	KK open-mid front vowel ɛ (bed)	单元音 元音 kk 美式音标 英语音标 ɛ	7189	-1
+æ	I	美式音标 KK 元音	American KK Vowels	前元音 æ（cat）	KK near-open front vowel æ (cat)	单元音 元音 kk 美式音标 英语音标 æ	7190	-1
+ə	I	美式音标 KK 元音	American KK Vowels	中央元音 ə（about）	KK schwa ə (about)	短元音 弱读 单元音 元音 kk 美式音标 英语音标 ə	7191	-1
+ʌ	I	美式音标 KK 元音	American KK Vowels	中元音 ʌ（cut）	KK open-mid central vowel ʌ (cut)	单元音 元音 kk 美式音标 英语音标 ʌ	7192	-1
+ɝ	I	美式音标 KK 元音	American KK Vowels	卷舌元音 ɝ（bird）	KK stressed rhotic vowel ɝ (bird)	卷舌 单元音 元音 kk 美式音标 英语音标 ɝ	7193	-1
+ɚ	I	美式音标 KK 元音	American KK Vowels	卷舌元音 ɚ（teacher）	KK unstressed rhotic vowel ɚ (teacher)	卷舌 单元音 元音 kk 美式音标 英语音标 ɚ	7194	-1
+u	I	美式音标 KK 元音	American KK Vowels	后元音 u（food）	KK high back vowel u (food)	单元音 元音 kk 美式音标 英语音标 u	7195	-1
+ʊ	I	美式音标 KK 元音	American KK Vowels	后元音 ʊ（good）	KK near-high back vowel ʊ (good)	单元音 元音 kk 美式音标 英语音标 ʊ	7196	-1
+o	I	美式音标 KK 元音	American KK Vowels	后元音 o（go）	KK mid back vowel o (go)	单元音 元音 kk 美式音标 英语音标 o	7197	-1
+ɔ	I	美式音标 KK 元音	American KK Vowels	后元音 ɔ（law）	KK open-mid back vowel ɔ (law)	单元音 元音 kk 美式音标 英语音标 ɔ	7198	-1
+ɑ	I	美式音标 KK 元音	American KK Vowels	后元音 ɑ（hot）	KK low back vowel ɑ (hot)	单元音 元音 kk 美式音标 英语音标 ɑ	7199	-1
+aɪ	I	美式音标 KK 元音	American KK Vowels	双元音 aɪ（bike）	KK diphthong aɪ (bike)	双元音 元音 kk 美式音标 英语音标 aɪ	7200	-1
+aʊ	I	美式音标 KK 元音	American KK Vowels	双元音 aʊ（house）	KK diphthong aʊ (house)	双元音 元音 kk 美式音标 英语音标 aʊ	7201	-1
+ɔɪ	I	美式音标 KK 元音	American KK Vowels	双元音 ɔɪ（boy）	KK diphthong ɔɪ (boy)	双元音 元音 kk 美式音标 英语音标 ɔɪ	7202	-1
+p	I	美式音标 KK 辅音	American KK Consonants	清爆破音 p（pen）	KK voiceless plosive p (pen)	清辅音 爆破音 辅音 kk 美式音标 英语音标 p	7203	-1
+b	I	美式音标 KK 辅音	American KK Consonants	浊爆破音 b（bed）	KK voiced plosive b (bed)	浊辅音 爆破音 辅音 kk 美式音标 英语音标 b	7204	-1
+t	I	美式音标 KK 辅音	American KK Consonants	清爆破音 t（ten）	KK voiceless plosive t (ten)	清辅音 爆破音 辅音 kk 美式音标 英语音标 t	7205	-1
+d	I	美式音标 KK 辅音	American KK Consonants	浊爆破音 d（day）	KK voiced plosive d (day)	浊辅音 爆破音 辅音 kk 美式音标 英语音标 d	7206	-1
+k	I	美式音标 KK 辅音	American KK Consonants	清爆破音 k（cap）	KK voiceless plosive k (cap)	清辅音 爆破音 辅音 kk 美式音标 英语音标 k	7207	-1
+ɡ	I	美式音标 KK 辅音	American KK Consonants	浊爆破音 ɡ（go）	KK voiced plosive ɡ (go)	浊辅音 爆破音 辅音 kk 美式音标 英语音标 ɡ	7208	-1
+f	I	美式音标 KK 辅音	American KK Consonants	清摩擦音 f（fan）	KK voiceless fricative f (fan)	清辅音 摩擦音 辅音 kk 美式音标 英语音标 f	7209	-1
+v	I	美式音标 KK 辅音	American KK Consonants	浊摩擦音 v（van）	KK voiced fricative v (van)	浊辅音 摩擦音 辅音 kk 美式音标 英语音标 v	7210	-1
+θ	I	美式音标 KK 辅音	American KK Consonants	清摩擦音 θ（think）	KK voiceless fricative θ (think)	清辅音 摩擦音 辅音 kk 美式音标 英语音标 θ	7211	-1
+ð	I	美式音标 KK 辅音	American KK Consonants	浊摩擦音 ð（this）	KK voiced fricative ð (this)	浊辅音 摩擦音 辅音 kk 美式音标 英语音标 ð	7212	-1
+s	I	美式音标 KK 辅音	American KK Consonants	清摩擦音 s（say）	KK voiceless fricative s (say)	清辅音 摩擦音 辅音 kk 美式音标 英语音标 s	7213	-1
+z	I	美式音标 KK 辅音	American KK Consonants	浊摩擦音 z（zone）	KK voiced fricative z (zone)	浊辅音 摩擦音 辅音 kk 美式音标 英语音标 z	7214	-1
+ʃ	I	美式音标 KK 辅音	American KK Consonants	清摩擦音 ʃ（she）	KK voiceless fricative ʃ (she)	清辅音 摩擦音 辅音 kk 美式音标 英语音标 ʃ	7215	-1
+ʒ	I	美式音标 KK 辅音	American KK Consonants	浊摩擦音 ʒ（vision）	KK voiced fricative ʒ (vision)	浊辅音 摩擦音 辅音 kk 美式音标 英语音标 ʒ	7216	-1
+h	I	美式音标 KK 辅音	American KK Consonants	清摩擦音 h（hot）	KK voiceless fricative h (hot)	清辅音 摩擦音 辅音 kk 美式音标 英语音标 h	7217	-1
+tʃ	I	美式音标 KK 辅音	American KK Consonants	清塞擦音 tʃ（chair）	KK voiceless affricate tʃ (chair)	清辅音 破擦音 辅音 kk 美式音标 英语音标 tʃ	7218	-1
+dʒ	I	美式音标 KK 辅音	American KK Consonants	浊塞擦音 dʒ（joy）	KK voiced affricate dʒ (joy)	浊辅音 破擦音 辅音 kk 美式音标 英语音标 dʒ	7219	-1
+m	I	美式音标 KK 辅音	American KK Consonants	鼻音 m（man）	KK nasal m (man)	浊辅音 鼻音 辅音 kk 美式音标 英语音标 m	7220	-1
+n	I	美式音标 KK 辅音	American KK Consonants	鼻音 n（night）	KK nasal n (night)	浊辅音 鼻音 辅音 kk 美式音标 英语音标 n	7221	-1
+ŋ	I	美式音标 KK 辅音	American KK Consonants	鼻音 ŋ（sing）	KK nasal ŋ (sing)	浊辅音 鼻音 辅音 kk 美式音标 英语音标 ŋ	7222	-1
+l	I	美式音标 KK 辅音	American KK Consonants	流音 l（light）	KK liquid l (light)	浊辅音 流音 辅音 kk 美式音标 英语音标 l	7223	-1
+r	I	美式音标 KK 辅音	American KK Consonants	流音 r（red）	KK liquid r (red)	浊辅音 流音 辅音 kk 美式音标 英语音标 r	7224	-1
+j	I	美式音标 KK 辅音	American KK Consonants	半元音 j（yes）	KK semivowel j (yes)	浊辅音 半元音 辅音 kk 美式音标 英语音标 j	7225	-1
+w	I	美式音标 KK 辅音	American KK Consonants	半元音 w（we）	KK semivowel w (we)	浊辅音 半元音 辅音 kk 美式音标 英语音标 w	7226	-1
 🌃	A	星形装饰	Stars & Sparkles	夜晚	night with stars	night | star | stars | 夜晚 | 星空 | 晚上	908	908	908
 🌑	w	天空和天气	Sky & Weather	朔月	new moon	dark | moon | new | space | 新月 | 月亮 | 朔月	1028	1028	1028
 🌒	w	天空和天气	Sky & Weather	蛾眉月	waxing crescent moon	crescent | dreams | moon | space | waxing | 三日月 | 娥眉月 | 弯月 | 月亮 | 盈月 | 眉月 | 蛾眉月	1029	1029	1029

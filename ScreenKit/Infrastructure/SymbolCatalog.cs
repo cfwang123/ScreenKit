@@ -113,6 +113,7 @@ static class SymbolCatalog {
 	public const char Rus = 'r';
 	public const char Kana = 'k';
 	public const char Zhuyin = 'z';
+	public const char Phonetic = 'I';
 	public const char Unit = 'u';
 	public const char Currency = 'c';
 	public const char Fraction = 'q';
@@ -213,6 +214,7 @@ static class SymbolCatalog {
 		Rus => Loc.T("sym.rus"),
 		Kana => Loc.T("sym.kana"),
 		Zhuyin => Loc.T("sym.zhuyin"),
+		Phonetic => Loc.T("sym.phonetic"),
 		Unit => Loc.T("sym.unit"),
 		Currency => Loc.T("sym.currency"),
 		Fraction => Loc.T("sym.fraction"),

@@ -107,6 +107,7 @@ public partial class SymbolWindow : Window {
 		cbcatrus.Content = Loc.T("sym.rus");
 		cbcatkana.Content = Loc.T("sym.kana");
 		cbcatzhuyin.Content = Loc.T("sym.zhuyin");
+		cbcatphonetic.Content = Loc.T("sym.phonetic");
 		cbcatunit.Content = Loc.T("sym.unit");
 		cbcatcur.Content = Loc.T("sym.currency");
 		cbcatfrac.Content = Loc.T("sym.fraction");

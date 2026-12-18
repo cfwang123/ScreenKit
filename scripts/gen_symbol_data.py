@@ -561,6 +561,217 @@ def addlang(entries, seen):
 
 
 
+IPA_ZH = {
+    0x0250: "次开央元音 ɐ", 0x0251: "开后不圆唇元音 ɑ", 0x0252: "开后圆唇元音 ɒ",
+    0x0253: "浊双唇内爆音 ɓ", 0x0254: "半开后圆唇元音 ɔ", 0x0255: "清龈腭擦音 ɕ",
+    0x0256: "浊卷舌塞音 ɖ", 0x0257: "浊齿龈内爆音 ɗ", 0x0258: "半闭央不圆唇元音 ɘ",
+    0x0259: "中央元音（schwa） ə", 0x025A: "卷舌中央元音 ɚ", 0x025B: "半开前不圆唇元音 ɛ",
+    0x025C: "半开央不圆唇元音 ɜ", 0x025D: "卷舌半开央元音 ɝ", 0x025E: "半开央圆唇元音 ɞ",
+    0x025F: "浊硬腭塞音 ɟ", 0x0260: "浊软腭内爆音 ɠ", 0x0261: "浊软腭塞音 ɡ",
+    0x0262: "浊小舌塞音 ɢ", 0x0263: "浊软腭擦音 ɣ", 0x0264: "半闭后不圆唇元音 ɤ",
+    0x0265: "浊硬腭近音（半元音） ɥ", 0x0266: "浊声门擦音 ɦ", 0x0267: "清硬腭-软腭擦音 ɧ",
+    0x0268: "闭央不圆唇元音 ɨ", 0x0269: "次闭前不圆唇元音 ɩ", 0x026A: "次闭次前不圆唇元音 ɪ",
+    0x026B: "软腭化齿龈边音 ɫ", 0x026C: "清齿龈边擦音 ɬ", 0x026D: "卷舌边近音 ɭ",
+    0x026E: "浊齿龈边擦音 ɮ", 0x026F: "闭后不圆唇元音 ɯ", 0x0270: "浊软腭近音 ɰ",
+    0x0271: "唇齿鼻音 ɱ", 0x0272: "硬腭鼻音 ɲ", 0x0273: "卷舌鼻音 ɳ",
+    0x0274: "小舌鼻音 ɴ", 0x0275: "半闭央圆唇元音 ɵ", 0x0276: "开前圆唇元音 ɶ",
+    0x0277: "闭后圆唇元音（旧） ɷ", 0x0278: "清双唇擦音 ɸ", 0x0279: "齿龈近音 ɹ",
+    0x027A: "齿龈边闪音 ɺ", 0x027B: "卷舌近音 ɻ", 0x027C: "长齿龈闪音（旧） ɼ",
+    0x027D: "卷舌闪音 ɽ", 0x027E: "齿龈闪音 ɾ", 0x027F: "音节化浊齿龈擦音（旧） ɿ",
+    0x0280: "浊小舌颤音 ʀ", 0x0281: "浊小舌擦音 ʁ", 0x0282: "清卷舌擦音 ʂ",
+    0x0283: "清龈后擦音 ʃ", 0x0284: "浊硬腭内爆音 ʄ", 0x0285: "音节化卷舌元音（旧） ʅ",
+    0x0286: "浊龈腭颤音（旧） ʆ", 0x0287: "清齿内爆音（旧） ʇ", 0x0288: "清卷舌塞音 ʈ",
+    0x0289: "闭央圆唇元音 ʉ", 0x028A: "次闭次后圆唇元音 ʊ", 0x028B: "唇齿近音 ʋ",
+    0x028C: "半开后不圆唇元音 ʌ", 0x028D: "清双唇软腭擦音 ʍ", 0x028E: "硬腭边近音 ʎ",
+    0x028F: "次闭前圆唇元音 ʏ", 0x0290: "浊卷舌擦音 ʐ", 0x0291: "浊龈腭擦音 ʑ",
+    0x0292: "浊龈后擦音 ʒ", 0x0293: "浊龈腭擦音（旧） ʓ", 0x0294: "声门塞音 ʔ",
+    0x0295: "浊咽擦音 ʕ", 0x0296: "会厌塞音 ʖ", 0x0297: "齿龈搭嘴音 ʗ",
+    0x0298: "双唇搭嘴音 ʘ", 0x0299: "双唇颤音 ʙ", 0x029A: "闭开前圆唇元音（旧） ʚ",
+    0x029B: "浊小舌内爆音 ʛ", 0x029C: "清会厌擦音 ʜ", 0x029D: "浊硬腭擦音 ʝ",
+    0x029E: "软腭搭嘴音（旧） ʞ", 0x029F: "软腭边近音 ʟ", 0x02A0: "清会厌内爆音（旧） ʠ",
+    0x02A1: "会厌塞音 ʡ", 0x02A2: "浊会厌擦音 ʢ", 0x02A3: "浊齿龈塞擦音 ʣ",
+    0x02A4: "浊龈后塞擦音 ʤ", 0x02A5: "浊龈腭塞擦音 ʥ", 0x02A6: "清齿龈塞擦音 ʦ",
+    0x02A7: "清龈后塞擦音 ʧ", 0x02A8: "清龈腭塞擦音 ʨ", 0x02A9: "唇齿-软腭擦音 ʩ",
+    0x02AA: "清齿龈边擦音 ʪ", 0x02AB: "浊齿龈边擦音 ʫ", 0x02AC: "双唇拍击音 ʬ",
+    0x02AD: "齿叩音 ʭ", 0x02AE: "圆唇硬腭化齿龈闪音 ʮ", 0x02AF: "圆唇硬腭化齿龈边闪音 ʯ",
+}
+IPA_VOWELS = {
+    0x0250, 0x0251, 0x0252, 0x0254, 0x0258, 0x0259, 0x025A, 0x025B, 0x025C, 0x025D,
+    0x025E, 0x0264, 0x0268, 0x0269, 0x026A, 0x026F, 0x0275, 0x0276, 0x0277, 0x0289,
+    0x028A, 0x028C, 0x028F, 0x029A,
+}
+MOD_ZH = {
+    0x02B0: "送气符号 ʰ", 0x02B1: "浊送气符号 ʱ", 0x02B2: "硬腭化 ʲ",
+    0x02B3: "卷舌化 ʳ", 0x02B4: "卷舌近音修饰 ʴ", 0x02B5: "卷舌浊擦音修饰 ʵ",
+    0x02B6: "小舌化 ʶ", 0x02B7: "圆唇化 ʷ", 0x02B8: "硬腭化 ʸ",
+    0x02B9: "第一角分符号 ʹ", 0x02BA: "第二角分符号 ʺ", 0x02BB: "反转撇号 ʻ",
+    0x02BC: "撇号（声门化） ʼ", 0x02BD: "反向撇号 ʽ", 0x02BE: "右半环 ʾ",
+    0x02BF: "左半环 ʿ", 0x02C0: "声门塞音修饰 ˀ", 0x02C1: "反向声门塞音修饰 ˁ",
+    0x02C2: "左箭头修饰 ˂", 0x02C3: "右箭头修饰 ˃", 0x02C4: "上箭头修饰 ˄",
+    0x02C5: "下箭头修饰 ˅", 0x02C6: "抑扬符 ˆ", 0x02C7: "倒折号 ˇ",
+    0x02C8: "主重音符号 ˈ", 0x02C9: "长音符 ˉ", 0x02CA: "锐音符（阳平） ˊ",
+    0x02CB: "重音符（去声） ˋ", 0x02CC: "次重音符号 ˌ", 0x02CD: "下长音符 ˍ",
+    0x02CE: "下重音符 ˎ", 0x02CF: "下锐音符 ˏ", 0x02D0: "长音符 ː",
+    0x02D1: "半长音符 ˑ", 0x02D2: "中右半环 ˒", 0x02D3: "中左半环 ˓",
+    0x02D4: "上钉形符号 ˔", 0x02D5: "下钉形符号 ˕", 0x02D6: "加号修饰 ˖",
+    0x02D7: "减号修饰 ˗", 0x02D8: "短音符 ˘", 0x02D9: "上点 ˙",
+    0x02DA: "上圆环 ˚", 0x02DB: "反尾形符 ˛", 0x02DC: "小波浪号 ˜",
+    0x02DD: "双锐音符 ˝", 0x02DE: "卷舌钩 ˞", 0x02DF: "交叉重音 ˟",
+    0x02E0: "软腭化 ˠ", 0x02E1: "边音化 ˡ", 0x02E2: "s 修饰 ˢ",
+    0x02E3: "清化 ˣ", 0x02E4: "咽化 ˤ", 0x02E5: "超高平调 ˥",
+    0x02E6: "高平调 ˦", 0x02E7: "中平调 ˧", 0x02E8: "低平调 ˨",
+    0x02E9: "超低平调 ˩", 0x02EA: "阴去调 ˪", 0x02EB: "阳去调 ˫",
+    0x02EC: "浊化标记 ˬ", 0x02ED: "不送气标记 ˭", 0x02EE: "双撇号 ˮ",
+    0x02EF: "下箭头修饰 ˯", 0x02F0: "上箭头修饰 ˰", 0x02F1: "左下箭头修饰 ˱",
+    0x02F2: "右下箭头修饰 ˲", 0x02F3: "低圆环 ˳", 0x02F4: "中重音符 ˴",
+    0x02F5: "中双重音符 ˵", 0x02F6: "中双锐音符 ˶", 0x02F7: "低波浪号 ˷",
+    0x02F8: "升高冒号 ˸", 0x02F9: "高调开始 ˹", 0x02FA: "高调结束 ˺",
+    0x02FB: "低调开始 ˻", 0x02FC: "低调结束 ˼", 0x02FD: "搁板符号 ˽",
+    0x02FE: "开搁板符号 ˾", 0x02FF: "左下箭头 ˿",
+}
+MOD_KW = {
+    0x02B0: "送气", 0x02B2: "硬腭化", 0x02B3: "卷舌", 0x02B7: "圆唇化",
+    0x02C8: "重音 主重音", 0x02CC: "重音 次重音", 0x02D0: "长音 长元音",
+    0x02D1: "半长音", 0x02DE: "卷舌化", 0x02E0: "软腭化", 0x02E3: "清化",
+    0x02E4: "咽化", 0x02E5: "声调 调值 五度标记法", 0x02E6: "声调 调值 五度标记法",
+    0x02E7: "声调 调值 五度标记法", 0x02E8: "声调 调值 五度标记法",
+    0x02E9: "声调 调值 五度标记法", 0x02EC: "浊化", 0x02ED: "不送气",
+}
+
+# 英语音标：英式 DJ 48 个（20 元音 + 28 辅音）、美式 KK 41 个（17 元音 + 24 辅音）
+DJ_VOWELS = [
+    ("iː", "长元音 iː（see）", "DJ long vowel iː (see)", "长元音 单元音 元音"),
+    ("ɪ", "短元音 ɪ（sit）", "DJ short vowel ɪ (sit)", "短元音 单元音 元音"),
+    ("e", "短元音 e（bed）", "DJ short vowel e (bed)", "短元音 单元音 元音"),
+    ("æ", "短元音 æ（cat）", "DJ short vowel æ (cat)", "短元音 单元音 元音"),
+    ("ɑː", "长元音 ɑː（car）", "DJ long vowel ɑː (car)", "长元音 单元音 元音"),
+    ("ɒ", "短元音 ɒ（hot）", "DJ short vowel ɒ (hot)", "短元音 单元音 元音"),
+    ("ɔː", "长元音 ɔː（saw）", "DJ long vowel ɔː (saw)", "长元音 单元音 元音"),
+    ("ʊ", "短元音 ʊ（book）", "DJ short vowel ʊ (book)", "短元音 单元音 元音"),
+    ("uː", "长元音 uː（too）", "DJ long vowel uː (too)", "长元音 单元音 元音"),
+    ("ʌ", "短元音 ʌ（cup）", "DJ short vowel ʌ (cup)", "短元音 单元音 元音"),
+    ("ɜː", "长元音 ɜː（bird）", "DJ long vowel ɜː (bird)", "长元音 单元音 元音"),
+    ("ə", "中央元音 ə（about）", "DJ schwa ə (about)", "短元音 弱读 单元音 元音"),
+    ("eɪ", "双元音 eɪ（day）", "DJ diphthong eɪ (day)", "双元音 元音"),
+    ("aɪ", "双元音 aɪ（my）", "DJ diphthong aɪ (my)", "双元音 元音"),
+    ("ɔɪ", "双元音 ɔɪ（boy）", "DJ diphthong ɔɪ (boy)", "双元音 元音"),
+    ("əʊ", "双元音 əʊ（go）", "DJ diphthong əʊ (go)", "双元音 元音"),
+    ("aʊ", "双元音 aʊ（now）", "DJ diphthong aʊ (now)", "双元音 元音"),
+    ("ɪə", "双元音 ɪə（ear）", "DJ diphthong ɪə (ear)", "双元音 元音"),
+    ("eə", "双元音 eə（air）", "DJ diphthong eə (air)", "双元音 元音"),
+    ("ʊə", "双元音 ʊə（pure）", "DJ diphthong ʊə (pure)", "双元音 元音"),
+]
+DJ_CONSONANTS = [
+    ("p", "清爆破音 p（pen）", "DJ voiceless plosive p (pen)", "清辅音 爆破音 辅音"),
+    ("b", "浊爆破音 b（bed）", "DJ voiced plosive b (bed)", "浊辅音 爆破音 辅音"),
+    ("t", "清爆破音 t（ten）", "DJ voiceless plosive t (ten)", "清辅音 爆破音 辅音"),
+    ("d", "浊爆破音 d（dog）", "DJ voiced plosive d (dog)", "浊辅音 爆破音 辅音"),
+    ("k", "清爆破音 k（cat）", "DJ voiceless plosive k (cat)", "清辅音 爆破音 辅音"),
+    ("ɡ", "浊爆破音 ɡ（go）", "DJ voiced plosive ɡ (go)", "浊辅音 爆破音 辅音"),
+    ("f", "清摩擦音 f（fan）", "DJ voiceless fricative f (fan)", "清辅音 摩擦音 辅音"),
+    ("v", "浊摩擦音 v（van）", "DJ voiced fricative v (van)", "浊辅音 摩擦音 辅音"),
+    ("θ", "清摩擦音 θ（think）", "DJ voiceless fricative θ (think)", "清辅音 摩擦音 辅音"),
+    ("ð", "浊摩擦音 ð（this）", "DJ voiced fricative ð (this)", "浊辅音 摩擦音 辅音"),
+    ("s", "清摩擦音 s（sun）", "DJ voiceless fricative s (sun)", "清辅音 摩擦音 辅音"),
+    ("z", "浊摩擦音 z（zoo）", "DJ voiced fricative z (zoo)", "浊辅音 摩擦音 辅音"),
+    ("ʃ", "清摩擦音 ʃ（she）", "DJ voiceless fricative ʃ (she)", "清辅音 摩擦音 辅音"),
+    ("ʒ", "浊摩擦音 ʒ（vision）", "DJ voiced fricative ʒ (vision)", "浊辅音 摩擦音 辅音"),
+    ("h", "清摩擦音 h（hot）", "DJ voiceless fricative h (hot)", "清辅音 摩擦音 辅音"),
+    ("tʃ", "清塞擦音 tʃ（chair）", "DJ voiceless affricate tʃ (chair)", "清辅音 破擦音 辅音"),
+    ("dʒ", "浊塞擦音 dʒ（join）", "DJ voiced affricate dʒ (join)", "浊辅音 破擦音 辅音"),
+    ("tr", "清辅音连缀 tr（tree）", "DJ consonant cluster tr (tree)", "清辅音 破擦音 辅音"),
+    ("dr", "浊辅音连缀 dr（dry）", "DJ consonant cluster dr (dry)", "浊辅音 破擦音 辅音"),
+    ("ts", "清辅音连缀 ts（cats）", "DJ consonant cluster ts (cats)", "清辅音 破擦音 辅音"),
+    ("dz", "浊辅音连缀 dz（beds）", "DJ consonant cluster dz (beds)", "浊辅音 破擦音 辅音"),
+    ("m", "鼻音 m（man）", "DJ nasal m (man)", "浊辅音 鼻音 辅音"),
+    ("n", "鼻音 n（no）", "DJ nasal n (no)", "浊辅音 鼻音 辅音"),
+    ("ŋ", "鼻音 ŋ（sing）", "DJ nasal ŋ (sing)", "浊辅音 鼻音 辅音"),
+    ("l", "边音 l（light）", "DJ lateral l (light)", "浊辅音 流音 边音 辅音"),
+    ("r", "近音 r（red）", "DJ approximant r (red)", "浊辅音 流音 辅音"),
+    ("j", "半元音 j（yes）", "DJ semivowel j (yes)", "浊辅音 半元音 辅音"),
+    ("w", "半元音 w（we）", "DJ semivowel w (we)", "浊辅音 半元音 辅音"),
+]
+KK_VOWELS = [
+    ("i", "前元音 i（seat）", "KK high front vowel i (seat)", "单元音 元音"),
+    ("ɪ", "前元音 ɪ（sit）", "KK near-high front vowel ɪ (sit)", "单元音 元音"),
+    ("e", "前元音 e（late）", "KK mid front vowel e (late)", "单元音 元音"),
+    ("ɛ", "前元音 ɛ（bed）", "KK open-mid front vowel ɛ (bed)", "单元音 元音"),
+    ("æ", "前元音 æ（cat）", "KK near-open front vowel æ (cat)", "单元音 元音"),
+    ("ə", "中央元音 ə（about）", "KK schwa ə (about)", "短元音 弱读 单元音 元音"),
+    ("ʌ", "中元音 ʌ（cut）", "KK open-mid central vowel ʌ (cut)", "单元音 元音"),
+    ("ɝ", "卷舌元音 ɝ（bird）", "KK stressed rhotic vowel ɝ (bird)", "卷舌 单元音 元音"),
+    ("ɚ", "卷舌元音 ɚ（teacher）", "KK unstressed rhotic vowel ɚ (teacher)", "卷舌 单元音 元音"),
+    ("u", "后元音 u（food）", "KK high back vowel u (food)", "单元音 元音"),
+    ("ʊ", "后元音 ʊ（good）", "KK near-high back vowel ʊ (good)", "单元音 元音"),
+    ("o", "后元音 o（go）", "KK mid back vowel o (go)", "单元音 元音"),
+    ("ɔ", "后元音 ɔ（law）", "KK open-mid back vowel ɔ (law)", "单元音 元音"),
+    ("ɑ", "后元音 ɑ（hot）", "KK low back vowel ɑ (hot)", "单元音 元音"),
+    ("aɪ", "双元音 aɪ（bike）", "KK diphthong aɪ (bike)", "双元音 元音"),
+    ("aʊ", "双元音 aʊ（house）", "KK diphthong aʊ (house)", "双元音 元音"),
+    ("ɔɪ", "双元音 ɔɪ（boy）", "KK diphthong ɔɪ (boy)", "双元音 元音"),
+]
+KK_CONSONANTS = [
+    ("p", "清爆破音 p（pen）", "KK voiceless plosive p (pen)", "清辅音 爆破音 辅音"),
+    ("b", "浊爆破音 b（bed）", "KK voiced plosive b (bed)", "浊辅音 爆破音 辅音"),
+    ("t", "清爆破音 t（ten）", "KK voiceless plosive t (ten)", "清辅音 爆破音 辅音"),
+    ("d", "浊爆破音 d（day）", "KK voiced plosive d (day)", "浊辅音 爆破音 辅音"),
+    ("k", "清爆破音 k（cap）", "KK voiceless plosive k (cap)", "清辅音 爆破音 辅音"),
+    ("ɡ", "浊爆破音 ɡ（go）", "KK voiced plosive ɡ (go)", "浊辅音 爆破音 辅音"),
+    ("f", "清摩擦音 f（fan）", "KK voiceless fricative f (fan)", "清辅音 摩擦音 辅音"),
+    ("v", "浊摩擦音 v（van）", "KK voiced fricative v (van)", "浊辅音 摩擦音 辅音"),
+    ("θ", "清摩擦音 θ（think）", "KK voiceless fricative θ (think)", "清辅音 摩擦音 辅音"),
+    ("ð", "浊摩擦音 ð（this）", "KK voiced fricative ð (this)", "浊辅音 摩擦音 辅音"),
+    ("s", "清摩擦音 s（say）", "KK voiceless fricative s (say)", "清辅音 摩擦音 辅音"),
+    ("z", "浊摩擦音 z（zone）", "KK voiced fricative z (zone)", "浊辅音 摩擦音 辅音"),
+    ("ʃ", "清摩擦音 ʃ（she）", "KK voiceless fricative ʃ (she)", "清辅音 摩擦音 辅音"),
+    ("ʒ", "浊摩擦音 ʒ（vision）", "KK voiced fricative ʒ (vision)", "浊辅音 摩擦音 辅音"),
+    ("h", "清摩擦音 h（hot）", "KK voiceless fricative h (hot)", "清辅音 摩擦音 辅音"),
+    ("tʃ", "清塞擦音 tʃ（chair）", "KK voiceless affricate tʃ (chair)", "清辅音 破擦音 辅音"),
+    ("dʒ", "浊塞擦音 dʒ（joy）", "KK voiced affricate dʒ (joy)", "浊辅音 破擦音 辅音"),
+    ("m", "鼻音 m（man）", "KK nasal m (man)", "浊辅音 鼻音 辅音"),
+    ("n", "鼻音 n（night）", "KK nasal n (night)", "浊辅音 鼻音 辅音"),
+    ("ŋ", "鼻音 ŋ（sing）", "KK nasal ŋ (sing)", "浊辅音 鼻音 辅音"),
+    ("l", "流音 l（light）", "KK liquid l (light)", "浊辅音 流音 辅音"),
+    ("r", "流音 r（red）", "KK liquid r (red)", "浊辅音 流音 辅音"),
+    ("j", "半元音 j（yes）", "KK semivowel j (yes)", "浊辅音 半元音 辅音"),
+    ("w", "半元音 w（we）", "KK semivowel w (we)", "浊辅音 半元音 辅音"),
+]
+
+
+def addphonetic(entries, seen):
+    # IPA 扩展区：元音、辅音和变音符号
+    for cp in range(0x0250, 0x02B0):
+        ch = chr(cp)
+        if unicodedata.category(ch)[0] in "CZ":
+            continue
+        en = unicodedata.name(ch, "").lower()
+        zh = IPA_ZH.get(cp, "IPA 音标 " + ch)
+        kw = "ipa 国际音标 音标 " + ("元音" if cp in IPA_VOWELS else "辅音")
+        add_lang(entries, seen, ch, "I", "IPA 音标", "IPA Symbols", zh, en, kw, dup=True)
+
+    # 修饰字母：送气、重音、长音、声调等
+    for cp in range(0x02B0, 0x0300):
+        ch = chr(cp)
+        if unicodedata.category(ch)[0] in "CZ":
+            continue
+        en = unicodedata.name(ch, "").lower()
+        zh = MOD_ZH.get(cp, "IPA 修饰字母 " + ch)
+        kw = ("ipa 国际音标 音标 修饰字母 " + MOD_KW.get(cp, "")).strip()
+        add_lang(entries, seen, ch, "I", "IPA 修饰字母", "IPA Modifier Letters", zh, en, kw, dup=True)
+
+    # 英语音标：英式 DJ 与美式 KK 两个体系，每项直接插入完整音标
+    def addset(items, gzh, gen, tag):
+        for text, zh, en, kw in items:
+            add_lang(entries, seen, text, "I", gzh, gen, zh, en,
+                     kw + " " + tag + " " + text, dup=True)
+
+    addset(DJ_VOWELS, "英式音标 DJ 元音", "British DJ Vowels", "dj 英式音标 英语音标")
+    addset(DJ_CONSONANTS, "英式音标 DJ 辅音", "British DJ Consonants", "dj 英式音标 英语音标")
+    addset(KK_VOWELS, "美式音标 KK 元音", "American KK Vowels", "kk 美式音标 英语音标")
+    addset(KK_CONSONANTS, "美式音标 KK 辅音", "American KK Consonants", "kk 美式音标 英语音标")
+
+
+# 音标符号（IPA 国际音标 + 英语音标 DJ/KK）：在补充块之后追加，不影响通用符号原有的归属
 def main():
     entries = []
     seen = set()
@@ -637,6 +848,7 @@ def main():
             gzh, gen = block_of(cp)
             entries.append([ch, extra_cat(cp), gzh, gen, extra_zh(cp, ch, en), en, "", len(entries)])
 
+    addphonetic(entries, seen)
     apply_reclass(entries)
 
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
