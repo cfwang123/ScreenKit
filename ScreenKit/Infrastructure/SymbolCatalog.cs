@@ -113,6 +113,16 @@ static class SymbolCatalog {
 	public const char Rus = 'r';
 	public const char Kana = 'k';
 	public const char Zhuyin = 'z';
+	public const char Unit = 'u';
+	public const char Currency = 'c';
+	public const char Fraction = 'q';
+	public const char Circled = 'o';
+	public const char Math = 'm';
+	public const char Arrow = 'h';
+	public const char Shape = 's';
+	public const char Box = 'd';
+	public const char Tech = 'x';
+	public const char Play = 'j';
 
 	static readonly object gate = new();
 	static List<SymEntry> all;
@@ -197,6 +207,16 @@ static class SymbolCatalog {
 		Rus => Loc.T("sym.rus"),
 		Kana => Loc.T("sym.kana"),
 		Zhuyin => Loc.T("sym.zhuyin"),
+		Unit => Loc.T("sym.unit"),
+		Currency => Loc.T("sym.currency"),
+		Fraction => Loc.T("sym.fraction"),
+		Circled => Loc.T("sym.circled"),
+		Math => Loc.T("sym.math"),
+		Arrow => Loc.T("sym.arrow"),
+		Shape => Loc.T("sym.shape"),
+		Box => Loc.T("sym.box"),
+		Tech => Loc.T("sym.tech"),
+		Play => Loc.T("sym.play"),
 		_ => Loc.T("sym.all"),
 	};
 

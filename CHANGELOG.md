@@ -62,6 +62,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 #### Added
 
 - Symbol panel: added a Greek alphabet category after Pinyin, with uppercase, lowercase and accented letters
+- Symbol panel: add categories for units, currency, fractions, circled numbers, math, arrows, shapes, box drawing, technical symbols, and playing cards/mahjong
 
 #### Changed
 
@@ -73,6 +74,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 #### 新增
 
 - 符号输入面板：拼音之后新增希腊字母分类，收录大小写及常见带重音变体
+- 符号输入面板：新增单位、货币、分数、带圈数字、数学、箭头、形状、制表符、技术符号、扑克麻将分类
 
 #### 变更
 

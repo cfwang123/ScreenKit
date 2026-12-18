@@ -107,6 +107,16 @@ public partial class SymbolWindow : Window {
 		cbcatrus.Content = Loc.T("sym.rus");
 		cbcatkana.Content = Loc.T("sym.kana");
 		cbcatzhuyin.Content = Loc.T("sym.zhuyin");
+		cbcatunit.Content = Loc.T("sym.unit");
+		cbcatcur.Content = Loc.T("sym.currency");
+		cbcatfrac.Content = Loc.T("sym.fraction");
+		cbcatcircle.Content = Loc.T("sym.circled");
+		cbcatmath.Content = Loc.T("sym.math");
+		cbcatarrow.Content = Loc.T("sym.arrow");
+		cbcatshape.Content = Loc.T("sym.shape");
+		cbcatbox.Content = Loc.T("sym.box");
+		cbcattech.Content = Loc.T("sym.tech");
+		cbcatplay.Content = Loc.T("sym.play");
 	}
 
 	int calcCols() {

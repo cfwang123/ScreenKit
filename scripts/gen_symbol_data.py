@@ -178,7 +178,74 @@ UNIT_ZH = {
     0x33D1: "自然对数", 0x33D2: "常用对数", 0x33D3: "勒克斯", 0x33D4: "毫巴（信）",
     0x33D5: "兆英寸", 0x33D6: "摩尔", 0x33D7: "酸碱度", 0x33D8: "下午", 0x33D9: "百万分率",
     0x33DA: "百万兆", 0x33DB: "球面度", 0x33DC: "西弗", 0x33DD: "韦伯",
+    0x3371: "百帕", 0x3372: "十（da）", 0x3373: "天文单位", 0x3374: "巴",
+    0x3376: "秒差距", 0x3377: "分米", 0x3378: "平方分米", 0x3379: "立方分米",
+    0x337A: "国际单位",
+    0x33DE: "伏特每米", 0x33DF: "安培每米", 0x33FF: "伽",
 }
+
+# 新分类（符号面板左侧）：在数据生成后统一改 cat 字段和分组名
+# 单位：33xx 单位块（去掉上午/公司/年号等非单位词）、33DE/33DF/33FF、常用独立单位符号
+UNIT_CPS = (
+    set(range(0x3371, 0x337B))
+    | (set(range(0x3380, 0x33DE)) - {0x33C2, 0x33C7, 0x33CD, 0x33D1, 0x33D2, 0x33D8})
+    | {0x33DE, 0x33DF, 0x33FF, 0x00B0, 0x2103, 0x2109, 0x2126, 0x212A, 0x212B}
+)
+FRAC_CPS = {0x00BC, 0x00BD, 0x00BE} | set(range(0x2150, 0x2160))
+CUR_CPS = set(range(0x20A0, 0x20D0)) | {0x0024, 0x00A2, 0x00A3, 0x00A4, 0x00A5}
+SHAPE_WORDS = ("SQUARE", "DIAMOND", "LOZENGE", "ELLIPSE", "HEXAGON", "PENTAGON",
+               "CIRCLE", "STAR", "OVAL", "CUSP", "TRIANGLE", "OCTAGON", "PENTAGON")
+MATH_RANGES = ((0x2200, 0x22FF), (0x27C0, 0x27EF), (0x2980, 0x29FF), (0x2A00, 0x2AFF))
+SHAPE_RANGES = ((0x2580, 0x259F), (0x25A0, 0x25FF), (0x1F780, 0x1F7FF))
+PLAY_RANGES = ((0x1F000, 0x1F02F), (0x1F0A0, 0x1F0FF))
+
+
+def reclass(cp, ch, cat):
+    """返回 (新 cat, group_zh, group_en)；不改则返回 None。只动符号(y)/数字(n)。"""
+    if cat not in ("y", "n"):
+        return None
+    if cat == "n":
+        if cp in FRAC_CPS:
+            return "q", None, None
+        if 0x2460 <= cp <= 0x24FF or 0x1F100 <= cp <= 0x1F1FF:
+            if unicodedata.category(ch) == "No":
+                return "o", None, None
+        return None
+    name = unicodedata.name(ch, "")
+    if any(a <= cp <= b for a, b in PLAY_RANGES):
+        return "j", None, None
+    if cp in UNIT_CPS:
+        return "u", "计量单位", "Units"
+    if cp in CUR_CPS:
+        return "c", "货币符号", "Currency Symbols"
+    if any(a <= cp <= b for a, b in SHAPE_RANGES):
+        return "s", None, None
+    if 0x2B00 <= cp <= 0x2BFF and any(w in name for w in SHAPE_WORDS):
+        return "s", None, None
+    if "ARROW" in name:
+        return "h", None, None
+    if any(a <= cp <= b for a, b in MATH_RANGES):
+        return "m", None, None
+    if 0x2500 <= cp <= 0x257F:
+        return "d", None, None
+    if 0x2300 <= cp <= 0x23FF:
+        return "x", None, None
+    return None
+
+
+def apply_reclass(entries):
+    for e in entries:
+        text = e[0]
+        if not text:
+            continue
+        cp = ord(text[0])
+        got = reclass(cp, text[0], e[1])
+        if got is None:
+            continue
+        e[1] = got[0]
+        if got[1]:
+            e[2] = got[1]
+            e[3] = got[2]
 
 
 def block_of(cp):
@@ -497,6 +564,8 @@ def main():
             seen.add(ch)
             gzh, gen = block_of(cp)
             entries.append([ch, extra_cat(cp), gzh, gen, extra_zh(cp, ch, en), en, "", len(entries)])
+
+    apply_reclass(entries)
 
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         imgi = 0
