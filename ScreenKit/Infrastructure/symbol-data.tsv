@@ -10099,3 +10099,103 @@ w	I	美式音标 KK 辅音	American KK Consonants	半元音 w（we）	KK semivow
 🈳	l	带圈字母数字	Enclosed Alphanumerics	日文的“有空位”按钮	Japanese “vacancy” button	button | ideograph | Japanese | vacancy | 日文 | 日文的“有空位”按钮 | 日本 | 日语 | 有空位 | 空 | 空位 | 空闲 | 表意文字	1614	1614	1614
 🈺	l	带圈字母数字	Enclosed Alphanumerics	日文的“开始营业”按钮	Japanese “open for business” button	business | button | ideograph | Japanese | open | 开门 | 按键 | 日文 | 日文的“开始营业”按钮 | 日本 | 营 | 营业 | 营业中 | 表意文字	1617	1617	1617
 🈵	l	带圈字母数字	Enclosed Alphanumerics	日文的“没有空位”按钮	Japanese “no vacancy” button	button | ideograph | Japanese | no | vacancy | 座位 | 按键 | 日文 | 日文的“没有空位”按钮 | 日本 | 满 | 表意文字	1618	1618	1618
+!	P	英文标点	English Punctuation	感叹号	EXCLAMATION MARK	English punctuation 英文标点 英文 标点	10101	-1
+"	P	英文标点	English Punctuation	双引号	QUOTATION MARK	English punctuation 英文标点 英文 标点	10102	-1
+#	P	英文标点	English Punctuation	井号	NUMBER SIGN	English punctuation 英文标点 英文 标点	10103	-1
+$	P	英文标点	English Punctuation	美元符号	DOLLAR SIGN	English punctuation 英文标点 英文 标点	10104	-1
+%	P	英文标点	English Punctuation	百分号	PERCENT SIGN	English punctuation 英文标点 英文 标点	10105	-1
+&	P	英文标点	English Punctuation	和号	AMPERSAND	English punctuation 英文标点 英文 标点	10106	-1
+'	P	英文标点	English Punctuation	单引号	APOSTROPHE	English punctuation 英文标点 英文 标点	10107	-1
+(	P	英文标点	English Punctuation	左圆括号	LEFT PARENTHESIS	English punctuation 英文标点 英文 标点	10108	-1
+)	P	英文标点	English Punctuation	右圆括号	RIGHT PARENTHESIS	English punctuation 英文标点 英文 标点	10109	-1
+*	P	英文标点	English Punctuation	星号	ASTERISK	English punctuation 英文标点 英文 标点	10110	-1
++	P	英文标点	English Punctuation	加号	PLUS SIGN	English punctuation 英文标点 英文 标点	10111	-1
+,	P	英文标点	English Punctuation	逗号	COMMA	English punctuation 英文标点 英文 标点	10112	-1
+-	P	英文标点	English Punctuation	连字符-减号	HYPHEN-MINUS	English punctuation 英文标点 英文 标点	10113	-1
+.	P	英文标点	English Punctuation	句点	FULL STOP	English punctuation 英文标点 英文 标点	10114	-1
+/	P	英文标点	English Punctuation	斜杠	SOLIDUS	English punctuation 英文标点 英文 标点	10115	-1
+:	P	英文标点	English Punctuation	冒号	COLON	English punctuation 英文标点 英文 标点	10116	-1
+;	P	英文标点	English Punctuation	分号	SEMICOLON	English punctuation 英文标点 英文 标点	10117	-1
+<	P	英文标点	English Punctuation	小于号	LESS-THAN SIGN	English punctuation 英文标点 英文 标点	10118	-1
+=	P	英文标点	English Punctuation	等号	EQUALS SIGN	English punctuation 英文标点 英文 标点	10119	-1
+>	P	英文标点	English Punctuation	大于号	GREATER-THAN SIGN	English punctuation 英文标点 英文 标点	10120	-1
+?	P	英文标点	English Punctuation	问号	QUESTION MARK	English punctuation 英文标点 英文 标点	10121	-1
+@	P	英文标点	English Punctuation	艾特符号	COMMERCIAL AT	English punctuation 英文标点 英文 标点	10122	-1
+[	P	英文标点	English Punctuation	左方括号	LEFT SQUARE BRACKET	English punctuation 英文标点 英文 标点	10123	-1
+\	P	英文标点	English Punctuation	反斜杠	REVERSE SOLIDUS	English punctuation 英文标点 英文 标点	10124	-1
+]	P	英文标点	English Punctuation	右方括号	RIGHT SQUARE BRACKET	English punctuation 英文标点 英文 标点	10125	-1
+^	P	英文标点	English Punctuation	脱字符	CIRCUMFLEX ACCENT	English punctuation 英文标点 英文 标点	10126	-1
+_	P	英文标点	English Punctuation	下划线	LOW LINE	English punctuation 英文标点 英文 标点	10127	-1
+`	P	英文标点	English Punctuation	反引号	GRAVE ACCENT	English punctuation 英文标点 英文 标点	10128	-1
+{	P	英文标点	English Punctuation	左花括号	LEFT CURLY BRACKET	English punctuation 英文标点 英文 标点	10129	-1
+|	P	英文标点	English Punctuation	竖线	VERTICAL LINE	English punctuation 英文标点 英文 标点	10130	-1
+}	P	英文标点	English Punctuation	右花括号	RIGHT CURLY BRACKET	English punctuation 英文标点 英文 标点	10131	-1
+~	P	英文标点	English Punctuation	波浪号	TILDE	English punctuation 英文标点 英文 标点	10132	-1
+，	C	中文常用标点	Common Chinese Punctuation	全角逗号	FULLWIDTH COMMA	Chinese punctuation 中文常用标点 中文 标点	10133	-1
+。	C	中文常用标点	Common Chinese Punctuation	句号	IDEOGRAPHIC FULL STOP	Chinese punctuation 中文常用标点 中文 标点	10134	-1
+、	C	中文常用标点	Common Chinese Punctuation	顿号	IDEOGRAPHIC COMMA	Chinese punctuation 中文常用标点 中文 标点	10135	-1
+；	C	中文常用标点	Common Chinese Punctuation	全角分号	FULLWIDTH SEMICOLON	Chinese punctuation 中文常用标点 中文 标点	10136	-1
+：	C	中文常用标点	Common Chinese Punctuation	全角冒号	FULLWIDTH COLON	Chinese punctuation 中文常用标点 中文 标点	10137	-1
+？	C	中文常用标点	Common Chinese Punctuation	全角问号	FULLWIDTH QUESTION MARK	Chinese punctuation 中文常用标点 中文 标点	10138	-1
+！	C	中文常用标点	Common Chinese Punctuation	全角感叹号	FULLWIDTH EXCLAMATION MARK	Chinese punctuation 中文常用标点 中文 标点	10139	-1
+“	C	中文常用标点	Common Chinese Punctuation	左双引号	LEFT DOUBLE QUOTATION MARK	Chinese punctuation 中文常用标点 中文 标点	10140	-1
+”	C	中文常用标点	Common Chinese Punctuation	右双引号	RIGHT DOUBLE QUOTATION MARK	Chinese punctuation 中文常用标点 中文 标点	10141	-1
+‘	C	中文常用标点	Common Chinese Punctuation	左单引号	LEFT SINGLE QUOTATION MARK	Chinese punctuation 中文常用标点 中文 标点	10142	-1
+’	C	中文常用标点	Common Chinese Punctuation	右单引号	RIGHT SINGLE QUOTATION MARK	Chinese punctuation 中文常用标点 中文 标点	10143	-1
+（	C	中文常用标点	Common Chinese Punctuation	全角左圆括号	FULLWIDTH LEFT PARENTHESIS	Chinese punctuation 中文常用标点 中文 标点	10144	-1
+）	C	中文常用标点	Common Chinese Punctuation	全角右圆括号	FULLWIDTH RIGHT PARENTHESIS	Chinese punctuation 中文常用标点 中文 标点	10145	-1
+【	C	中文常用标点	Common Chinese Punctuation	左黑方括号	LEFT BLACK LENTICULAR BRACKET	Chinese punctuation 中文常用标点 中文 标点	10146	-1
+】	C	中文常用标点	Common Chinese Punctuation	右黑方括号	RIGHT BLACK LENTICULAR BRACKET	Chinese punctuation 中文常用标点 中文 标点	10147	-1
+《	C	中文常用标点	Common Chinese Punctuation	左双尖括号	LEFT DOUBLE ANGLE BRACKET	Chinese punctuation 中文常用标点 中文 标点	10148	-1
+》	C	中文常用标点	Common Chinese Punctuation	右双尖括号	RIGHT DOUBLE ANGLE BRACKET	Chinese punctuation 中文常用标点 中文 标点	10149	-1
+〈	C	中文常用标点	Common Chinese Punctuation	左尖括号	LEFT ANGLE BRACKET	Chinese punctuation 中文常用标点 中文 标点	10150	-1
+〉	C	中文常用标点	Common Chinese Punctuation	右尖括号	RIGHT ANGLE BRACKET	Chinese punctuation 中文常用标点 中文 标点	10151	-1
+〔	C	中文常用标点	Common Chinese Punctuation	左龟甲括号	LEFT TORTOISE SHELL BRACKET	Chinese punctuation 中文常用标点 中文 标点	10152	-1
+〕	C	中文常用标点	Common Chinese Punctuation	右龟甲括号	RIGHT TORTOISE SHELL BRACKET	Chinese punctuation 中文常用标点 中文 标点	10153	-1
+…	C	中文常用标点	Common Chinese Punctuation	省略号	HORIZONTAL ELLIPSIS	Chinese punctuation 中文常用标点 中文 标点	10154	-1
+—	C	中文常用标点	Common Chinese Punctuation	长破折号	EM DASH	Chinese punctuation 中文常用标点 中文 标点	10155	-1
+·	C	中文常用标点	Common Chinese Punctuation	间隔号	MIDDLE DOT	pinyin 拼音 声调 隔音 Chinese punctuation 中文常用标点 中文 标点	10156	-1
+～	C	中文常用标点	Common Chinese Punctuation	全角波浪号	FULLWIDTH TILDE	Chinese punctuation 中文常用标点 中文 标点	10157	-1
+「	C	中文常用标点	Common Chinese Punctuation	左角括号	LEFT CORNER BRACKET	Chinese punctuation 中文常用标点 中文 标点	10158	-1
+」	C	中文常用标点	Common Chinese Punctuation	右角括号	RIGHT CORNER BRACKET	Chinese punctuation 中文常用标点 中文 标点	10159	-1
+『	C	中文常用标点	Common Chinese Punctuation	左白角括号	LEFT WHITE CORNER BRACKET	Chinese punctuation 中文常用标点 中文 标点	10160	-1
+』	C	中文常用标点	Common Chinese Punctuation	右白角括号	RIGHT WHITE CORNER BRACKET	Chinese punctuation 中文常用标点 中文 标点	10161	-1
+、	J	日文常用标点	Common Japanese Punctuation	顿号	IDEOGRAPHIC COMMA	Japanese punctuation 日文常用标点 日文 标点	10162	-1
+。	J	日文常用标点	Common Japanese Punctuation	句号	IDEOGRAPHIC FULL STOP	Japanese punctuation 日文常用标点 日文 标点	10163	-1
+・	J	日文常用标点	Common Japanese Punctuation	中点（间隔号）	KATAKANA MIDDLE DOT	japanese kana hiragana katakana 日文 假名 平假名 片假名 Japanese punctuation 日文常用标点 日文 标点	10164	-1
+「	J	日文常用标点	Common Japanese Punctuation	左角括号	LEFT CORNER BRACKET	Japanese punctuation 日文常用标点 日文 标点	10165	-1
+」	J	日文常用标点	Common Japanese Punctuation	右角括号	RIGHT CORNER BRACKET	Japanese punctuation 日文常用标点 日文 标点	10166	-1
+『	J	日文常用标点	Common Japanese Punctuation	左白角括号	LEFT WHITE CORNER BRACKET	Japanese punctuation 日文常用标点 日文 标点	10167	-1
+』	J	日文常用标点	Common Japanese Punctuation	右白角括号	RIGHT WHITE CORNER BRACKET	Japanese punctuation 日文常用标点 日文 标点	10168	-1
+（	J	日文常用标点	Common Japanese Punctuation	全角左圆括号	FULLWIDTH LEFT PARENTHESIS	Japanese punctuation 日文常用标点 日文 标点	10169	-1
+）	J	日文常用标点	Common Japanese Punctuation	全角右圆括号	FULLWIDTH RIGHT PARENTHESIS	Japanese punctuation 日文常用标点 日文 标点	10170	-1
+［	J	日文常用标点	Common Japanese Punctuation	全角左方括号	FULLWIDTH LEFT SQUARE BRACKET	Japanese punctuation 日文常用标点 日文 标点	10171	-1
+］	J	日文常用标点	Common Japanese Punctuation	全角右方括号	FULLWIDTH RIGHT SQUARE BRACKET	Japanese punctuation 日文常用标点 日文 标点	10172	-1
+｛	J	日文常用标点	Common Japanese Punctuation	全角左花括号	FULLWIDTH LEFT CURLY BRACKET	Japanese punctuation 日文常用标点 日文 标点	10173	-1
+｝	J	日文常用标点	Common Japanese Punctuation	全角右花括号	FULLWIDTH RIGHT CURLY BRACKET	Japanese punctuation 日文常用标点 日文 标点	10174	-1
+【	J	日文常用标点	Common Japanese Punctuation	左黑方括号	LEFT BLACK LENTICULAR BRACKET	Japanese punctuation 日文常用标点 日文 标点	10175	-1
+】	J	日文常用标点	Common Japanese Punctuation	右黑方括号	RIGHT BLACK LENTICULAR BRACKET	Japanese punctuation 日文常用标点 日文 标点	10176	-1
+〈	J	日文常用标点	Common Japanese Punctuation	左尖括号	LEFT ANGLE BRACKET	Japanese punctuation 日文常用标点 日文 标点	10177	-1
+〉	J	日文常用标点	Common Japanese Punctuation	右尖括号	RIGHT ANGLE BRACKET	Japanese punctuation 日文常用标点 日文 标点	10178	-1
+《	J	日文常用标点	Common Japanese Punctuation	左双尖括号	LEFT DOUBLE ANGLE BRACKET	Japanese punctuation 日文常用标点 日文 标点	10179	-1
+》	J	日文常用标点	Common Japanese Punctuation	右双尖括号	RIGHT DOUBLE ANGLE BRACKET	Japanese punctuation 日文常用标点 日文 标点	10180	-1
+〜	J	日文常用标点	Common Japanese Punctuation	波浪破折号	WAVE DASH	Japanese punctuation 日文常用标点 日文 标点	10181	-1
+～	J	日文常用标点	Common Japanese Punctuation	全角波浪号	FULLWIDTH TILDE	Japanese punctuation 日文常用标点 日文 标点	10182	-1
+…	J	日文常用标点	Common Japanese Punctuation	省略号	HORIZONTAL ELLIPSIS	Japanese punctuation 日文常用标点 日文 标点	10183	-1
+‥	J	日文常用标点	Common Japanese Punctuation	三点	TWO DOT LEADER	Japanese punctuation 日文常用标点 日文 标点	10184	-1
+—	J	日文常用标点	Common Japanese Punctuation	长破折号	EM DASH	Japanese punctuation 日文常用标点 日文 标点	10185	-1
+―	J	日文常用标点	Common Japanese Punctuation	水平线	HORIZONTAL BAR	Japanese punctuation 日文常用标点 日文 标点	10186	-1
+！	J	日文常用标点	Common Japanese Punctuation	全角感叹号	FULLWIDTH EXCLAMATION MARK	Japanese punctuation 日文常用标点 日文 标点	10187	-1
+？	J	日文常用标点	Common Japanese Punctuation	全角问号	FULLWIDTH QUESTION MARK	Japanese punctuation 日文常用标点 日文 标点	10188	-1
+：	J	日文常用标点	Common Japanese Punctuation	全角冒号	FULLWIDTH COLON	Japanese punctuation 日文常用标点 日文 标点	10189	-1
+；	J	日文常用标点	Common Japanese Punctuation	全角分号	FULLWIDTH SEMICOLON	Japanese punctuation 日文常用标点 日文 标点	10190	-1
+，	J	日文常用标点	Common Japanese Punctuation	全角逗号	FULLWIDTH COMMA	Japanese punctuation 日文常用标点 日文 标点	10191	-1
+．	J	日文常用标点	Common Japanese Punctuation	全角句点	FULLWIDTH FULL STOP	Japanese punctuation 日文常用标点 日文 标点	10192	-1
+／	J	日文常用标点	Common Japanese Punctuation	全角斜杠	FULLWIDTH SOLIDUS	Japanese punctuation 日文常用标点 日文 标点	10193	-1
+＼	J	日文常用标点	Common Japanese Punctuation	全角反斜杠	FULLWIDTH REVERSE SOLIDUS	Japanese punctuation 日文常用标点 日文 标点	10194	-1
+｜	J	日文常用标点	Common Japanese Punctuation	全角竖线	FULLWIDTH VERTICAL LINE	Japanese punctuation 日文常用标点 日文 标点	10195	-1
+｡	J	日文常用标点	Common Japanese Punctuation	半角句号	HALFWIDTH IDEOGRAPHIC FULL STOP	Japanese punctuation 日文常用标点 日文 标点	10196	-1
+｢	J	日文常用标点	Common Japanese Punctuation	半角左角括号	HALFWIDTH LEFT CORNER BRACKET	Japanese punctuation 日文常用标点 日文 标点	10197	-1
+｣	J	日文常用标点	Common Japanese Punctuation	半角右角括号	HALFWIDTH RIGHT CORNER BRACKET	Japanese punctuation 日文常用标点 日文 标点	10198	-1
+､	J	日文常用标点	Common Japanese Punctuation	半角顿号	HALFWIDTH IDEOGRAPHIC COMMA	Japanese punctuation 日文常用标点 日文 标点	10199	-1
+･	J	日文常用标点	Common Japanese Punctuation	半角中点	HALFWIDTH KATAKANA MIDDLE DOT	Japanese punctuation 日文常用标点 日文 标点	10200	-1

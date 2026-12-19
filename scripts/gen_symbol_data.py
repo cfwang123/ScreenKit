@@ -914,6 +914,41 @@ def addnewcats(entries, seen):
                  "埃及圣书体 " + suffix, nm.lower(), "埃及 圣书体 象形文字 egyptian hieroglyph", dup=True)
 
 
+EN_PUNCT = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~"
+ZH_PUNCT = "，。、；：？！“”‘’（）【】《》〈〉〔〕…—·～「」『』"
+JP_PUNCT = "、。・「」『』（）［］｛｝【】〈〉《》〜～…‥—―！？：；，．／＼｜｡｢｣､･"
+PUNCT_ZH = {
+    0x00B7: "间隔号", 0x30FB: "中点（间隔号）", 0xFF61: "半角句号",
+    0xFF62: "半角左角括号", 0xFF63: "半角右角括号", 0xFF64: "半角顿号", 0xFF65: "半角中点",
+}
+PUNCT_EN = {
+    0x00B7: "MIDDLE DOT", 0x30FB: "KATAKANA MIDDLE DOT",
+    0xFF61: "HALFWIDTH IDEOGRAPHIC FULL STOP", 0xFF62: "HALFWIDTH LEFT CORNER BRACKET",
+    0xFF63: "HALFWIDTH RIGHT CORNER BRACKET", 0xFF64: "HALFWIDTH IDEOGRAPHIC COMMA",
+    0xFF65: "HALFWIDTH KATAKANA MIDDLE DOT",
+}
+
+
+def addpuncts(entries, seen):
+    src = {}
+    for e in entries:
+        if len(e[0]) == 1:
+            src.setdefault(e[0], e)
+
+    def addset(chars, cat, gzh, gen, kw):
+        for ch in chars:
+            cp = ord(ch)
+            base = src.get(ch)
+            zh = PUNCT_ZH.get(cp) or (base[4] if base else extra_zh(cp, ch, unicodedata.name(ch, "")))
+            en = PUNCT_EN.get(cp) or (base[5] if base else unicodedata.name(ch, ""))
+            oldkw = base[6] if base else ""
+            add_lang(entries, seen, ch, cat, gzh, gen, zh, en, (oldkw + " " + kw).strip(), dup=True)
+
+    addset(EN_PUNCT, "P", "英文标点", "English Punctuation", "English punctuation 英文标点 英文 标点")
+    addset(ZH_PUNCT, "C", "中文常用标点", "Common Chinese Punctuation", "Chinese punctuation 中文常用标点 中文 标点")
+    addset(JP_PUNCT, "J", "日文常用标点", "Common Japanese Punctuation", "Japanese punctuation 日文常用标点 日文 标点")
+
+
 # 音标符号（IPA 国际音标 + 英语音标 DJ/KK）：在补充块之后追加，不影响通用符号原有的归属
 def main():
     entries = []
@@ -1008,6 +1043,8 @@ def main():
             e[1] = "F"
             e[2] = "全角ASCII"
             e[3] = "Fullwidth ASCII"
+
+    addpuncts(entries, seen)
 
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         imgi = 0

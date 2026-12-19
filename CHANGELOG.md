@@ -67,6 +67,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Symbol panel: add a Phonetics category with IPA symbols (vowels, consonants, modifiers) plus English phonetics in British DJ (48) and American KK (41) sets
 - Symbol panel: add English letters category under Text with Latin variants (basic a-z/A-Z excluded)
 - Symbol panel: add Math Alphanumerics, Braille, Domino Tiles and Egyptian Hieroglyphs categories
+- Symbol panel: add English, common Chinese and common Japanese punctuation subcategories under Punctuation & Symbols
 
 #### Changed
 
@@ -93,6 +94,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 符号输入面板：新增音标符号分类，收录 IPA 国际音标与修饰字母，以及英式 DJ（48 个）和美式 KK（41 个）英语音标
 - 符号面板：文字新增英文字母分类，收录拉丁字母各种变体（不含基本 a-z、A-Z）
 - 符号面板：新增数学字母、盲文、多米诺牌、埃及圣书体分类
+- 符号面板：标点与符号下新增英文标点、中文常用标点、日文常用标点三个子分类
 
 #### 变更
 
