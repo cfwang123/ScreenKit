@@ -3860,36 +3860,36 @@
 ❳	p	装饰符号	Dingbats	细右龟甲甲括号装饰	LIGHT RIGHT TORTOISE SHELL BRACKET ORNAMENT		3859	-1
 ❴	p	装饰符号	Dingbats	中左花括号括号装饰	MEDIUM LEFT CURLY BRACKET ORNAMENT		3860	-1
 ❵	p	装饰符号	Dingbats	中右花括号括号装饰	MEDIUM RIGHT CURLY BRACKET ORNAMENT		3861	-1
-❶	o	装饰符号	Dingbats	黑底带圈数字1	DINGBAT NEGATIVE CIRCLED DIGIT ONE		3862	-1
-❷	o	装饰符号	Dingbats	黑底带圈数字2	DINGBAT NEGATIVE CIRCLED DIGIT TWO		3863	-1
-❸	o	装饰符号	Dingbats	黑底带圈数字3	DINGBAT NEGATIVE CIRCLED DIGIT THREE		3864	-1
-❹	o	装饰符号	Dingbats	黑底带圈数字4	DINGBAT NEGATIVE CIRCLED DIGIT FOUR		3865	-1
-❺	o	装饰符号	Dingbats	黑底带圈数字5	DINGBAT NEGATIVE CIRCLED DIGIT FIVE		3866	-1
-❻	o	装饰符号	Dingbats	黑底带圈数字6	DINGBAT NEGATIVE CIRCLED DIGIT SIX		3867	-1
-❼	o	装饰符号	Dingbats	黑底带圈数字7	DINGBAT NEGATIVE CIRCLED DIGIT SEVEN		3868	-1
-❽	o	装饰符号	Dingbats	黑底带圈数字8	DINGBAT NEGATIVE CIRCLED DIGIT EIGHT		3869	-1
-❾	o	装饰符号	Dingbats	黑底带圈数字9	DINGBAT NEGATIVE CIRCLED DIGIT NINE		3870	-1
-❿	o	装饰符号	Dingbats	黑底带圈数字10	DINGBAT NEGATIVE CIRCLED NUMBER TEN		3871	-1
-➀	o	装饰符号	Dingbats	带圈无衬线数字1	DINGBAT CIRCLED SANS-SERIF DIGIT ONE		3872	-1
-➁	o	装饰符号	Dingbats	带圈无衬线数字2	DINGBAT CIRCLED SANS-SERIF DIGIT TWO		3873	-1
-➂	o	装饰符号	Dingbats	带圈无衬线数字3	DINGBAT CIRCLED SANS-SERIF DIGIT THREE		3874	-1
-➃	o	装饰符号	Dingbats	带圈无衬线数字4	DINGBAT CIRCLED SANS-SERIF DIGIT FOUR		3875	-1
-➄	o	装饰符号	Dingbats	带圈无衬线数字5	DINGBAT CIRCLED SANS-SERIF DIGIT FIVE		3876	-1
-➅	o	装饰符号	Dingbats	带圈无衬线数字6	DINGBAT CIRCLED SANS-SERIF DIGIT SIX		3877	-1
-➆	o	装饰符号	Dingbats	带圈无衬线数字7	DINGBAT CIRCLED SANS-SERIF DIGIT SEVEN		3878	-1
-➇	o	装饰符号	Dingbats	带圈无衬线数字8	DINGBAT CIRCLED SANS-SERIF DIGIT EIGHT		3879	-1
-➈	o	装饰符号	Dingbats	带圈无衬线数字9	DINGBAT CIRCLED SANS-SERIF DIGIT NINE		3880	-1
-➉	o	装饰符号	Dingbats	带圈无衬线数字10	DINGBAT CIRCLED SANS-SERIF NUMBER TEN		3881	-1
-➊	o	装饰符号	Dingbats	黑底带圈无衬线数字1	DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT ONE		3882	-1
-➋	o	装饰符号	Dingbats	黑底带圈无衬线数字2	DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT TWO		3883	-1
-➌	o	装饰符号	Dingbats	黑底带圈无衬线数字3	DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT THREE		3884	-1
-➍	o	装饰符号	Dingbats	黑底带圈无衬线数字4	DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT FOUR		3885	-1
-➎	o	装饰符号	Dingbats	黑底带圈无衬线数字5	DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT FIVE		3886	-1
-➏	o	装饰符号	Dingbats	黑底带圈无衬线数字6	DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT SIX		3887	-1
-➐	o	装饰符号	Dingbats	黑底带圈无衬线数字7	DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT SEVEN		3888	-1
-➑	o	装饰符号	Dingbats	黑底带圈无衬线数字8	DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT EIGHT		3889	-1
-➒	o	装饰符号	Dingbats	黑底带圈无衬线数字9	DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT NINE		3890	-1
-➓	o	装饰符号	Dingbats	黑底带圈无衬线数字10	DINGBAT NEGATIVE CIRCLED SANS-SERIF NUMBER TEN		3891	-1
+❶	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈数字1	DINGBAT NEGATIVE CIRCLED DIGIT ONE		3862	-1
+❷	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈数字2	DINGBAT NEGATIVE CIRCLED DIGIT TWO		3863	-1
+❸	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈数字3	DINGBAT NEGATIVE CIRCLED DIGIT THREE		3864	-1
+❹	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈数字4	DINGBAT NEGATIVE CIRCLED DIGIT FOUR		3865	-1
+❺	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈数字5	DINGBAT NEGATIVE CIRCLED DIGIT FIVE		3866	-1
+❻	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈数字6	DINGBAT NEGATIVE CIRCLED DIGIT SIX		3867	-1
+❼	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈数字7	DINGBAT NEGATIVE CIRCLED DIGIT SEVEN		3868	-1
+❽	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈数字8	DINGBAT NEGATIVE CIRCLED DIGIT EIGHT		3869	-1
+❾	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈数字9	DINGBAT NEGATIVE CIRCLED DIGIT NINE		3870	-1
+❿	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈数字10	DINGBAT NEGATIVE CIRCLED NUMBER TEN		3871	-1
+➀	o	带圈字母数字	Enclosed Alphanumerics	带圈无衬线数字1	DINGBAT CIRCLED SANS-SERIF DIGIT ONE		3872	-1
+➁	o	带圈字母数字	Enclosed Alphanumerics	带圈无衬线数字2	DINGBAT CIRCLED SANS-SERIF DIGIT TWO		3873	-1
+➂	o	带圈字母数字	Enclosed Alphanumerics	带圈无衬线数字3	DINGBAT CIRCLED SANS-SERIF DIGIT THREE		3874	-1
+➃	o	带圈字母数字	Enclosed Alphanumerics	带圈无衬线数字4	DINGBAT CIRCLED SANS-SERIF DIGIT FOUR		3875	-1
+➄	o	带圈字母数字	Enclosed Alphanumerics	带圈无衬线数字5	DINGBAT CIRCLED SANS-SERIF DIGIT FIVE		3876	-1
+➅	o	带圈字母数字	Enclosed Alphanumerics	带圈无衬线数字6	DINGBAT CIRCLED SANS-SERIF DIGIT SIX		3877	-1
+➆	o	带圈字母数字	Enclosed Alphanumerics	带圈无衬线数字7	DINGBAT CIRCLED SANS-SERIF DIGIT SEVEN		3878	-1
+➇	o	带圈字母数字	Enclosed Alphanumerics	带圈无衬线数字8	DINGBAT CIRCLED SANS-SERIF DIGIT EIGHT		3879	-1
+➈	o	带圈字母数字	Enclosed Alphanumerics	带圈无衬线数字9	DINGBAT CIRCLED SANS-SERIF DIGIT NINE		3880	-1
+➉	o	带圈字母数字	Enclosed Alphanumerics	带圈无衬线数字10	DINGBAT CIRCLED SANS-SERIF NUMBER TEN		3881	-1
+➊	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈无衬线数字1	DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT ONE		3882	-1
+➋	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈无衬线数字2	DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT TWO		3883	-1
+➌	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈无衬线数字3	DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT THREE		3884	-1
+➍	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈无衬线数字4	DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT FOUR		3885	-1
+➎	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈无衬线数字5	DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT FIVE		3886	-1
+➏	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈无衬线数字6	DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT SIX		3887	-1
+➐	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈无衬线数字7	DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT SEVEN		3888	-1
+➑	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈无衬线数字8	DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT EIGHT		3889	-1
+➒	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈无衬线数字9	DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT NINE		3890	-1
+➓	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈无衬线数字10	DINGBAT NEGATIVE CIRCLED SANS-SERIF NUMBER TEN		3891	-1
 ➔	h	装饰符号	Dingbats	粗宽头向右箭头	HEAVY WIDE-HEADED RIGHTWARDS ARROW		3892	-1
 ➘	h	装饰符号	Dingbats	粗南东箭头	HEAVY SOUTH EAST ARROW		3893	-1
 ➙	h	装饰符号	Dingbats	粗向右箭头	HEAVY RIGHTWARDS ARROW		3894	-1
@@ -6384,19 +6384,19 @@ _	p	ASCII 符号	Basic Latin	下划线	LOW LINE		5168	-1
 ￬	h	全角半角	Halfwidth and Fullwidth Forms		HALFWIDTH DOWNWARDS ARROW		6383	-1
 ￭	y	全角半角	Halfwidth and Fullwidth Forms		HALFWIDTH BLACK SQUARE		6384	-1
 ￮	y	全角半角	Halfwidth and Fullwidth Forms		HALFWIDTH WHITE CIRCLE		6385	-1
-🄀	o	带圈字母数字补充	Enclosed Alphanumeric Supplement	带句点数字0	DIGIT ZERO FULL STOP		6386	-1
-🄁	o	带圈字母数字补充	Enclosed Alphanumeric Supplement	带逗号数字0	DIGIT ZERO COMMA		6387	-1
-🄂	o	带圈字母数字补充	Enclosed Alphanumeric Supplement	带逗号数字1	DIGIT ONE COMMA		6388	-1
-🄃	o	带圈字母数字补充	Enclosed Alphanumeric Supplement	带逗号数字2	DIGIT TWO COMMA		6389	-1
-🄄	o	带圈字母数字补充	Enclosed Alphanumeric Supplement	带逗号数字3	DIGIT THREE COMMA		6390	-1
-🄅	o	带圈字母数字补充	Enclosed Alphanumeric Supplement	带逗号数字4	DIGIT FOUR COMMA		6391	-1
-🄆	o	带圈字母数字补充	Enclosed Alphanumeric Supplement	带逗号数字5	DIGIT FIVE COMMA		6392	-1
-🄇	o	带圈字母数字补充	Enclosed Alphanumeric Supplement	带逗号数字6	DIGIT SIX COMMA		6393	-1
-🄈	o	带圈字母数字补充	Enclosed Alphanumeric Supplement	带逗号数字7	DIGIT SEVEN COMMA		6394	-1
-🄉	o	带圈字母数字补充	Enclosed Alphanumeric Supplement	带逗号数字8	DIGIT EIGHT COMMA		6395	-1
-🄊	o	带圈字母数字补充	Enclosed Alphanumeric Supplement	带逗号数字9	DIGIT NINE COMMA		6396	-1
-🄋	o	带圈字母数字补充	Enclosed Alphanumeric Supplement		DINGBAT CIRCLED SANS-SERIF DIGIT ZERO		6397	-1
-🄌	o	带圈字母数字补充	Enclosed Alphanumeric Supplement		DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT ZERO		6398	-1
+🄀	o	带圈字母数字	Enclosed Alphanumerics	带句点数字0	DIGIT ZERO FULL STOP		6386	-1
+🄁	o	带圈字母数字	Enclosed Alphanumerics	带逗号数字0	DIGIT ZERO COMMA		6387	-1
+🄂	o	带圈字母数字	Enclosed Alphanumerics	带逗号数字1	DIGIT ONE COMMA		6388	-1
+🄃	o	带圈字母数字	Enclosed Alphanumerics	带逗号数字2	DIGIT TWO COMMA		6389	-1
+🄄	o	带圈字母数字	Enclosed Alphanumerics	带逗号数字3	DIGIT THREE COMMA		6390	-1
+🄅	o	带圈字母数字	Enclosed Alphanumerics	带逗号数字4	DIGIT FOUR COMMA		6391	-1
+🄆	o	带圈字母数字	Enclosed Alphanumerics	带逗号数字5	DIGIT FIVE COMMA		6392	-1
+🄇	o	带圈字母数字	Enclosed Alphanumerics	带逗号数字6	DIGIT SIX COMMA		6393	-1
+🄈	o	带圈字母数字	Enclosed Alphanumerics	带逗号数字7	DIGIT SEVEN COMMA		6394	-1
+🄉	o	带圈字母数字	Enclosed Alphanumerics	带逗号数字8	DIGIT EIGHT COMMA		6395	-1
+🄊	o	带圈字母数字	Enclosed Alphanumerics	带逗号数字9	DIGIT NINE COMMA		6396	-1
+🄋	o	带圈字母数字	Enclosed Alphanumerics		DINGBAT CIRCLED SANS-SERIF DIGIT ZERO		6397	-1
+🄌	o	带圈字母数字	Enclosed Alphanumerics		DINGBAT NEGATIVE CIRCLED SANS-SERIF DIGIT ZERO		6398	-1
 🄍	l	带圈字母数字补充	Enclosed Alphanumeric Supplement		CIRCLED ZERO WITH SLASH		6399	-1
 🄎	l	带圈字母数字补充	Enclosed Alphanumeric Supplement		CIRCLED ANTICLOCKWISE ARROW		6400	-1
 🄏	l	带圈字母数字补充	Enclosed Alphanumeric Supplement		CIRCLED DOLLAR SIGN WITH OVERLAID BACKSLASH		6401	-1

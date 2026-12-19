@@ -857,6 +857,12 @@ def main():
     addphonetic(entries, seen)
     apply_reclass(entries)
 
+    # 带圈数字：补充区、装饰符号区的带圈数字并进主块同一组
+    for e in entries:
+        if e[1] == "o":
+            e[2] = "带圈字母数字"
+            e[3] = "Enclosed Alphanumerics"
+
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         imgi = 0
         for e in entries:
