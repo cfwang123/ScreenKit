@@ -777,6 +777,62 @@ def addphonetic(entries, seen):
     addset(KK_CONSONANTS, "美式音标 KK 辅音", "American KK Consonants", "kk 美式音标 英语音标")
 
 
+# 英文字母：拉丁块里非 ASCII 的字母与各种变体（不含基本 a-z、A-Z）
+LATIN_BLOCKS = (
+    (0x00C0, 0x00FF),
+    (0x0100, 0x017F),
+    (0x0180, 0x024F),
+    (0x1E00, 0x1EFF),
+    (0x2C60, 0x2C7F),
+)
+LATIN_DESC = {
+    "ACUTE": "重音 锐音", "BREVE": "短音", "CARON": "倒折", "CEDILLA": "软音符",
+    "CIRCUMFLEX": "重音 长音 抑扬", "DIAERESIS": "分音 两点", "DOT": "点",
+    "GRAVE": "重音 钝音", "HOOK": "钩", "HORN": "角", "MACRON": "长音",
+    "OGONEK": "尾形", "RING": "圆环", "STROKE": "斜线", "TILDE": "波浪 鼻音",
+    "ABOVE": "上", "BELOW": "下", "DOUBLE": "双", "BAR": "横线", "TOPBAR": "上横线",
+    "LEG": "腿", "TAIL": "尾", "DESCENDER": "下伸", "MIDDLE": "中", "CURL": "卷",
+    "LINE": "线", "INVERTED": "倒置", "TURNED": "翻转", "REVERSED": "反向",
+    "LIGATURE": "连字", "SHARP": "尖", "DOTLESS": "无点", "OPEN": "开口",
+    "LOOP": "环", "SWASH": "花饰", "WELSH": "威尔士", "AFRICAN": "非洲",
+    "CLICK": "搭嘴音", "DENTAL": "齿", "LATERAL": "边", "ALVEOLAR": "齿龈",
+    "RETROFLEX": "卷舌", "PALATAL": "硬腭", "GLOTTAL": "声门", "STOP": "塞音",
+    "HALF": "半", "LONG": "长", "DIAGONAL": "斜", "COMMA": "逗号",
+    "LEFT": "左", "RIGHT": "右", "TOP": "顶", "TONE": "声调", "TWO": "二",
+    "SIX": "六", "FIVE": "五", "SCHWA": "央元音", "EZH": "ʒ", "ESH": "ʃ",
+    "ETH": "ð", "THORN": "þ", "ENG": "ŋ", "GAMMA": "γ", "DELTA": "δ",
+    "ALPHA": "α", "EPSILON": "ε", "IOTA": "ι", "LAMBDA": "λ", "UPSILON": "υ",
+}
+
+
+def addlatin(entries, seen):
+    for a, b in LATIN_BLOCKS:
+        for cp in range(a, b + 1):
+            ch = chr(cp)
+            cat = unicodedata.category(ch)
+            if not cat.startswith("L"):
+                continue
+            en = unicodedata.name(ch, "")
+            if not en or ("LATIN" not in en and "LETTER" not in en):
+                continue
+            if cat == "Lu":
+                head = "大写"
+            elif cat == "Ll":
+                head = "小写"
+            elif cat == "Lt":
+                head = "大写小写"
+            else:
+                head = "字母"
+            descs = []
+            for w in en.split():
+                t = LATIN_DESC.get(w, "")
+                if t and t not in descs:
+                    descs.append(t)
+            zh = head + " " + ch + (" " + " ".join(descs) if descs else "")
+            kw = ("英文 字母 拉丁 变体 " + head + " " + ch + " " + " ".join(descs)).strip()
+            add_lang(entries, seen, ch, "E", "英文字母", "Latin Letters", zh, en.lower(), kw, dup=True)
+
+
 # 音标符号（IPA 国际音标 + 英语音标 DJ/KK）：在补充块之后追加，不影响通用符号原有的归属
 def main():
     entries = []
@@ -855,6 +911,7 @@ def main():
             entries.append([ch, extra_cat(cp), gzh, gen, extra_zh(cp, ch, en), en, "", len(entries)])
 
     addphonetic(entries, seen)
+    addlatin(entries, seen)
     apply_reclass(entries)
 
     # 带圈数字：补充区、装饰符号区的带圈数字并进主块同一组

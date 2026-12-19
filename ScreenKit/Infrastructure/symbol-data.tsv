@@ -7225,6 +7225,692 @@ l	I	美式音标 KK 辅音	American KK Consonants	流音 l（light）	KK liquid 
 r	I	美式音标 KK 辅音	American KK Consonants	流音 r（red）	KK liquid r (red)	浊辅音 流音 辅音 kk 美式音标 英语音标 r	7224	-1
 j	I	美式音标 KK 辅音	American KK Consonants	半元音 j（yes）	KK semivowel j (yes)	浊辅音 半元音 辅音 kk 美式音标 英语音标 j	7225	-1
 w	I	美式音标 KK 辅音	American KK Consonants	半元音 w（we）	KK semivowel w (we)	浊辅音 半元音 辅音 kk 美式音标 英语音标 w	7226	-1
+À	E	英文字母	Latin Letters	大写 À 重音 钝音	latin capital letter a with grave	英文 字母 拉丁 变体 大写 À 重音 钝音	7227	-1
+Á	E	英文字母	Latin Letters	大写 Á 重音 锐音	latin capital letter a with acute	英文 字母 拉丁 变体 大写 Á 重音 锐音	7228	-1
+Â	E	英文字母	Latin Letters	大写 Â 重音 长音 抑扬	latin capital letter a with circumflex	英文 字母 拉丁 变体 大写 Â 重音 长音 抑扬	7229	-1
+Ã	E	英文字母	Latin Letters	大写 Ã 波浪 鼻音	latin capital letter a with tilde	英文 字母 拉丁 变体 大写 Ã 波浪 鼻音	7230	-1
+Ä	E	英文字母	Latin Letters	大写 Ä 分音 两点	latin capital letter a with diaeresis	英文 字母 拉丁 变体 大写 Ä 分音 两点	7231	-1
+Å	E	英文字母	Latin Letters	大写 Å 圆环 上	latin capital letter a with ring above	英文 字母 拉丁 变体 大写 Å 圆环 上	7232	-1
+Æ	E	英文字母	Latin Letters	大写 Æ	latin capital letter ae	英文 字母 拉丁 变体 大写 Æ	7233	-1
+Ç	E	英文字母	Latin Letters	大写 Ç 软音符	latin capital letter c with cedilla	英文 字母 拉丁 变体 大写 Ç 软音符	7234	-1
+È	E	英文字母	Latin Letters	大写 È 重音 钝音	latin capital letter e with grave	英文 字母 拉丁 变体 大写 È 重音 钝音	7235	-1
+É	E	英文字母	Latin Letters	大写 É 重音 锐音	latin capital letter e with acute	英文 字母 拉丁 变体 大写 É 重音 锐音	7236	-1
+Ê	E	英文字母	Latin Letters	大写 Ê 重音 长音 抑扬	latin capital letter e with circumflex	英文 字母 拉丁 变体 大写 Ê 重音 长音 抑扬	7237	-1
+Ë	E	英文字母	Latin Letters	大写 Ë 分音 两点	latin capital letter e with diaeresis	英文 字母 拉丁 变体 大写 Ë 分音 两点	7238	-1
+Ì	E	英文字母	Latin Letters	大写 Ì 重音 钝音	latin capital letter i with grave	英文 字母 拉丁 变体 大写 Ì 重音 钝音	7239	-1
+Í	E	英文字母	Latin Letters	大写 Í 重音 锐音	latin capital letter i with acute	英文 字母 拉丁 变体 大写 Í 重音 锐音	7240	-1
+Î	E	英文字母	Latin Letters	大写 Î 重音 长音 抑扬	latin capital letter i with circumflex	英文 字母 拉丁 变体 大写 Î 重音 长音 抑扬	7241	-1
+Ï	E	英文字母	Latin Letters	大写 Ï 分音 两点	latin capital letter i with diaeresis	英文 字母 拉丁 变体 大写 Ï 分音 两点	7242	-1
+Ð	E	英文字母	Latin Letters	大写 Ð ð	latin capital letter eth	英文 字母 拉丁 变体 大写 Ð ð	7243	-1
+Ñ	E	英文字母	Latin Letters	大写 Ñ 波浪 鼻音	latin capital letter n with tilde	英文 字母 拉丁 变体 大写 Ñ 波浪 鼻音	7244	-1
+Ò	E	英文字母	Latin Letters	大写 Ò 重音 钝音	latin capital letter o with grave	英文 字母 拉丁 变体 大写 Ò 重音 钝音	7245	-1
+Ó	E	英文字母	Latin Letters	大写 Ó 重音 锐音	latin capital letter o with acute	英文 字母 拉丁 变体 大写 Ó 重音 锐音	7246	-1
+Ô	E	英文字母	Latin Letters	大写 Ô 重音 长音 抑扬	latin capital letter o with circumflex	英文 字母 拉丁 变体 大写 Ô 重音 长音 抑扬	7247	-1
+Õ	E	英文字母	Latin Letters	大写 Õ 波浪 鼻音	latin capital letter o with tilde	英文 字母 拉丁 变体 大写 Õ 波浪 鼻音	7248	-1
+Ö	E	英文字母	Latin Letters	大写 Ö 分音 两点	latin capital letter o with diaeresis	英文 字母 拉丁 变体 大写 Ö 分音 两点	7249	-1
+Ø	E	英文字母	Latin Letters	大写 Ø 斜线	latin capital letter o with stroke	英文 字母 拉丁 变体 大写 Ø 斜线	7250	-1
+Ù	E	英文字母	Latin Letters	大写 Ù 重音 钝音	latin capital letter u with grave	英文 字母 拉丁 变体 大写 Ù 重音 钝音	7251	-1
+Ú	E	英文字母	Latin Letters	大写 Ú 重音 锐音	latin capital letter u with acute	英文 字母 拉丁 变体 大写 Ú 重音 锐音	7252	-1
+Û	E	英文字母	Latin Letters	大写 Û 重音 长音 抑扬	latin capital letter u with circumflex	英文 字母 拉丁 变体 大写 Û 重音 长音 抑扬	7253	-1
+Ü	E	英文字母	Latin Letters	大写 Ü 分音 两点	latin capital letter u with diaeresis	英文 字母 拉丁 变体 大写 Ü 分音 两点	7254	-1
+Ý	E	英文字母	Latin Letters	大写 Ý 重音 锐音	latin capital letter y with acute	英文 字母 拉丁 变体 大写 Ý 重音 锐音	7255	-1
+Þ	E	英文字母	Latin Letters	大写 Þ þ	latin capital letter thorn	英文 字母 拉丁 变体 大写 Þ þ	7256	-1
+ß	E	英文字母	Latin Letters	小写 ß 尖	latin small letter sharp s	英文 字母 拉丁 变体 小写 ß 尖	7257	-1
+à	E	英文字母	Latin Letters	小写 à 重音 钝音	latin small letter a with grave	英文 字母 拉丁 变体 小写 à 重音 钝音	7258	-1
+á	E	英文字母	Latin Letters	小写 á 重音 锐音	latin small letter a with acute	英文 字母 拉丁 变体 小写 á 重音 锐音	7259	-1
+â	E	英文字母	Latin Letters	小写 â 重音 长音 抑扬	latin small letter a with circumflex	英文 字母 拉丁 变体 小写 â 重音 长音 抑扬	7260	-1
+ã	E	英文字母	Latin Letters	小写 ã 波浪 鼻音	latin small letter a with tilde	英文 字母 拉丁 变体 小写 ã 波浪 鼻音	7261	-1
+ä	E	英文字母	Latin Letters	小写 ä 分音 两点	latin small letter a with diaeresis	英文 字母 拉丁 变体 小写 ä 分音 两点	7262	-1
+å	E	英文字母	Latin Letters	小写 å 圆环 上	latin small letter a with ring above	英文 字母 拉丁 变体 小写 å 圆环 上	7263	-1
+æ	E	英文字母	Latin Letters	小写 æ	latin small letter ae	英文 字母 拉丁 变体 小写 æ	7264	-1
+ç	E	英文字母	Latin Letters	小写 ç 软音符	latin small letter c with cedilla	英文 字母 拉丁 变体 小写 ç 软音符	7265	-1
+è	E	英文字母	Latin Letters	小写 è 重音 钝音	latin small letter e with grave	英文 字母 拉丁 变体 小写 è 重音 钝音	7266	-1
+é	E	英文字母	Latin Letters	小写 é 重音 锐音	latin small letter e with acute	英文 字母 拉丁 变体 小写 é 重音 锐音	7267	-1
+ê	E	英文字母	Latin Letters	小写 ê 重音 长音 抑扬	latin small letter e with circumflex	英文 字母 拉丁 变体 小写 ê 重音 长音 抑扬	7268	-1
+ë	E	英文字母	Latin Letters	小写 ë 分音 两点	latin small letter e with diaeresis	英文 字母 拉丁 变体 小写 ë 分音 两点	7269	-1
+ì	E	英文字母	Latin Letters	小写 ì 重音 钝音	latin small letter i with grave	英文 字母 拉丁 变体 小写 ì 重音 钝音	7270	-1
+í	E	英文字母	Latin Letters	小写 í 重音 锐音	latin small letter i with acute	英文 字母 拉丁 变体 小写 í 重音 锐音	7271	-1
+î	E	英文字母	Latin Letters	小写 î 重音 长音 抑扬	latin small letter i with circumflex	英文 字母 拉丁 变体 小写 î 重音 长音 抑扬	7272	-1
+ï	E	英文字母	Latin Letters	小写 ï 分音 两点	latin small letter i with diaeresis	英文 字母 拉丁 变体 小写 ï 分音 两点	7273	-1
+ð	E	英文字母	Latin Letters	小写 ð ð	latin small letter eth	英文 字母 拉丁 变体 小写 ð ð	7274	-1
+ñ	E	英文字母	Latin Letters	小写 ñ 波浪 鼻音	latin small letter n with tilde	英文 字母 拉丁 变体 小写 ñ 波浪 鼻音	7275	-1
+ò	E	英文字母	Latin Letters	小写 ò 重音 钝音	latin small letter o with grave	英文 字母 拉丁 变体 小写 ò 重音 钝音	7276	-1
+ó	E	英文字母	Latin Letters	小写 ó 重音 锐音	latin small letter o with acute	英文 字母 拉丁 变体 小写 ó 重音 锐音	7277	-1
+ô	E	英文字母	Latin Letters	小写 ô 重音 长音 抑扬	latin small letter o with circumflex	英文 字母 拉丁 变体 小写 ô 重音 长音 抑扬	7278	-1
+õ	E	英文字母	Latin Letters	小写 õ 波浪 鼻音	latin small letter o with tilde	英文 字母 拉丁 变体 小写 õ 波浪 鼻音	7279	-1
+ö	E	英文字母	Latin Letters	小写 ö 分音 两点	latin small letter o with diaeresis	英文 字母 拉丁 变体 小写 ö 分音 两点	7280	-1
+ø	E	英文字母	Latin Letters	小写 ø 斜线	latin small letter o with stroke	英文 字母 拉丁 变体 小写 ø 斜线	7281	-1
+ù	E	英文字母	Latin Letters	小写 ù 重音 钝音	latin small letter u with grave	英文 字母 拉丁 变体 小写 ù 重音 钝音	7282	-1
+ú	E	英文字母	Latin Letters	小写 ú 重音 锐音	latin small letter u with acute	英文 字母 拉丁 变体 小写 ú 重音 锐音	7283	-1
+û	E	英文字母	Latin Letters	小写 û 重音 长音 抑扬	latin small letter u with circumflex	英文 字母 拉丁 变体 小写 û 重音 长音 抑扬	7284	-1
+ü	E	英文字母	Latin Letters	小写 ü 分音 两点	latin small letter u with diaeresis	英文 字母 拉丁 变体 小写 ü 分音 两点	7285	-1
+ý	E	英文字母	Latin Letters	小写 ý 重音 锐音	latin small letter y with acute	英文 字母 拉丁 变体 小写 ý 重音 锐音	7286	-1
+þ	E	英文字母	Latin Letters	小写 þ þ	latin small letter thorn	英文 字母 拉丁 变体 小写 þ þ	7287	-1
+ÿ	E	英文字母	Latin Letters	小写 ÿ 分音 两点	latin small letter y with diaeresis	英文 字母 拉丁 变体 小写 ÿ 分音 两点	7288	-1
+Ā	E	英文字母	Latin Letters	大写 Ā 长音	latin capital letter a with macron	英文 字母 拉丁 变体 大写 Ā 长音	7289	-1
+ā	E	英文字母	Latin Letters	小写 ā 长音	latin small letter a with macron	英文 字母 拉丁 变体 小写 ā 长音	7290	-1
+Ă	E	英文字母	Latin Letters	大写 Ă 短音	latin capital letter a with breve	英文 字母 拉丁 变体 大写 Ă 短音	7291	-1
+ă	E	英文字母	Latin Letters	小写 ă 短音	latin small letter a with breve	英文 字母 拉丁 变体 小写 ă 短音	7292	-1
+Ą	E	英文字母	Latin Letters	大写 Ą 尾形	latin capital letter a with ogonek	英文 字母 拉丁 变体 大写 Ą 尾形	7293	-1
+ą	E	英文字母	Latin Letters	小写 ą 尾形	latin small letter a with ogonek	英文 字母 拉丁 变体 小写 ą 尾形	7294	-1
+Ć	E	英文字母	Latin Letters	大写 Ć 重音 锐音	latin capital letter c with acute	英文 字母 拉丁 变体 大写 Ć 重音 锐音	7295	-1
+ć	E	英文字母	Latin Letters	小写 ć 重音 锐音	latin small letter c with acute	英文 字母 拉丁 变体 小写 ć 重音 锐音	7296	-1
+Ĉ	E	英文字母	Latin Letters	大写 Ĉ 重音 长音 抑扬	latin capital letter c with circumflex	英文 字母 拉丁 变体 大写 Ĉ 重音 长音 抑扬	7297	-1
+ĉ	E	英文字母	Latin Letters	小写 ĉ 重音 长音 抑扬	latin small letter c with circumflex	英文 字母 拉丁 变体 小写 ĉ 重音 长音 抑扬	7298	-1
+Ċ	E	英文字母	Latin Letters	大写 Ċ 点 上	latin capital letter c with dot above	英文 字母 拉丁 变体 大写 Ċ 点 上	7299	-1
+ċ	E	英文字母	Latin Letters	小写 ċ 点 上	latin small letter c with dot above	英文 字母 拉丁 变体 小写 ċ 点 上	7300	-1
+Č	E	英文字母	Latin Letters	大写 Č 倒折	latin capital letter c with caron	英文 字母 拉丁 变体 大写 Č 倒折	7301	-1
+č	E	英文字母	Latin Letters	小写 č 倒折	latin small letter c with caron	英文 字母 拉丁 变体 小写 č 倒折	7302	-1
+Ď	E	英文字母	Latin Letters	大写 Ď 倒折	latin capital letter d with caron	英文 字母 拉丁 变体 大写 Ď 倒折	7303	-1
+ď	E	英文字母	Latin Letters	小写 ď 倒折	latin small letter d with caron	英文 字母 拉丁 变体 小写 ď 倒折	7304	-1
+Đ	E	英文字母	Latin Letters	大写 Đ 斜线	latin capital letter d with stroke	英文 字母 拉丁 变体 大写 Đ 斜线	7305	-1
+đ	E	英文字母	Latin Letters	小写 đ 斜线	latin small letter d with stroke	英文 字母 拉丁 变体 小写 đ 斜线	7306	-1
+Ē	E	英文字母	Latin Letters	大写 Ē 长音	latin capital letter e with macron	英文 字母 拉丁 变体 大写 Ē 长音	7307	-1
+ē	E	英文字母	Latin Letters	小写 ē 长音	latin small letter e with macron	英文 字母 拉丁 变体 小写 ē 长音	7308	-1
+Ĕ	E	英文字母	Latin Letters	大写 Ĕ 短音	latin capital letter e with breve	英文 字母 拉丁 变体 大写 Ĕ 短音	7309	-1
+ĕ	E	英文字母	Latin Letters	小写 ĕ 短音	latin small letter e with breve	英文 字母 拉丁 变体 小写 ĕ 短音	7310	-1
+Ė	E	英文字母	Latin Letters	大写 Ė 点 上	latin capital letter e with dot above	英文 字母 拉丁 变体 大写 Ė 点 上	7311	-1
+ė	E	英文字母	Latin Letters	小写 ė 点 上	latin small letter e with dot above	英文 字母 拉丁 变体 小写 ė 点 上	7312	-1
+Ę	E	英文字母	Latin Letters	大写 Ę 尾形	latin capital letter e with ogonek	英文 字母 拉丁 变体 大写 Ę 尾形	7313	-1
+ę	E	英文字母	Latin Letters	小写 ę 尾形	latin small letter e with ogonek	英文 字母 拉丁 变体 小写 ę 尾形	7314	-1
+Ě	E	英文字母	Latin Letters	大写 Ě 倒折	latin capital letter e with caron	英文 字母 拉丁 变体 大写 Ě 倒折	7315	-1
+ě	E	英文字母	Latin Letters	小写 ě 倒折	latin small letter e with caron	英文 字母 拉丁 变体 小写 ě 倒折	7316	-1
+Ĝ	E	英文字母	Latin Letters	大写 Ĝ 重音 长音 抑扬	latin capital letter g with circumflex	英文 字母 拉丁 变体 大写 Ĝ 重音 长音 抑扬	7317	-1
+ĝ	E	英文字母	Latin Letters	小写 ĝ 重音 长音 抑扬	latin small letter g with circumflex	英文 字母 拉丁 变体 小写 ĝ 重音 长音 抑扬	7318	-1
+Ğ	E	英文字母	Latin Letters	大写 Ğ 短音	latin capital letter g with breve	英文 字母 拉丁 变体 大写 Ğ 短音	7319	-1
+ğ	E	英文字母	Latin Letters	小写 ğ 短音	latin small letter g with breve	英文 字母 拉丁 变体 小写 ğ 短音	7320	-1
+Ġ	E	英文字母	Latin Letters	大写 Ġ 点 上	latin capital letter g with dot above	英文 字母 拉丁 变体 大写 Ġ 点 上	7321	-1
+ġ	E	英文字母	Latin Letters	小写 ġ 点 上	latin small letter g with dot above	英文 字母 拉丁 变体 小写 ġ 点 上	7322	-1
+Ģ	E	英文字母	Latin Letters	大写 Ģ 软音符	latin capital letter g with cedilla	英文 字母 拉丁 变体 大写 Ģ 软音符	7323	-1
+ģ	E	英文字母	Latin Letters	小写 ģ 软音符	latin small letter g with cedilla	英文 字母 拉丁 变体 小写 ģ 软音符	7324	-1
+Ĥ	E	英文字母	Latin Letters	大写 Ĥ 重音 长音 抑扬	latin capital letter h with circumflex	英文 字母 拉丁 变体 大写 Ĥ 重音 长音 抑扬	7325	-1
+ĥ	E	英文字母	Latin Letters	小写 ĥ 重音 长音 抑扬	latin small letter h with circumflex	英文 字母 拉丁 变体 小写 ĥ 重音 长音 抑扬	7326	-1
+Ħ	E	英文字母	Latin Letters	大写 Ħ 斜线	latin capital letter h with stroke	英文 字母 拉丁 变体 大写 Ħ 斜线	7327	-1
+ħ	E	英文字母	Latin Letters	小写 ħ 斜线	latin small letter h with stroke	英文 字母 拉丁 变体 小写 ħ 斜线	7328	-1
+Ĩ	E	英文字母	Latin Letters	大写 Ĩ 波浪 鼻音	latin capital letter i with tilde	英文 字母 拉丁 变体 大写 Ĩ 波浪 鼻音	7329	-1
+ĩ	E	英文字母	Latin Letters	小写 ĩ 波浪 鼻音	latin small letter i with tilde	英文 字母 拉丁 变体 小写 ĩ 波浪 鼻音	7330	-1
+Ī	E	英文字母	Latin Letters	大写 Ī 长音	latin capital letter i with macron	英文 字母 拉丁 变体 大写 Ī 长音	7331	-1
+ī	E	英文字母	Latin Letters	小写 ī 长音	latin small letter i with macron	英文 字母 拉丁 变体 小写 ī 长音	7332	-1
+Ĭ	E	英文字母	Latin Letters	大写 Ĭ 短音	latin capital letter i with breve	英文 字母 拉丁 变体 大写 Ĭ 短音	7333	-1
+ĭ	E	英文字母	Latin Letters	小写 ĭ 短音	latin small letter i with breve	英文 字母 拉丁 变体 小写 ĭ 短音	7334	-1
+Į	E	英文字母	Latin Letters	大写 Į 尾形	latin capital letter i with ogonek	英文 字母 拉丁 变体 大写 Į 尾形	7335	-1
+į	E	英文字母	Latin Letters	小写 į 尾形	latin small letter i with ogonek	英文 字母 拉丁 变体 小写 į 尾形	7336	-1
+İ	E	英文字母	Latin Letters	大写 İ 点 上	latin capital letter i with dot above	英文 字母 拉丁 变体 大写 İ 点 上	7337	-1
+ı	E	英文字母	Latin Letters	小写 ı 无点	latin small letter dotless i	英文 字母 拉丁 变体 小写 ı 无点	7338	-1
+Ĳ	E	英文字母	Latin Letters	大写 Ĳ 连字	latin capital ligature ij	英文 字母 拉丁 变体 大写 Ĳ 连字	7339	-1
+ĳ	E	英文字母	Latin Letters	小写 ĳ 连字	latin small ligature ij	英文 字母 拉丁 变体 小写 ĳ 连字	7340	-1
+Ĵ	E	英文字母	Latin Letters	大写 Ĵ 重音 长音 抑扬	latin capital letter j with circumflex	英文 字母 拉丁 变体 大写 Ĵ 重音 长音 抑扬	7341	-1
+ĵ	E	英文字母	Latin Letters	小写 ĵ 重音 长音 抑扬	latin small letter j with circumflex	英文 字母 拉丁 变体 小写 ĵ 重音 长音 抑扬	7342	-1
+Ķ	E	英文字母	Latin Letters	大写 Ķ 软音符	latin capital letter k with cedilla	英文 字母 拉丁 变体 大写 Ķ 软音符	7343	-1
+ķ	E	英文字母	Latin Letters	小写 ķ 软音符	latin small letter k with cedilla	英文 字母 拉丁 变体 小写 ķ 软音符	7344	-1
+ĸ	E	英文字母	Latin Letters	小写 ĸ	latin small letter kra	英文 字母 拉丁 变体 小写 ĸ	7345	-1
+Ĺ	E	英文字母	Latin Letters	大写 Ĺ 重音 锐音	latin capital letter l with acute	英文 字母 拉丁 变体 大写 Ĺ 重音 锐音	7346	-1
+ĺ	E	英文字母	Latin Letters	小写 ĺ 重音 锐音	latin small letter l with acute	英文 字母 拉丁 变体 小写 ĺ 重音 锐音	7347	-1
+Ļ	E	英文字母	Latin Letters	大写 Ļ 软音符	latin capital letter l with cedilla	英文 字母 拉丁 变体 大写 Ļ 软音符	7348	-1
+ļ	E	英文字母	Latin Letters	小写 ļ 软音符	latin small letter l with cedilla	英文 字母 拉丁 变体 小写 ļ 软音符	7349	-1
+Ľ	E	英文字母	Latin Letters	大写 Ľ 倒折	latin capital letter l with caron	英文 字母 拉丁 变体 大写 Ľ 倒折	7350	-1
+ľ	E	英文字母	Latin Letters	小写 ľ 倒折	latin small letter l with caron	英文 字母 拉丁 变体 小写 ľ 倒折	7351	-1
+Ŀ	E	英文字母	Latin Letters	大写 Ŀ 中 点	latin capital letter l with middle dot	英文 字母 拉丁 变体 大写 Ŀ 中 点	7352	-1
+ŀ	E	英文字母	Latin Letters	小写 ŀ 中 点	latin small letter l with middle dot	英文 字母 拉丁 变体 小写 ŀ 中 点	7353	-1
+Ł	E	英文字母	Latin Letters	大写 Ł 斜线	latin capital letter l with stroke	英文 字母 拉丁 变体 大写 Ł 斜线	7354	-1
+ł	E	英文字母	Latin Letters	小写 ł 斜线	latin small letter l with stroke	英文 字母 拉丁 变体 小写 ł 斜线	7355	-1
+Ń	E	英文字母	Latin Letters	大写 Ń 重音 锐音	latin capital letter n with acute	英文 字母 拉丁 变体 大写 Ń 重音 锐音	7356	-1
+ń	E	英文字母	Latin Letters	小写 ń 重音 锐音	latin small letter n with acute	英文 字母 拉丁 变体 小写 ń 重音 锐音	7357	-1
+Ņ	E	英文字母	Latin Letters	大写 Ņ 软音符	latin capital letter n with cedilla	英文 字母 拉丁 变体 大写 Ņ 软音符	7358	-1
+ņ	E	英文字母	Latin Letters	小写 ņ 软音符	latin small letter n with cedilla	英文 字母 拉丁 变体 小写 ņ 软音符	7359	-1
+Ň	E	英文字母	Latin Letters	大写 Ň 倒折	latin capital letter n with caron	英文 字母 拉丁 变体 大写 Ň 倒折	7360	-1
+ň	E	英文字母	Latin Letters	小写 ň 倒折	latin small letter n with caron	英文 字母 拉丁 变体 小写 ň 倒折	7361	-1
+ŉ	E	英文字母	Latin Letters	小写 ŉ	latin small letter n preceded by apostrophe	英文 字母 拉丁 变体 小写 ŉ	7362	-1
+Ŋ	E	英文字母	Latin Letters	大写 Ŋ ŋ	latin capital letter eng	英文 字母 拉丁 变体 大写 Ŋ ŋ	7363	-1
+ŋ	E	英文字母	Latin Letters	小写 ŋ ŋ	latin small letter eng	英文 字母 拉丁 变体 小写 ŋ ŋ	7364	-1
+Ō	E	英文字母	Latin Letters	大写 Ō 长音	latin capital letter o with macron	英文 字母 拉丁 变体 大写 Ō 长音	7365	-1
+ō	E	英文字母	Latin Letters	小写 ō 长音	latin small letter o with macron	英文 字母 拉丁 变体 小写 ō 长音	7366	-1
+Ŏ	E	英文字母	Latin Letters	大写 Ŏ 短音	latin capital letter o with breve	英文 字母 拉丁 变体 大写 Ŏ 短音	7367	-1
+ŏ	E	英文字母	Latin Letters	小写 ŏ 短音	latin small letter o with breve	英文 字母 拉丁 变体 小写 ŏ 短音	7368	-1
+Ő	E	英文字母	Latin Letters	大写 Ő 双 重音 锐音	latin capital letter o with double acute	英文 字母 拉丁 变体 大写 Ő 双 重音 锐音	7369	-1
+ő	E	英文字母	Latin Letters	小写 ő 双 重音 锐音	latin small letter o with double acute	英文 字母 拉丁 变体 小写 ő 双 重音 锐音	7370	-1
+Œ	E	英文字母	Latin Letters	大写 Œ 连字	latin capital ligature oe	英文 字母 拉丁 变体 大写 Œ 连字	7371	-1
+œ	E	英文字母	Latin Letters	小写 œ 连字	latin small ligature oe	英文 字母 拉丁 变体 小写 œ 连字	7372	-1
+Ŕ	E	英文字母	Latin Letters	大写 Ŕ 重音 锐音	latin capital letter r with acute	英文 字母 拉丁 变体 大写 Ŕ 重音 锐音	7373	-1
+ŕ	E	英文字母	Latin Letters	小写 ŕ 重音 锐音	latin small letter r with acute	英文 字母 拉丁 变体 小写 ŕ 重音 锐音	7374	-1
+Ŗ	E	英文字母	Latin Letters	大写 Ŗ 软音符	latin capital letter r with cedilla	英文 字母 拉丁 变体 大写 Ŗ 软音符	7375	-1
+ŗ	E	英文字母	Latin Letters	小写 ŗ 软音符	latin small letter r with cedilla	英文 字母 拉丁 变体 小写 ŗ 软音符	7376	-1
+Ř	E	英文字母	Latin Letters	大写 Ř 倒折	latin capital letter r with caron	英文 字母 拉丁 变体 大写 Ř 倒折	7377	-1
+ř	E	英文字母	Latin Letters	小写 ř 倒折	latin small letter r with caron	英文 字母 拉丁 变体 小写 ř 倒折	7378	-1
+Ś	E	英文字母	Latin Letters	大写 Ś 重音 锐音	latin capital letter s with acute	英文 字母 拉丁 变体 大写 Ś 重音 锐音	7379	-1
+ś	E	英文字母	Latin Letters	小写 ś 重音 锐音	latin small letter s with acute	英文 字母 拉丁 变体 小写 ś 重音 锐音	7380	-1
+Ŝ	E	英文字母	Latin Letters	大写 Ŝ 重音 长音 抑扬	latin capital letter s with circumflex	英文 字母 拉丁 变体 大写 Ŝ 重音 长音 抑扬	7381	-1
+ŝ	E	英文字母	Latin Letters	小写 ŝ 重音 长音 抑扬	latin small letter s with circumflex	英文 字母 拉丁 变体 小写 ŝ 重音 长音 抑扬	7382	-1
+Ş	E	英文字母	Latin Letters	大写 Ş 软音符	latin capital letter s with cedilla	英文 字母 拉丁 变体 大写 Ş 软音符	7383	-1
+ş	E	英文字母	Latin Letters	小写 ş 软音符	latin small letter s with cedilla	英文 字母 拉丁 变体 小写 ş 软音符	7384	-1
+Š	E	英文字母	Latin Letters	大写 Š 倒折	latin capital letter s with caron	英文 字母 拉丁 变体 大写 Š 倒折	7385	-1
+š	E	英文字母	Latin Letters	小写 š 倒折	latin small letter s with caron	英文 字母 拉丁 变体 小写 š 倒折	7386	-1
+Ţ	E	英文字母	Latin Letters	大写 Ţ 软音符	latin capital letter t with cedilla	英文 字母 拉丁 变体 大写 Ţ 软音符	7387	-1
+ţ	E	英文字母	Latin Letters	小写 ţ 软音符	latin small letter t with cedilla	英文 字母 拉丁 变体 小写 ţ 软音符	7388	-1
+Ť	E	英文字母	Latin Letters	大写 Ť 倒折	latin capital letter t with caron	英文 字母 拉丁 变体 大写 Ť 倒折	7389	-1
+ť	E	英文字母	Latin Letters	小写 ť 倒折	latin small letter t with caron	英文 字母 拉丁 变体 小写 ť 倒折	7390	-1
+Ŧ	E	英文字母	Latin Letters	大写 Ŧ 斜线	latin capital letter t with stroke	英文 字母 拉丁 变体 大写 Ŧ 斜线	7391	-1
+ŧ	E	英文字母	Latin Letters	小写 ŧ 斜线	latin small letter t with stroke	英文 字母 拉丁 变体 小写 ŧ 斜线	7392	-1
+Ũ	E	英文字母	Latin Letters	大写 Ũ 波浪 鼻音	latin capital letter u with tilde	英文 字母 拉丁 变体 大写 Ũ 波浪 鼻音	7393	-1
+ũ	E	英文字母	Latin Letters	小写 ũ 波浪 鼻音	latin small letter u with tilde	英文 字母 拉丁 变体 小写 ũ 波浪 鼻音	7394	-1
+Ū	E	英文字母	Latin Letters	大写 Ū 长音	latin capital letter u with macron	英文 字母 拉丁 变体 大写 Ū 长音	7395	-1
+ū	E	英文字母	Latin Letters	小写 ū 长音	latin small letter u with macron	英文 字母 拉丁 变体 小写 ū 长音	7396	-1
+Ŭ	E	英文字母	Latin Letters	大写 Ŭ 短音	latin capital letter u with breve	英文 字母 拉丁 变体 大写 Ŭ 短音	7397	-1
+ŭ	E	英文字母	Latin Letters	小写 ŭ 短音	latin small letter u with breve	英文 字母 拉丁 变体 小写 ŭ 短音	7398	-1
+Ů	E	英文字母	Latin Letters	大写 Ů 圆环 上	latin capital letter u with ring above	英文 字母 拉丁 变体 大写 Ů 圆环 上	7399	-1
+ů	E	英文字母	Latin Letters	小写 ů 圆环 上	latin small letter u with ring above	英文 字母 拉丁 变体 小写 ů 圆环 上	7400	-1
+Ű	E	英文字母	Latin Letters	大写 Ű 双 重音 锐音	latin capital letter u with double acute	英文 字母 拉丁 变体 大写 Ű 双 重音 锐音	7401	-1
+ű	E	英文字母	Latin Letters	小写 ű 双 重音 锐音	latin small letter u with double acute	英文 字母 拉丁 变体 小写 ű 双 重音 锐音	7402	-1
+Ų	E	英文字母	Latin Letters	大写 Ų 尾形	latin capital letter u with ogonek	英文 字母 拉丁 变体 大写 Ų 尾形	7403	-1
+ų	E	英文字母	Latin Letters	小写 ų 尾形	latin small letter u with ogonek	英文 字母 拉丁 变体 小写 ų 尾形	7404	-1
+Ŵ	E	英文字母	Latin Letters	大写 Ŵ 重音 长音 抑扬	latin capital letter w with circumflex	英文 字母 拉丁 变体 大写 Ŵ 重音 长音 抑扬	7405	-1
+ŵ	E	英文字母	Latin Letters	小写 ŵ 重音 长音 抑扬	latin small letter w with circumflex	英文 字母 拉丁 变体 小写 ŵ 重音 长音 抑扬	7406	-1
+Ŷ	E	英文字母	Latin Letters	大写 Ŷ 重音 长音 抑扬	latin capital letter y with circumflex	英文 字母 拉丁 变体 大写 Ŷ 重音 长音 抑扬	7407	-1
+ŷ	E	英文字母	Latin Letters	小写 ŷ 重音 长音 抑扬	latin small letter y with circumflex	英文 字母 拉丁 变体 小写 ŷ 重音 长音 抑扬	7408	-1
+Ÿ	E	英文字母	Latin Letters	大写 Ÿ 分音 两点	latin capital letter y with diaeresis	英文 字母 拉丁 变体 大写 Ÿ 分音 两点	7409	-1
+Ź	E	英文字母	Latin Letters	大写 Ź 重音 锐音	latin capital letter z with acute	英文 字母 拉丁 变体 大写 Ź 重音 锐音	7410	-1
+ź	E	英文字母	Latin Letters	小写 ź 重音 锐音	latin small letter z with acute	英文 字母 拉丁 变体 小写 ź 重音 锐音	7411	-1
+Ż	E	英文字母	Latin Letters	大写 Ż 点 上	latin capital letter z with dot above	英文 字母 拉丁 变体 大写 Ż 点 上	7412	-1
+ż	E	英文字母	Latin Letters	小写 ż 点 上	latin small letter z with dot above	英文 字母 拉丁 变体 小写 ż 点 上	7413	-1
+Ž	E	英文字母	Latin Letters	大写 Ž 倒折	latin capital letter z with caron	英文 字母 拉丁 变体 大写 Ž 倒折	7414	-1
+ž	E	英文字母	Latin Letters	小写 ž 倒折	latin small letter z with caron	英文 字母 拉丁 变体 小写 ž 倒折	7415	-1
+ſ	E	英文字母	Latin Letters	小写 ſ 长	latin small letter long s	英文 字母 拉丁 变体 小写 ſ 长	7416	-1
+ƀ	E	英文字母	Latin Letters	小写 ƀ 斜线	latin small letter b with stroke	英文 字母 拉丁 变体 小写 ƀ 斜线	7417	-1
+Ɓ	E	英文字母	Latin Letters	大写 Ɓ 钩	latin capital letter b with hook	英文 字母 拉丁 变体 大写 Ɓ 钩	7418	-1
+Ƃ	E	英文字母	Latin Letters	大写 Ƃ 上横线	latin capital letter b with topbar	英文 字母 拉丁 变体 大写 Ƃ 上横线	7419	-1
+ƃ	E	英文字母	Latin Letters	小写 ƃ 上横线	latin small letter b with topbar	英文 字母 拉丁 变体 小写 ƃ 上横线	7420	-1
+Ƅ	E	英文字母	Latin Letters	大写 Ƅ 声调 六	latin capital letter tone six	英文 字母 拉丁 变体 大写 Ƅ 声调 六	7421	-1
+ƅ	E	英文字母	Latin Letters	小写 ƅ 声调 六	latin small letter tone six	英文 字母 拉丁 变体 小写 ƅ 声调 六	7422	-1
+Ɔ	E	英文字母	Latin Letters	大写 Ɔ 开口	latin capital letter open o	英文 字母 拉丁 变体 大写 Ɔ 开口	7423	-1
+Ƈ	E	英文字母	Latin Letters	大写 Ƈ 钩	latin capital letter c with hook	英文 字母 拉丁 变体 大写 Ƈ 钩	7424	-1
+ƈ	E	英文字母	Latin Letters	小写 ƈ 钩	latin small letter c with hook	英文 字母 拉丁 变体 小写 ƈ 钩	7425	-1
+Ɖ	E	英文字母	Latin Letters	大写 Ɖ 非洲	latin capital letter african d	英文 字母 拉丁 变体 大写 Ɖ 非洲	7426	-1
+Ɗ	E	英文字母	Latin Letters	大写 Ɗ 钩	latin capital letter d with hook	英文 字母 拉丁 变体 大写 Ɗ 钩	7427	-1
+Ƌ	E	英文字母	Latin Letters	大写 Ƌ 上横线	latin capital letter d with topbar	英文 字母 拉丁 变体 大写 Ƌ 上横线	7428	-1
+ƌ	E	英文字母	Latin Letters	小写 ƌ 上横线	latin small letter d with topbar	英文 字母 拉丁 变体 小写 ƌ 上横线	7429	-1
+ƍ	E	英文字母	Latin Letters	小写 ƍ 翻转 δ	latin small letter turned delta	英文 字母 拉丁 变体 小写 ƍ 翻转 δ	7430	-1
+Ǝ	E	英文字母	Latin Letters	大写 Ǝ 反向	latin capital letter reversed e	英文 字母 拉丁 变体 大写 Ǝ 反向	7431	-1
+Ə	E	英文字母	Latin Letters	大写 Ə 央元音	latin capital letter schwa	英文 字母 拉丁 变体 大写 Ə 央元音	7432	-1
+Ɛ	E	英文字母	Latin Letters	大写 Ɛ 开口	latin capital letter open e	英文 字母 拉丁 变体 大写 Ɛ 开口	7433	-1
+Ƒ	E	英文字母	Latin Letters	大写 Ƒ 钩	latin capital letter f with hook	英文 字母 拉丁 变体 大写 Ƒ 钩	7434	-1
+ƒ	E	英文字母	Latin Letters	小写 ƒ 钩	latin small letter f with hook	英文 字母 拉丁 变体 小写 ƒ 钩	7435	-1
+Ɠ	E	英文字母	Latin Letters	大写 Ɠ 钩	latin capital letter g with hook	英文 字母 拉丁 变体 大写 Ɠ 钩	7436	-1
+Ɣ	E	英文字母	Latin Letters	大写 Ɣ γ	latin capital letter gamma	英文 字母 拉丁 变体 大写 Ɣ γ	7437	-1
+ƕ	E	英文字母	Latin Letters	小写 ƕ	latin small letter hv	英文 字母 拉丁 变体 小写 ƕ	7438	-1
+Ɩ	E	英文字母	Latin Letters	大写 Ɩ ι	latin capital letter iota	英文 字母 拉丁 变体 大写 Ɩ ι	7439	-1
+Ɨ	E	英文字母	Latin Letters	大写 Ɨ 斜线	latin capital letter i with stroke	英文 字母 拉丁 变体 大写 Ɨ 斜线	7440	-1
+Ƙ	E	英文字母	Latin Letters	大写 Ƙ 钩	latin capital letter k with hook	英文 字母 拉丁 变体 大写 Ƙ 钩	7441	-1
+ƙ	E	英文字母	Latin Letters	小写 ƙ 钩	latin small letter k with hook	英文 字母 拉丁 变体 小写 ƙ 钩	7442	-1
+ƚ	E	英文字母	Latin Letters	小写 ƚ 横线	latin small letter l with bar	英文 字母 拉丁 变体 小写 ƚ 横线	7443	-1
+ƛ	E	英文字母	Latin Letters	小写 ƛ λ 斜线	latin small letter lambda with stroke	英文 字母 拉丁 变体 小写 ƛ λ 斜线	7444	-1
+Ɯ	E	英文字母	Latin Letters	大写 Ɯ 翻转	latin capital letter turned m	英文 字母 拉丁 变体 大写 Ɯ 翻转	7445	-1
+Ɲ	E	英文字母	Latin Letters	大写 Ɲ 左 钩	latin capital letter n with left hook	英文 字母 拉丁 变体 大写 Ɲ 左 钩	7446	-1
+ƞ	E	英文字母	Latin Letters	小写 ƞ 长 右 腿	latin small letter n with long right leg	英文 字母 拉丁 变体 小写 ƞ 长 右 腿	7447	-1
+Ɵ	E	英文字母	Latin Letters	大写 Ɵ 中 波浪 鼻音	latin capital letter o with middle tilde	英文 字母 拉丁 变体 大写 Ɵ 中 波浪 鼻音	7448	-1
+Ơ	E	英文字母	Latin Letters	大写 Ơ 角	latin capital letter o with horn	英文 字母 拉丁 变体 大写 Ơ 角	7449	-1
+ơ	E	英文字母	Latin Letters	小写 ơ 角	latin small letter o with horn	英文 字母 拉丁 变体 小写 ơ 角	7450	-1
+Ƣ	E	英文字母	Latin Letters	大写 Ƣ	latin capital letter oi	英文 字母 拉丁 变体 大写 Ƣ	7451	-1
+ƣ	E	英文字母	Latin Letters	小写 ƣ	latin small letter oi	英文 字母 拉丁 变体 小写 ƣ	7452	-1
+Ƥ	E	英文字母	Latin Letters	大写 Ƥ 钩	latin capital letter p with hook	英文 字母 拉丁 变体 大写 Ƥ 钩	7453	-1
+ƥ	E	英文字母	Latin Letters	小写 ƥ 钩	latin small letter p with hook	英文 字母 拉丁 变体 小写 ƥ 钩	7454	-1
+Ʀ	E	英文字母	Latin Letters	大写 Ʀ	latin letter yr	英文 字母 拉丁 变体 大写 Ʀ	7455	-1
+Ƨ	E	英文字母	Latin Letters	大写 Ƨ 声调 二	latin capital letter tone two	英文 字母 拉丁 变体 大写 Ƨ 声调 二	7456	-1
+ƨ	E	英文字母	Latin Letters	小写 ƨ 声调 二	latin small letter tone two	英文 字母 拉丁 变体 小写 ƨ 声调 二	7457	-1
+Ʃ	E	英文字母	Latin Letters	大写 Ʃ ʃ	latin capital letter esh	英文 字母 拉丁 变体 大写 Ʃ ʃ	7458	-1
+ƪ	E	英文字母	Latin Letters	小写 ƪ 反向 ʃ 环	latin letter reversed esh loop	英文 字母 拉丁 变体 小写 ƪ 反向 ʃ 环	7459	-1
+ƫ	E	英文字母	Latin Letters	小写 ƫ 硬腭 钩	latin small letter t with palatal hook	英文 字母 拉丁 变体 小写 ƫ 硬腭 钩	7460	-1
+Ƭ	E	英文字母	Latin Letters	大写 Ƭ 钩	latin capital letter t with hook	英文 字母 拉丁 变体 大写 Ƭ 钩	7461	-1
+ƭ	E	英文字母	Latin Letters	小写 ƭ 钩	latin small letter t with hook	英文 字母 拉丁 变体 小写 ƭ 钩	7462	-1
+Ʈ	E	英文字母	Latin Letters	大写 Ʈ 卷舌 钩	latin capital letter t with retroflex hook	英文 字母 拉丁 变体 大写 Ʈ 卷舌 钩	7463	-1
+Ư	E	英文字母	Latin Letters	大写 Ư 角	latin capital letter u with horn	英文 字母 拉丁 变体 大写 Ư 角	7464	-1
+ư	E	英文字母	Latin Letters	小写 ư 角	latin small letter u with horn	英文 字母 拉丁 变体 小写 ư 角	7465	-1
+Ʊ	E	英文字母	Latin Letters	大写 Ʊ υ	latin capital letter upsilon	英文 字母 拉丁 变体 大写 Ʊ υ	7466	-1
+Ʋ	E	英文字母	Latin Letters	大写 Ʋ 钩	latin capital letter v with hook	英文 字母 拉丁 变体 大写 Ʋ 钩	7467	-1
+Ƴ	E	英文字母	Latin Letters	大写 Ƴ 钩	latin capital letter y with hook	英文 字母 拉丁 变体 大写 Ƴ 钩	7468	-1
+ƴ	E	英文字母	Latin Letters	小写 ƴ 钩	latin small letter y with hook	英文 字母 拉丁 变体 小写 ƴ 钩	7469	-1
+Ƶ	E	英文字母	Latin Letters	大写 Ƶ 斜线	latin capital letter z with stroke	英文 字母 拉丁 变体 大写 Ƶ 斜线	7470	-1
+ƶ	E	英文字母	Latin Letters	小写 ƶ 斜线	latin small letter z with stroke	英文 字母 拉丁 变体 小写 ƶ 斜线	7471	-1
+Ʒ	E	英文字母	Latin Letters	大写 Ʒ ʒ	latin capital letter ezh	英文 字母 拉丁 变体 大写 Ʒ ʒ	7472	-1
+Ƹ	E	英文字母	Latin Letters	大写 Ƹ ʒ 反向	latin capital letter ezh reversed	英文 字母 拉丁 变体 大写 Ƹ ʒ 反向	7473	-1
+ƹ	E	英文字母	Latin Letters	小写 ƹ ʒ 反向	latin small letter ezh reversed	英文 字母 拉丁 变体 小写 ƹ ʒ 反向	7474	-1
+ƺ	E	英文字母	Latin Letters	小写 ƺ ʒ 尾	latin small letter ezh with tail	英文 字母 拉丁 变体 小写 ƺ ʒ 尾	7475	-1
+ƻ	E	英文字母	Latin Letters	字母 ƻ 二 斜线	latin letter two with stroke	英文 字母 拉丁 变体 字母 ƻ 二 斜线	7476	-1
+Ƽ	E	英文字母	Latin Letters	大写 Ƽ 声调 五	latin capital letter tone five	英文 字母 拉丁 变体 大写 Ƽ 声调 五	7477	-1
+ƽ	E	英文字母	Latin Letters	小写 ƽ 声调 五	latin small letter tone five	英文 字母 拉丁 变体 小写 ƽ 声调 五	7478	-1
+ƾ	E	英文字母	Latin Letters	小写 ƾ 倒置 声门 塞音 斜线	latin letter inverted glottal stop with stroke	英文 字母 拉丁 变体 小写 ƾ 倒置 声门 塞音 斜线	7479	-1
+ƿ	E	英文字母	Latin Letters	小写 ƿ	latin letter wynn	英文 字母 拉丁 变体 小写 ƿ	7480	-1
+ǀ	E	英文字母	Latin Letters	字母 ǀ 齿 搭嘴音	latin letter dental click	英文 字母 拉丁 变体 字母 ǀ 齿 搭嘴音	7481	-1
+ǁ	E	英文字母	Latin Letters	字母 ǁ 边 搭嘴音	latin letter lateral click	英文 字母 拉丁 变体 字母 ǁ 边 搭嘴音	7482	-1
+ǂ	E	英文字母	Latin Letters	字母 ǂ 齿龈 搭嘴音	latin letter alveolar click	英文 字母 拉丁 变体 字母 ǂ 齿龈 搭嘴音	7483	-1
+ǃ	E	英文字母	Latin Letters	字母 ǃ 卷舌 搭嘴音	latin letter retroflex click	英文 字母 拉丁 变体 字母 ǃ 卷舌 搭嘴音	7484	-1
+Ǆ	E	英文字母	Latin Letters	大写 Ǆ 倒折	latin capital letter dz with caron	英文 字母 拉丁 变体 大写 Ǆ 倒折	7485	-1
+ǅ	E	英文字母	Latin Letters	大写小写 ǅ 倒折	latin capital letter d with small letter z with caron	英文 字母 拉丁 变体 大写小写 ǅ 倒折	7486	-1
+ǆ	E	英文字母	Latin Letters	小写 ǆ 倒折	latin small letter dz with caron	英文 字母 拉丁 变体 小写 ǆ 倒折	7487	-1
+Ǉ	E	英文字母	Latin Letters	大写 Ǉ	latin capital letter lj	英文 字母 拉丁 变体 大写 Ǉ	7488	-1
+ǈ	E	英文字母	Latin Letters	大写小写 ǈ	latin capital letter l with small letter j	英文 字母 拉丁 变体 大写小写 ǈ	7489	-1
+ǉ	E	英文字母	Latin Letters	小写 ǉ	latin small letter lj	英文 字母 拉丁 变体 小写 ǉ	7490	-1
+Ǌ	E	英文字母	Latin Letters	大写 Ǌ	latin capital letter nj	英文 字母 拉丁 变体 大写 Ǌ	7491	-1
+ǋ	E	英文字母	Latin Letters	大写小写 ǋ	latin capital letter n with small letter j	英文 字母 拉丁 变体 大写小写 ǋ	7492	-1
+ǌ	E	英文字母	Latin Letters	小写 ǌ	latin small letter nj	英文 字母 拉丁 变体 小写 ǌ	7493	-1
+Ǎ	E	英文字母	Latin Letters	大写 Ǎ 倒折	latin capital letter a with caron	英文 字母 拉丁 变体 大写 Ǎ 倒折	7494	-1
+ǎ	E	英文字母	Latin Letters	小写 ǎ 倒折	latin small letter a with caron	英文 字母 拉丁 变体 小写 ǎ 倒折	7495	-1
+Ǐ	E	英文字母	Latin Letters	大写 Ǐ 倒折	latin capital letter i with caron	英文 字母 拉丁 变体 大写 Ǐ 倒折	7496	-1
+ǐ	E	英文字母	Latin Letters	小写 ǐ 倒折	latin small letter i with caron	英文 字母 拉丁 变体 小写 ǐ 倒折	7497	-1
+Ǒ	E	英文字母	Latin Letters	大写 Ǒ 倒折	latin capital letter o with caron	英文 字母 拉丁 变体 大写 Ǒ 倒折	7498	-1
+ǒ	E	英文字母	Latin Letters	小写 ǒ 倒折	latin small letter o with caron	英文 字母 拉丁 变体 小写 ǒ 倒折	7499	-1
+Ǔ	E	英文字母	Latin Letters	大写 Ǔ 倒折	latin capital letter u with caron	英文 字母 拉丁 变体 大写 Ǔ 倒折	7500	-1
+ǔ	E	英文字母	Latin Letters	小写 ǔ 倒折	latin small letter u with caron	英文 字母 拉丁 变体 小写 ǔ 倒折	7501	-1
+Ǖ	E	英文字母	Latin Letters	大写 Ǖ 分音 两点 长音	latin capital letter u with diaeresis and macron	英文 字母 拉丁 变体 大写 Ǖ 分音 两点 长音	7502	-1
+ǖ	E	英文字母	Latin Letters	小写 ǖ 分音 两点 长音	latin small letter u with diaeresis and macron	英文 字母 拉丁 变体 小写 ǖ 分音 两点 长音	7503	-1
+Ǘ	E	英文字母	Latin Letters	大写 Ǘ 分音 两点 重音 锐音	latin capital letter u with diaeresis and acute	英文 字母 拉丁 变体 大写 Ǘ 分音 两点 重音 锐音	7504	-1
+ǘ	E	英文字母	Latin Letters	小写 ǘ 分音 两点 重音 锐音	latin small letter u with diaeresis and acute	英文 字母 拉丁 变体 小写 ǘ 分音 两点 重音 锐音	7505	-1
+Ǚ	E	英文字母	Latin Letters	大写 Ǚ 分音 两点 倒折	latin capital letter u with diaeresis and caron	英文 字母 拉丁 变体 大写 Ǚ 分音 两点 倒折	7506	-1
+ǚ	E	英文字母	Latin Letters	小写 ǚ 分音 两点 倒折	latin small letter u with diaeresis and caron	英文 字母 拉丁 变体 小写 ǚ 分音 两点 倒折	7507	-1
+Ǜ	E	英文字母	Latin Letters	大写 Ǜ 分音 两点 重音 钝音	latin capital letter u with diaeresis and grave	英文 字母 拉丁 变体 大写 Ǜ 分音 两点 重音 钝音	7508	-1
+ǜ	E	英文字母	Latin Letters	小写 ǜ 分音 两点 重音 钝音	latin small letter u with diaeresis and grave	英文 字母 拉丁 变体 小写 ǜ 分音 两点 重音 钝音	7509	-1
+ǝ	E	英文字母	Latin Letters	小写 ǝ 翻转	latin small letter turned e	英文 字母 拉丁 变体 小写 ǝ 翻转	7510	-1
+Ǟ	E	英文字母	Latin Letters	大写 Ǟ 分音 两点 长音	latin capital letter a with diaeresis and macron	英文 字母 拉丁 变体 大写 Ǟ 分音 两点 长音	7511	-1
+ǟ	E	英文字母	Latin Letters	小写 ǟ 分音 两点 长音	latin small letter a with diaeresis and macron	英文 字母 拉丁 变体 小写 ǟ 分音 两点 长音	7512	-1
+Ǡ	E	英文字母	Latin Letters	大写 Ǡ 点 上 长音	latin capital letter a with dot above and macron	英文 字母 拉丁 变体 大写 Ǡ 点 上 长音	7513	-1
+ǡ	E	英文字母	Latin Letters	小写 ǡ 点 上 长音	latin small letter a with dot above and macron	英文 字母 拉丁 变体 小写 ǡ 点 上 长音	7514	-1
+Ǣ	E	英文字母	Latin Letters	大写 Ǣ 长音	latin capital letter ae with macron	英文 字母 拉丁 变体 大写 Ǣ 长音	7515	-1
+ǣ	E	英文字母	Latin Letters	小写 ǣ 长音	latin small letter ae with macron	英文 字母 拉丁 变体 小写 ǣ 长音	7516	-1
+Ǥ	E	英文字母	Latin Letters	大写 Ǥ 斜线	latin capital letter g with stroke	英文 字母 拉丁 变体 大写 Ǥ 斜线	7517	-1
+ǥ	E	英文字母	Latin Letters	小写 ǥ 斜线	latin small letter g with stroke	英文 字母 拉丁 变体 小写 ǥ 斜线	7518	-1
+Ǧ	E	英文字母	Latin Letters	大写 Ǧ 倒折	latin capital letter g with caron	英文 字母 拉丁 变体 大写 Ǧ 倒折	7519	-1
+ǧ	E	英文字母	Latin Letters	小写 ǧ 倒折	latin small letter g with caron	英文 字母 拉丁 变体 小写 ǧ 倒折	7520	-1
+Ǩ	E	英文字母	Latin Letters	大写 Ǩ 倒折	latin capital letter k with caron	英文 字母 拉丁 变体 大写 Ǩ 倒折	7521	-1
+ǩ	E	英文字母	Latin Letters	小写 ǩ 倒折	latin small letter k with caron	英文 字母 拉丁 变体 小写 ǩ 倒折	7522	-1
+Ǫ	E	英文字母	Latin Letters	大写 Ǫ 尾形	latin capital letter o with ogonek	英文 字母 拉丁 变体 大写 Ǫ 尾形	7523	-1
+ǫ	E	英文字母	Latin Letters	小写 ǫ 尾形	latin small letter o with ogonek	英文 字母 拉丁 变体 小写 ǫ 尾形	7524	-1
+Ǭ	E	英文字母	Latin Letters	大写 Ǭ 尾形 长音	latin capital letter o with ogonek and macron	英文 字母 拉丁 变体 大写 Ǭ 尾形 长音	7525	-1
+ǭ	E	英文字母	Latin Letters	小写 ǭ 尾形 长音	latin small letter o with ogonek and macron	英文 字母 拉丁 变体 小写 ǭ 尾形 长音	7526	-1
+Ǯ	E	英文字母	Latin Letters	大写 Ǯ ʒ 倒折	latin capital letter ezh with caron	英文 字母 拉丁 变体 大写 Ǯ ʒ 倒折	7527	-1
+ǯ	E	英文字母	Latin Letters	小写 ǯ ʒ 倒折	latin small letter ezh with caron	英文 字母 拉丁 变体 小写 ǯ ʒ 倒折	7528	-1
+ǰ	E	英文字母	Latin Letters	小写 ǰ 倒折	latin small letter j with caron	英文 字母 拉丁 变体 小写 ǰ 倒折	7529	-1
+Ǳ	E	英文字母	Latin Letters	大写 Ǳ	latin capital letter dz	英文 字母 拉丁 变体 大写 Ǳ	7530	-1
+ǲ	E	英文字母	Latin Letters	大写小写 ǲ	latin capital letter d with small letter z	英文 字母 拉丁 变体 大写小写 ǲ	7531	-1
+ǳ	E	英文字母	Latin Letters	小写 ǳ	latin small letter dz	英文 字母 拉丁 变体 小写 ǳ	7532	-1
+Ǵ	E	英文字母	Latin Letters	大写 Ǵ 重音 锐音	latin capital letter g with acute	英文 字母 拉丁 变体 大写 Ǵ 重音 锐音	7533	-1
+ǵ	E	英文字母	Latin Letters	小写 ǵ 重音 锐音	latin small letter g with acute	英文 字母 拉丁 变体 小写 ǵ 重音 锐音	7534	-1
+Ƕ	E	英文字母	Latin Letters	大写 Ƕ	latin capital letter hwair	英文 字母 拉丁 变体 大写 Ƕ	7535	-1
+Ƿ	E	英文字母	Latin Letters	大写 Ƿ	latin capital letter wynn	英文 字母 拉丁 变体 大写 Ƿ	7536	-1
+Ǹ	E	英文字母	Latin Letters	大写 Ǹ 重音 钝音	latin capital letter n with grave	英文 字母 拉丁 变体 大写 Ǹ 重音 钝音	7537	-1
+ǹ	E	英文字母	Latin Letters	小写 ǹ 重音 钝音	latin small letter n with grave	英文 字母 拉丁 变体 小写 ǹ 重音 钝音	7538	-1
+Ǻ	E	英文字母	Latin Letters	大写 Ǻ 圆环 上 重音 锐音	latin capital letter a with ring above and acute	英文 字母 拉丁 变体 大写 Ǻ 圆环 上 重音 锐音	7539	-1
+ǻ	E	英文字母	Latin Letters	小写 ǻ 圆环 上 重音 锐音	latin small letter a with ring above and acute	英文 字母 拉丁 变体 小写 ǻ 圆环 上 重音 锐音	7540	-1
+Ǽ	E	英文字母	Latin Letters	大写 Ǽ 重音 锐音	latin capital letter ae with acute	英文 字母 拉丁 变体 大写 Ǽ 重音 锐音	7541	-1
+ǽ	E	英文字母	Latin Letters	小写 ǽ 重音 锐音	latin small letter ae with acute	英文 字母 拉丁 变体 小写 ǽ 重音 锐音	7542	-1
+Ǿ	E	英文字母	Latin Letters	大写 Ǿ 斜线 重音 锐音	latin capital letter o with stroke and acute	英文 字母 拉丁 变体 大写 Ǿ 斜线 重音 锐音	7543	-1
+ǿ	E	英文字母	Latin Letters	小写 ǿ 斜线 重音 锐音	latin small letter o with stroke and acute	英文 字母 拉丁 变体 小写 ǿ 斜线 重音 锐音	7544	-1
+Ȁ	E	英文字母	Latin Letters	大写 Ȁ 双 重音 钝音	latin capital letter a with double grave	英文 字母 拉丁 变体 大写 Ȁ 双 重音 钝音	7545	-1
+ȁ	E	英文字母	Latin Letters	小写 ȁ 双 重音 钝音	latin small letter a with double grave	英文 字母 拉丁 变体 小写 ȁ 双 重音 钝音	7546	-1
+Ȃ	E	英文字母	Latin Letters	大写 Ȃ 倒置 短音	latin capital letter a with inverted breve	英文 字母 拉丁 变体 大写 Ȃ 倒置 短音	7547	-1
+ȃ	E	英文字母	Latin Letters	小写 ȃ 倒置 短音	latin small letter a with inverted breve	英文 字母 拉丁 变体 小写 ȃ 倒置 短音	7548	-1
+Ȅ	E	英文字母	Latin Letters	大写 Ȅ 双 重音 钝音	latin capital letter e with double grave	英文 字母 拉丁 变体 大写 Ȅ 双 重音 钝音	7549	-1
+ȅ	E	英文字母	Latin Letters	小写 ȅ 双 重音 钝音	latin small letter e with double grave	英文 字母 拉丁 变体 小写 ȅ 双 重音 钝音	7550	-1
+Ȇ	E	英文字母	Latin Letters	大写 Ȇ 倒置 短音	latin capital letter e with inverted breve	英文 字母 拉丁 变体 大写 Ȇ 倒置 短音	7551	-1
+ȇ	E	英文字母	Latin Letters	小写 ȇ 倒置 短音	latin small letter e with inverted breve	英文 字母 拉丁 变体 小写 ȇ 倒置 短音	7552	-1
+Ȉ	E	英文字母	Latin Letters	大写 Ȉ 双 重音 钝音	latin capital letter i with double grave	英文 字母 拉丁 变体 大写 Ȉ 双 重音 钝音	7553	-1
+ȉ	E	英文字母	Latin Letters	小写 ȉ 双 重音 钝音	latin small letter i with double grave	英文 字母 拉丁 变体 小写 ȉ 双 重音 钝音	7554	-1
+Ȋ	E	英文字母	Latin Letters	大写 Ȋ 倒置 短音	latin capital letter i with inverted breve	英文 字母 拉丁 变体 大写 Ȋ 倒置 短音	7555	-1
+ȋ	E	英文字母	Latin Letters	小写 ȋ 倒置 短音	latin small letter i with inverted breve	英文 字母 拉丁 变体 小写 ȋ 倒置 短音	7556	-1
+Ȍ	E	英文字母	Latin Letters	大写 Ȍ 双 重音 钝音	latin capital letter o with double grave	英文 字母 拉丁 变体 大写 Ȍ 双 重音 钝音	7557	-1
+ȍ	E	英文字母	Latin Letters	小写 ȍ 双 重音 钝音	latin small letter o with double grave	英文 字母 拉丁 变体 小写 ȍ 双 重音 钝音	7558	-1
+Ȏ	E	英文字母	Latin Letters	大写 Ȏ 倒置 短音	latin capital letter o with inverted breve	英文 字母 拉丁 变体 大写 Ȏ 倒置 短音	7559	-1
+ȏ	E	英文字母	Latin Letters	小写 ȏ 倒置 短音	latin small letter o with inverted breve	英文 字母 拉丁 变体 小写 ȏ 倒置 短音	7560	-1
+Ȑ	E	英文字母	Latin Letters	大写 Ȑ 双 重音 钝音	latin capital letter r with double grave	英文 字母 拉丁 变体 大写 Ȑ 双 重音 钝音	7561	-1
+ȑ	E	英文字母	Latin Letters	小写 ȑ 双 重音 钝音	latin small letter r with double grave	英文 字母 拉丁 变体 小写 ȑ 双 重音 钝音	7562	-1
+Ȓ	E	英文字母	Latin Letters	大写 Ȓ 倒置 短音	latin capital letter r with inverted breve	英文 字母 拉丁 变体 大写 Ȓ 倒置 短音	7563	-1
+ȓ	E	英文字母	Latin Letters	小写 ȓ 倒置 短音	latin small letter r with inverted breve	英文 字母 拉丁 变体 小写 ȓ 倒置 短音	7564	-1
+Ȕ	E	英文字母	Latin Letters	大写 Ȕ 双 重音 钝音	latin capital letter u with double grave	英文 字母 拉丁 变体 大写 Ȕ 双 重音 钝音	7565	-1
+ȕ	E	英文字母	Latin Letters	小写 ȕ 双 重音 钝音	latin small letter u with double grave	英文 字母 拉丁 变体 小写 ȕ 双 重音 钝音	7566	-1
+Ȗ	E	英文字母	Latin Letters	大写 Ȗ 倒置 短音	latin capital letter u with inverted breve	英文 字母 拉丁 变体 大写 Ȗ 倒置 短音	7567	-1
+ȗ	E	英文字母	Latin Letters	小写 ȗ 倒置 短音	latin small letter u with inverted breve	英文 字母 拉丁 变体 小写 ȗ 倒置 短音	7568	-1
+Ș	E	英文字母	Latin Letters	大写 Ș 逗号 下	latin capital letter s with comma below	英文 字母 拉丁 变体 大写 Ș 逗号 下	7569	-1
+ș	E	英文字母	Latin Letters	小写 ș 逗号 下	latin small letter s with comma below	英文 字母 拉丁 变体 小写 ș 逗号 下	7570	-1
+Ț	E	英文字母	Latin Letters	大写 Ț 逗号 下	latin capital letter t with comma below	英文 字母 拉丁 变体 大写 Ț 逗号 下	7571	-1
+ț	E	英文字母	Latin Letters	小写 ț 逗号 下	latin small letter t with comma below	英文 字母 拉丁 变体 小写 ț 逗号 下	7572	-1
+Ȝ	E	英文字母	Latin Letters	大写 Ȝ	latin capital letter yogh	英文 字母 拉丁 变体 大写 Ȝ	7573	-1
+ȝ	E	英文字母	Latin Letters	小写 ȝ	latin small letter yogh	英文 字母 拉丁 变体 小写 ȝ	7574	-1
+Ȟ	E	英文字母	Latin Letters	大写 Ȟ 倒折	latin capital letter h with caron	英文 字母 拉丁 变体 大写 Ȟ 倒折	7575	-1
+ȟ	E	英文字母	Latin Letters	小写 ȟ 倒折	latin small letter h with caron	英文 字母 拉丁 变体 小写 ȟ 倒折	7576	-1
+Ƞ	E	英文字母	Latin Letters	大写 Ƞ 长 右 腿	latin capital letter n with long right leg	英文 字母 拉丁 变体 大写 Ƞ 长 右 腿	7577	-1
+ȡ	E	英文字母	Latin Letters	小写 ȡ 卷	latin small letter d with curl	英文 字母 拉丁 变体 小写 ȡ 卷	7578	-1
+Ȣ	E	英文字母	Latin Letters	大写 Ȣ	latin capital letter ou	英文 字母 拉丁 变体 大写 Ȣ	7579	-1
+ȣ	E	英文字母	Latin Letters	小写 ȣ	latin small letter ou	英文 字母 拉丁 变体 小写 ȣ	7580	-1
+Ȥ	E	英文字母	Latin Letters	大写 Ȥ 钩	latin capital letter z with hook	英文 字母 拉丁 变体 大写 Ȥ 钩	7581	-1
+ȥ	E	英文字母	Latin Letters	小写 ȥ 钩	latin small letter z with hook	英文 字母 拉丁 变体 小写 ȥ 钩	7582	-1
+Ȧ	E	英文字母	Latin Letters	大写 Ȧ 点 上	latin capital letter a with dot above	英文 字母 拉丁 变体 大写 Ȧ 点 上	7583	-1
+ȧ	E	英文字母	Latin Letters	小写 ȧ 点 上	latin small letter a with dot above	英文 字母 拉丁 变体 小写 ȧ 点 上	7584	-1
+Ȩ	E	英文字母	Latin Letters	大写 Ȩ 软音符	latin capital letter e with cedilla	英文 字母 拉丁 变体 大写 Ȩ 软音符	7585	-1
+ȩ	E	英文字母	Latin Letters	小写 ȩ 软音符	latin small letter e with cedilla	英文 字母 拉丁 变体 小写 ȩ 软音符	7586	-1
+Ȫ	E	英文字母	Latin Letters	大写 Ȫ 分音 两点 长音	latin capital letter o with diaeresis and macron	英文 字母 拉丁 变体 大写 Ȫ 分音 两点 长音	7587	-1
+ȫ	E	英文字母	Latin Letters	小写 ȫ 分音 两点 长音	latin small letter o with diaeresis and macron	英文 字母 拉丁 变体 小写 ȫ 分音 两点 长音	7588	-1
+Ȭ	E	英文字母	Latin Letters	大写 Ȭ 波浪 鼻音 长音	latin capital letter o with tilde and macron	英文 字母 拉丁 变体 大写 Ȭ 波浪 鼻音 长音	7589	-1
+ȭ	E	英文字母	Latin Letters	小写 ȭ 波浪 鼻音 长音	latin small letter o with tilde and macron	英文 字母 拉丁 变体 小写 ȭ 波浪 鼻音 长音	7590	-1
+Ȯ	E	英文字母	Latin Letters	大写 Ȯ 点 上	latin capital letter o with dot above	英文 字母 拉丁 变体 大写 Ȯ 点 上	7591	-1
+ȯ	E	英文字母	Latin Letters	小写 ȯ 点 上	latin small letter o with dot above	英文 字母 拉丁 变体 小写 ȯ 点 上	7592	-1
+Ȱ	E	英文字母	Latin Letters	大写 Ȱ 点 上 长音	latin capital letter o with dot above and macron	英文 字母 拉丁 变体 大写 Ȱ 点 上 长音	7593	-1
+ȱ	E	英文字母	Latin Letters	小写 ȱ 点 上 长音	latin small letter o with dot above and macron	英文 字母 拉丁 变体 小写 ȱ 点 上 长音	7594	-1
+Ȳ	E	英文字母	Latin Letters	大写 Ȳ 长音	latin capital letter y with macron	英文 字母 拉丁 变体 大写 Ȳ 长音	7595	-1
+ȳ	E	英文字母	Latin Letters	小写 ȳ 长音	latin small letter y with macron	英文 字母 拉丁 变体 小写 ȳ 长音	7596	-1
+ȴ	E	英文字母	Latin Letters	小写 ȴ 卷	latin small letter l with curl	英文 字母 拉丁 变体 小写 ȴ 卷	7597	-1
+ȵ	E	英文字母	Latin Letters	小写 ȵ 卷	latin small letter n with curl	英文 字母 拉丁 变体 小写 ȵ 卷	7598	-1
+ȶ	E	英文字母	Latin Letters	小写 ȶ 卷	latin small letter t with curl	英文 字母 拉丁 变体 小写 ȶ 卷	7599	-1
+ȷ	E	英文字母	Latin Letters	小写 ȷ 无点	latin small letter dotless j	英文 字母 拉丁 变体 小写 ȷ 无点	7600	-1
+ȸ	E	英文字母	Latin Letters	小写 ȸ	latin small letter db digraph	英文 字母 拉丁 变体 小写 ȸ	7601	-1
+ȹ	E	英文字母	Latin Letters	小写 ȹ	latin small letter qp digraph	英文 字母 拉丁 变体 小写 ȹ	7602	-1
+Ⱥ	E	英文字母	Latin Letters	大写 Ⱥ 斜线	latin capital letter a with stroke	英文 字母 拉丁 变体 大写 Ⱥ 斜线	7603	-1
+Ȼ	E	英文字母	Latin Letters	大写 Ȼ 斜线	latin capital letter c with stroke	英文 字母 拉丁 变体 大写 Ȼ 斜线	7604	-1
+ȼ	E	英文字母	Latin Letters	小写 ȼ 斜线	latin small letter c with stroke	英文 字母 拉丁 变体 小写 ȼ 斜线	7605	-1
+Ƚ	E	英文字母	Latin Letters	大写 Ƚ 横线	latin capital letter l with bar	英文 字母 拉丁 变体 大写 Ƚ 横线	7606	-1
+Ⱦ	E	英文字母	Latin Letters	大写 Ⱦ 斜 斜线	latin capital letter t with diagonal stroke	英文 字母 拉丁 变体 大写 Ⱦ 斜 斜线	7607	-1
+ȿ	E	英文字母	Latin Letters	小写 ȿ 花饰 尾	latin small letter s with swash tail	英文 字母 拉丁 变体 小写 ȿ 花饰 尾	7608	-1
+ɀ	E	英文字母	Latin Letters	小写 ɀ 花饰 尾	latin small letter z with swash tail	英文 字母 拉丁 变体 小写 ɀ 花饰 尾	7609	-1
+Ɂ	E	英文字母	Latin Letters	大写 Ɂ 声门 塞音	latin capital letter glottal stop	英文 字母 拉丁 变体 大写 Ɂ 声门 塞音	7610	-1
+ɂ	E	英文字母	Latin Letters	小写 ɂ 声门 塞音	latin small letter glottal stop	英文 字母 拉丁 变体 小写 ɂ 声门 塞音	7611	-1
+Ƀ	E	英文字母	Latin Letters	大写 Ƀ 斜线	latin capital letter b with stroke	英文 字母 拉丁 变体 大写 Ƀ 斜线	7612	-1
+Ʉ	E	英文字母	Latin Letters	大写 Ʉ 横线	latin capital letter u bar	英文 字母 拉丁 变体 大写 Ʉ 横线	7613	-1
+Ʌ	E	英文字母	Latin Letters	大写 Ʌ 翻转	latin capital letter turned v	英文 字母 拉丁 变体 大写 Ʌ 翻转	7614	-1
+Ɇ	E	英文字母	Latin Letters	大写 Ɇ 斜线	latin capital letter e with stroke	英文 字母 拉丁 变体 大写 Ɇ 斜线	7615	-1
+ɇ	E	英文字母	Latin Letters	小写 ɇ 斜线	latin small letter e with stroke	英文 字母 拉丁 变体 小写 ɇ 斜线	7616	-1
+Ɉ	E	英文字母	Latin Letters	大写 Ɉ 斜线	latin capital letter j with stroke	英文 字母 拉丁 变体 大写 Ɉ 斜线	7617	-1
+ɉ	E	英文字母	Latin Letters	小写 ɉ 斜线	latin small letter j with stroke	英文 字母 拉丁 变体 小写 ɉ 斜线	7618	-1
+Ɋ	E	英文字母	Latin Letters	大写 Ɋ 钩 尾	latin capital letter small q with hook tail	英文 字母 拉丁 变体 大写 Ɋ 钩 尾	7619	-1
+ɋ	E	英文字母	Latin Letters	小写 ɋ 钩 尾	latin small letter q with hook tail	英文 字母 拉丁 变体 小写 ɋ 钩 尾	7620	-1
+Ɍ	E	英文字母	Latin Letters	大写 Ɍ 斜线	latin capital letter r with stroke	英文 字母 拉丁 变体 大写 Ɍ 斜线	7621	-1
+ɍ	E	英文字母	Latin Letters	小写 ɍ 斜线	latin small letter r with stroke	英文 字母 拉丁 变体 小写 ɍ 斜线	7622	-1
+Ɏ	E	英文字母	Latin Letters	大写 Ɏ 斜线	latin capital letter y with stroke	英文 字母 拉丁 变体 大写 Ɏ 斜线	7623	-1
+ɏ	E	英文字母	Latin Letters	小写 ɏ 斜线	latin small letter y with stroke	英文 字母 拉丁 变体 小写 ɏ 斜线	7624	-1
+Ḁ	E	英文字母	Latin Letters	大写 Ḁ 圆环 下	latin capital letter a with ring below	英文 字母 拉丁 变体 大写 Ḁ 圆环 下	7625	-1
+ḁ	E	英文字母	Latin Letters	小写 ḁ 圆环 下	latin small letter a with ring below	英文 字母 拉丁 变体 小写 ḁ 圆环 下	7626	-1
+Ḃ	E	英文字母	Latin Letters	大写 Ḃ 点 上	latin capital letter b with dot above	英文 字母 拉丁 变体 大写 Ḃ 点 上	7627	-1
+ḃ	E	英文字母	Latin Letters	小写 ḃ 点 上	latin small letter b with dot above	英文 字母 拉丁 变体 小写 ḃ 点 上	7628	-1
+Ḅ	E	英文字母	Latin Letters	大写 Ḅ 点 下	latin capital letter b with dot below	英文 字母 拉丁 变体 大写 Ḅ 点 下	7629	-1
+ḅ	E	英文字母	Latin Letters	小写 ḅ 点 下	latin small letter b with dot below	英文 字母 拉丁 变体 小写 ḅ 点 下	7630	-1
+Ḇ	E	英文字母	Latin Letters	大写 Ḇ 线 下	latin capital letter b with line below	英文 字母 拉丁 变体 大写 Ḇ 线 下	7631	-1
+ḇ	E	英文字母	Latin Letters	小写 ḇ 线 下	latin small letter b with line below	英文 字母 拉丁 变体 小写 ḇ 线 下	7632	-1
+Ḉ	E	英文字母	Latin Letters	大写 Ḉ 软音符 重音 锐音	latin capital letter c with cedilla and acute	英文 字母 拉丁 变体 大写 Ḉ 软音符 重音 锐音	7633	-1
+ḉ	E	英文字母	Latin Letters	小写 ḉ 软音符 重音 锐音	latin small letter c with cedilla and acute	英文 字母 拉丁 变体 小写 ḉ 软音符 重音 锐音	7634	-1
+Ḋ	E	英文字母	Latin Letters	大写 Ḋ 点 上	latin capital letter d with dot above	英文 字母 拉丁 变体 大写 Ḋ 点 上	7635	-1
+ḋ	E	英文字母	Latin Letters	小写 ḋ 点 上	latin small letter d with dot above	英文 字母 拉丁 变体 小写 ḋ 点 上	7636	-1
+Ḍ	E	英文字母	Latin Letters	大写 Ḍ 点 下	latin capital letter d with dot below	英文 字母 拉丁 变体 大写 Ḍ 点 下	7637	-1
+ḍ	E	英文字母	Latin Letters	小写 ḍ 点 下	latin small letter d with dot below	英文 字母 拉丁 变体 小写 ḍ 点 下	7638	-1
+Ḏ	E	英文字母	Latin Letters	大写 Ḏ 线 下	latin capital letter d with line below	英文 字母 拉丁 变体 大写 Ḏ 线 下	7639	-1
+ḏ	E	英文字母	Latin Letters	小写 ḏ 线 下	latin small letter d with line below	英文 字母 拉丁 变体 小写 ḏ 线 下	7640	-1
+Ḑ	E	英文字母	Latin Letters	大写 Ḑ 软音符	latin capital letter d with cedilla	英文 字母 拉丁 变体 大写 Ḑ 软音符	7641	-1
+ḑ	E	英文字母	Latin Letters	小写 ḑ 软音符	latin small letter d with cedilla	英文 字母 拉丁 变体 小写 ḑ 软音符	7642	-1
+Ḓ	E	英文字母	Latin Letters	大写 Ḓ 重音 长音 抑扬 下	latin capital letter d with circumflex below	英文 字母 拉丁 变体 大写 Ḓ 重音 长音 抑扬 下	7643	-1
+ḓ	E	英文字母	Latin Letters	小写 ḓ 重音 长音 抑扬 下	latin small letter d with circumflex below	英文 字母 拉丁 变体 小写 ḓ 重音 长音 抑扬 下	7644	-1
+Ḕ	E	英文字母	Latin Letters	大写 Ḕ 长音 重音 钝音	latin capital letter e with macron and grave	英文 字母 拉丁 变体 大写 Ḕ 长音 重音 钝音	7645	-1
+ḕ	E	英文字母	Latin Letters	小写 ḕ 长音 重音 钝音	latin small letter e with macron and grave	英文 字母 拉丁 变体 小写 ḕ 长音 重音 钝音	7646	-1
+Ḗ	E	英文字母	Latin Letters	大写 Ḗ 长音 重音 锐音	latin capital letter e with macron and acute	英文 字母 拉丁 变体 大写 Ḗ 长音 重音 锐音	7647	-1
+ḗ	E	英文字母	Latin Letters	小写 ḗ 长音 重音 锐音	latin small letter e with macron and acute	英文 字母 拉丁 变体 小写 ḗ 长音 重音 锐音	7648	-1
+Ḙ	E	英文字母	Latin Letters	大写 Ḙ 重音 长音 抑扬 下	latin capital letter e with circumflex below	英文 字母 拉丁 变体 大写 Ḙ 重音 长音 抑扬 下	7649	-1
+ḙ	E	英文字母	Latin Letters	小写 ḙ 重音 长音 抑扬 下	latin small letter e with circumflex below	英文 字母 拉丁 变体 小写 ḙ 重音 长音 抑扬 下	7650	-1
+Ḛ	E	英文字母	Latin Letters	大写 Ḛ 波浪 鼻音 下	latin capital letter e with tilde below	英文 字母 拉丁 变体 大写 Ḛ 波浪 鼻音 下	7651	-1
+ḛ	E	英文字母	Latin Letters	小写 ḛ 波浪 鼻音 下	latin small letter e with tilde below	英文 字母 拉丁 变体 小写 ḛ 波浪 鼻音 下	7652	-1
+Ḝ	E	英文字母	Latin Letters	大写 Ḝ 软音符 短音	latin capital letter e with cedilla and breve	英文 字母 拉丁 变体 大写 Ḝ 软音符 短音	7653	-1
+ḝ	E	英文字母	Latin Letters	小写 ḝ 软音符 短音	latin small letter e with cedilla and breve	英文 字母 拉丁 变体 小写 ḝ 软音符 短音	7654	-1
+Ḟ	E	英文字母	Latin Letters	大写 Ḟ 点 上	latin capital letter f with dot above	英文 字母 拉丁 变体 大写 Ḟ 点 上	7655	-1
+ḟ	E	英文字母	Latin Letters	小写 ḟ 点 上	latin small letter f with dot above	英文 字母 拉丁 变体 小写 ḟ 点 上	7656	-1
+Ḡ	E	英文字母	Latin Letters	大写 Ḡ 长音	latin capital letter g with macron	英文 字母 拉丁 变体 大写 Ḡ 长音	7657	-1
+ḡ	E	英文字母	Latin Letters	小写 ḡ 长音	latin small letter g with macron	英文 字母 拉丁 变体 小写 ḡ 长音	7658	-1
+Ḣ	E	英文字母	Latin Letters	大写 Ḣ 点 上	latin capital letter h with dot above	英文 字母 拉丁 变体 大写 Ḣ 点 上	7659	-1
+ḣ	E	英文字母	Latin Letters	小写 ḣ 点 上	latin small letter h with dot above	英文 字母 拉丁 变体 小写 ḣ 点 上	7660	-1
+Ḥ	E	英文字母	Latin Letters	大写 Ḥ 点 下	latin capital letter h with dot below	英文 字母 拉丁 变体 大写 Ḥ 点 下	7661	-1
+ḥ	E	英文字母	Latin Letters	小写 ḥ 点 下	latin small letter h with dot below	英文 字母 拉丁 变体 小写 ḥ 点 下	7662	-1
+Ḧ	E	英文字母	Latin Letters	大写 Ḧ 分音 两点	latin capital letter h with diaeresis	英文 字母 拉丁 变体 大写 Ḧ 分音 两点	7663	-1
+ḧ	E	英文字母	Latin Letters	小写 ḧ 分音 两点	latin small letter h with diaeresis	英文 字母 拉丁 变体 小写 ḧ 分音 两点	7664	-1
+Ḩ	E	英文字母	Latin Letters	大写 Ḩ 软音符	latin capital letter h with cedilla	英文 字母 拉丁 变体 大写 Ḩ 软音符	7665	-1
+ḩ	E	英文字母	Latin Letters	小写 ḩ 软音符	latin small letter h with cedilla	英文 字母 拉丁 变体 小写 ḩ 软音符	7666	-1
+Ḫ	E	英文字母	Latin Letters	大写 Ḫ 短音 下	latin capital letter h with breve below	英文 字母 拉丁 变体 大写 Ḫ 短音 下	7667	-1
+ḫ	E	英文字母	Latin Letters	小写 ḫ 短音 下	latin small letter h with breve below	英文 字母 拉丁 变体 小写 ḫ 短音 下	7668	-1
+Ḭ	E	英文字母	Latin Letters	大写 Ḭ 波浪 鼻音 下	latin capital letter i with tilde below	英文 字母 拉丁 变体 大写 Ḭ 波浪 鼻音 下	7669	-1
+ḭ	E	英文字母	Latin Letters	小写 ḭ 波浪 鼻音 下	latin small letter i with tilde below	英文 字母 拉丁 变体 小写 ḭ 波浪 鼻音 下	7670	-1
+Ḯ	E	英文字母	Latin Letters	大写 Ḯ 分音 两点 重音 锐音	latin capital letter i with diaeresis and acute	英文 字母 拉丁 变体 大写 Ḯ 分音 两点 重音 锐音	7671	-1
+ḯ	E	英文字母	Latin Letters	小写 ḯ 分音 两点 重音 锐音	latin small letter i with diaeresis and acute	英文 字母 拉丁 变体 小写 ḯ 分音 两点 重音 锐音	7672	-1
+Ḱ	E	英文字母	Latin Letters	大写 Ḱ 重音 锐音	latin capital letter k with acute	英文 字母 拉丁 变体 大写 Ḱ 重音 锐音	7673	-1
+ḱ	E	英文字母	Latin Letters	小写 ḱ 重音 锐音	latin small letter k with acute	英文 字母 拉丁 变体 小写 ḱ 重音 锐音	7674	-1
+Ḳ	E	英文字母	Latin Letters	大写 Ḳ 点 下	latin capital letter k with dot below	英文 字母 拉丁 变体 大写 Ḳ 点 下	7675	-1
+ḳ	E	英文字母	Latin Letters	小写 ḳ 点 下	latin small letter k with dot below	英文 字母 拉丁 变体 小写 ḳ 点 下	7676	-1
+Ḵ	E	英文字母	Latin Letters	大写 Ḵ 线 下	latin capital letter k with line below	英文 字母 拉丁 变体 大写 Ḵ 线 下	7677	-1
+ḵ	E	英文字母	Latin Letters	小写 ḵ 线 下	latin small letter k with line below	英文 字母 拉丁 变体 小写 ḵ 线 下	7678	-1
+Ḷ	E	英文字母	Latin Letters	大写 Ḷ 点 下	latin capital letter l with dot below	英文 字母 拉丁 变体 大写 Ḷ 点 下	7679	-1
+ḷ	E	英文字母	Latin Letters	小写 ḷ 点 下	latin small letter l with dot below	英文 字母 拉丁 变体 小写 ḷ 点 下	7680	-1
+Ḹ	E	英文字母	Latin Letters	大写 Ḹ 点 下 长音	latin capital letter l with dot below and macron	英文 字母 拉丁 变体 大写 Ḹ 点 下 长音	7681	-1
+ḹ	E	英文字母	Latin Letters	小写 ḹ 点 下 长音	latin small letter l with dot below and macron	英文 字母 拉丁 变体 小写 ḹ 点 下 长音	7682	-1
+Ḻ	E	英文字母	Latin Letters	大写 Ḻ 线 下	latin capital letter l with line below	英文 字母 拉丁 变体 大写 Ḻ 线 下	7683	-1
+ḻ	E	英文字母	Latin Letters	小写 ḻ 线 下	latin small letter l with line below	英文 字母 拉丁 变体 小写 ḻ 线 下	7684	-1
+Ḽ	E	英文字母	Latin Letters	大写 Ḽ 重音 长音 抑扬 下	latin capital letter l with circumflex below	英文 字母 拉丁 变体 大写 Ḽ 重音 长音 抑扬 下	7685	-1
+ḽ	E	英文字母	Latin Letters	小写 ḽ 重音 长音 抑扬 下	latin small letter l with circumflex below	英文 字母 拉丁 变体 小写 ḽ 重音 长音 抑扬 下	7686	-1
+Ḿ	E	英文字母	Latin Letters	大写 Ḿ 重音 锐音	latin capital letter m with acute	英文 字母 拉丁 变体 大写 Ḿ 重音 锐音	7687	-1
+ḿ	E	英文字母	Latin Letters	小写 ḿ 重音 锐音	latin small letter m with acute	英文 字母 拉丁 变体 小写 ḿ 重音 锐音	7688	-1
+Ṁ	E	英文字母	Latin Letters	大写 Ṁ 点 上	latin capital letter m with dot above	英文 字母 拉丁 变体 大写 Ṁ 点 上	7689	-1
+ṁ	E	英文字母	Latin Letters	小写 ṁ 点 上	latin small letter m with dot above	英文 字母 拉丁 变体 小写 ṁ 点 上	7690	-1
+Ṃ	E	英文字母	Latin Letters	大写 Ṃ 点 下	latin capital letter m with dot below	英文 字母 拉丁 变体 大写 Ṃ 点 下	7691	-1
+ṃ	E	英文字母	Latin Letters	小写 ṃ 点 下	latin small letter m with dot below	英文 字母 拉丁 变体 小写 ṃ 点 下	7692	-1
+Ṅ	E	英文字母	Latin Letters	大写 Ṅ 点 上	latin capital letter n with dot above	英文 字母 拉丁 变体 大写 Ṅ 点 上	7693	-1
+ṅ	E	英文字母	Latin Letters	小写 ṅ 点 上	latin small letter n with dot above	英文 字母 拉丁 变体 小写 ṅ 点 上	7694	-1
+Ṇ	E	英文字母	Latin Letters	大写 Ṇ 点 下	latin capital letter n with dot below	英文 字母 拉丁 变体 大写 Ṇ 点 下	7695	-1
+ṇ	E	英文字母	Latin Letters	小写 ṇ 点 下	latin small letter n with dot below	英文 字母 拉丁 变体 小写 ṇ 点 下	7696	-1
+Ṉ	E	英文字母	Latin Letters	大写 Ṉ 线 下	latin capital letter n with line below	英文 字母 拉丁 变体 大写 Ṉ 线 下	7697	-1
+ṉ	E	英文字母	Latin Letters	小写 ṉ 线 下	latin small letter n with line below	英文 字母 拉丁 变体 小写 ṉ 线 下	7698	-1
+Ṋ	E	英文字母	Latin Letters	大写 Ṋ 重音 长音 抑扬 下	latin capital letter n with circumflex below	英文 字母 拉丁 变体 大写 Ṋ 重音 长音 抑扬 下	7699	-1
+ṋ	E	英文字母	Latin Letters	小写 ṋ 重音 长音 抑扬 下	latin small letter n with circumflex below	英文 字母 拉丁 变体 小写 ṋ 重音 长音 抑扬 下	7700	-1
+Ṍ	E	英文字母	Latin Letters	大写 Ṍ 波浪 鼻音 重音 锐音	latin capital letter o with tilde and acute	英文 字母 拉丁 变体 大写 Ṍ 波浪 鼻音 重音 锐音	7701	-1
+ṍ	E	英文字母	Latin Letters	小写 ṍ 波浪 鼻音 重音 锐音	latin small letter o with tilde and acute	英文 字母 拉丁 变体 小写 ṍ 波浪 鼻音 重音 锐音	7702	-1
+Ṏ	E	英文字母	Latin Letters	大写 Ṏ 波浪 鼻音 分音 两点	latin capital letter o with tilde and diaeresis	英文 字母 拉丁 变体 大写 Ṏ 波浪 鼻音 分音 两点	7703	-1
+ṏ	E	英文字母	Latin Letters	小写 ṏ 波浪 鼻音 分音 两点	latin small letter o with tilde and diaeresis	英文 字母 拉丁 变体 小写 ṏ 波浪 鼻音 分音 两点	7704	-1
+Ṑ	E	英文字母	Latin Letters	大写 Ṑ 长音 重音 钝音	latin capital letter o with macron and grave	英文 字母 拉丁 变体 大写 Ṑ 长音 重音 钝音	7705	-1
+ṑ	E	英文字母	Latin Letters	小写 ṑ 长音 重音 钝音	latin small letter o with macron and grave	英文 字母 拉丁 变体 小写 ṑ 长音 重音 钝音	7706	-1
+Ṓ	E	英文字母	Latin Letters	大写 Ṓ 长音 重音 锐音	latin capital letter o with macron and acute	英文 字母 拉丁 变体 大写 Ṓ 长音 重音 锐音	7707	-1
+ṓ	E	英文字母	Latin Letters	小写 ṓ 长音 重音 锐音	latin small letter o with macron and acute	英文 字母 拉丁 变体 小写 ṓ 长音 重音 锐音	7708	-1
+Ṕ	E	英文字母	Latin Letters	大写 Ṕ 重音 锐音	latin capital letter p with acute	英文 字母 拉丁 变体 大写 Ṕ 重音 锐音	7709	-1
+ṕ	E	英文字母	Latin Letters	小写 ṕ 重音 锐音	latin small letter p with acute	英文 字母 拉丁 变体 小写 ṕ 重音 锐音	7710	-1
+Ṗ	E	英文字母	Latin Letters	大写 Ṗ 点 上	latin capital letter p with dot above	英文 字母 拉丁 变体 大写 Ṗ 点 上	7711	-1
+ṗ	E	英文字母	Latin Letters	小写 ṗ 点 上	latin small letter p with dot above	英文 字母 拉丁 变体 小写 ṗ 点 上	7712	-1
+Ṙ	E	英文字母	Latin Letters	大写 Ṙ 点 上	latin capital letter r with dot above	英文 字母 拉丁 变体 大写 Ṙ 点 上	7713	-1
+ṙ	E	英文字母	Latin Letters	小写 ṙ 点 上	latin small letter r with dot above	英文 字母 拉丁 变体 小写 ṙ 点 上	7714	-1
+Ṛ	E	英文字母	Latin Letters	大写 Ṛ 点 下	latin capital letter r with dot below	英文 字母 拉丁 变体 大写 Ṛ 点 下	7715	-1
+ṛ	E	英文字母	Latin Letters	小写 ṛ 点 下	latin small letter r with dot below	英文 字母 拉丁 变体 小写 ṛ 点 下	7716	-1
+Ṝ	E	英文字母	Latin Letters	大写 Ṝ 点 下 长音	latin capital letter r with dot below and macron	英文 字母 拉丁 变体 大写 Ṝ 点 下 长音	7717	-1
+ṝ	E	英文字母	Latin Letters	小写 ṝ 点 下 长音	latin small letter r with dot below and macron	英文 字母 拉丁 变体 小写 ṝ 点 下 长音	7718	-1
+Ṟ	E	英文字母	Latin Letters	大写 Ṟ 线 下	latin capital letter r with line below	英文 字母 拉丁 变体 大写 Ṟ 线 下	7719	-1
+ṟ	E	英文字母	Latin Letters	小写 ṟ 线 下	latin small letter r with line below	英文 字母 拉丁 变体 小写 ṟ 线 下	7720	-1
+Ṡ	E	英文字母	Latin Letters	大写 Ṡ 点 上	latin capital letter s with dot above	英文 字母 拉丁 变体 大写 Ṡ 点 上	7721	-1
+ṡ	E	英文字母	Latin Letters	小写 ṡ 点 上	latin small letter s with dot above	英文 字母 拉丁 变体 小写 ṡ 点 上	7722	-1
+Ṣ	E	英文字母	Latin Letters	大写 Ṣ 点 下	latin capital letter s with dot below	英文 字母 拉丁 变体 大写 Ṣ 点 下	7723	-1
+ṣ	E	英文字母	Latin Letters	小写 ṣ 点 下	latin small letter s with dot below	英文 字母 拉丁 变体 小写 ṣ 点 下	7724	-1
+Ṥ	E	英文字母	Latin Letters	大写 Ṥ 重音 锐音 点 上	latin capital letter s with acute and dot above	英文 字母 拉丁 变体 大写 Ṥ 重音 锐音 点 上	7725	-1
+ṥ	E	英文字母	Latin Letters	小写 ṥ 重音 锐音 点 上	latin small letter s with acute and dot above	英文 字母 拉丁 变体 小写 ṥ 重音 锐音 点 上	7726	-1
+Ṧ	E	英文字母	Latin Letters	大写 Ṧ 倒折 点 上	latin capital letter s with caron and dot above	英文 字母 拉丁 变体 大写 Ṧ 倒折 点 上	7727	-1
+ṧ	E	英文字母	Latin Letters	小写 ṧ 倒折 点 上	latin small letter s with caron and dot above	英文 字母 拉丁 变体 小写 ṧ 倒折 点 上	7728	-1
+Ṩ	E	英文字母	Latin Letters	大写 Ṩ 点 下 上	latin capital letter s with dot below and dot above	英文 字母 拉丁 变体 大写 Ṩ 点 下 上	7729	-1
+ṩ	E	英文字母	Latin Letters	小写 ṩ 点 下 上	latin small letter s with dot below and dot above	英文 字母 拉丁 变体 小写 ṩ 点 下 上	7730	-1
+Ṫ	E	英文字母	Latin Letters	大写 Ṫ 点 上	latin capital letter t with dot above	英文 字母 拉丁 变体 大写 Ṫ 点 上	7731	-1
+ṫ	E	英文字母	Latin Letters	小写 ṫ 点 上	latin small letter t with dot above	英文 字母 拉丁 变体 小写 ṫ 点 上	7732	-1
+Ṭ	E	英文字母	Latin Letters	大写 Ṭ 点 下	latin capital letter t with dot below	英文 字母 拉丁 变体 大写 Ṭ 点 下	7733	-1
+ṭ	E	英文字母	Latin Letters	小写 ṭ 点 下	latin small letter t with dot below	英文 字母 拉丁 变体 小写 ṭ 点 下	7734	-1
+Ṯ	E	英文字母	Latin Letters	大写 Ṯ 线 下	latin capital letter t with line below	英文 字母 拉丁 变体 大写 Ṯ 线 下	7735	-1
+ṯ	E	英文字母	Latin Letters	小写 ṯ 线 下	latin small letter t with line below	英文 字母 拉丁 变体 小写 ṯ 线 下	7736	-1
+Ṱ	E	英文字母	Latin Letters	大写 Ṱ 重音 长音 抑扬 下	latin capital letter t with circumflex below	英文 字母 拉丁 变体 大写 Ṱ 重音 长音 抑扬 下	7737	-1
+ṱ	E	英文字母	Latin Letters	小写 ṱ 重音 长音 抑扬 下	latin small letter t with circumflex below	英文 字母 拉丁 变体 小写 ṱ 重音 长音 抑扬 下	7738	-1
+Ṳ	E	英文字母	Latin Letters	大写 Ṳ 分音 两点 下	latin capital letter u with diaeresis below	英文 字母 拉丁 变体 大写 Ṳ 分音 两点 下	7739	-1
+ṳ	E	英文字母	Latin Letters	小写 ṳ 分音 两点 下	latin small letter u with diaeresis below	英文 字母 拉丁 变体 小写 ṳ 分音 两点 下	7740	-1
+Ṵ	E	英文字母	Latin Letters	大写 Ṵ 波浪 鼻音 下	latin capital letter u with tilde below	英文 字母 拉丁 变体 大写 Ṵ 波浪 鼻音 下	7741	-1
+ṵ	E	英文字母	Latin Letters	小写 ṵ 波浪 鼻音 下	latin small letter u with tilde below	英文 字母 拉丁 变体 小写 ṵ 波浪 鼻音 下	7742	-1
+Ṷ	E	英文字母	Latin Letters	大写 Ṷ 重音 长音 抑扬 下	latin capital letter u with circumflex below	英文 字母 拉丁 变体 大写 Ṷ 重音 长音 抑扬 下	7743	-1
+ṷ	E	英文字母	Latin Letters	小写 ṷ 重音 长音 抑扬 下	latin small letter u with circumflex below	英文 字母 拉丁 变体 小写 ṷ 重音 长音 抑扬 下	7744	-1
+Ṹ	E	英文字母	Latin Letters	大写 Ṹ 波浪 鼻音 重音 锐音	latin capital letter u with tilde and acute	英文 字母 拉丁 变体 大写 Ṹ 波浪 鼻音 重音 锐音	7745	-1
+ṹ	E	英文字母	Latin Letters	小写 ṹ 波浪 鼻音 重音 锐音	latin small letter u with tilde and acute	英文 字母 拉丁 变体 小写 ṹ 波浪 鼻音 重音 锐音	7746	-1
+Ṻ	E	英文字母	Latin Letters	大写 Ṻ 长音 分音 两点	latin capital letter u with macron and diaeresis	英文 字母 拉丁 变体 大写 Ṻ 长音 分音 两点	7747	-1
+ṻ	E	英文字母	Latin Letters	小写 ṻ 长音 分音 两点	latin small letter u with macron and diaeresis	英文 字母 拉丁 变体 小写 ṻ 长音 分音 两点	7748	-1
+Ṽ	E	英文字母	Latin Letters	大写 Ṽ 波浪 鼻音	latin capital letter v with tilde	英文 字母 拉丁 变体 大写 Ṽ 波浪 鼻音	7749	-1
+ṽ	E	英文字母	Latin Letters	小写 ṽ 波浪 鼻音	latin small letter v with tilde	英文 字母 拉丁 变体 小写 ṽ 波浪 鼻音	7750	-1
+Ṿ	E	英文字母	Latin Letters	大写 Ṿ 点 下	latin capital letter v with dot below	英文 字母 拉丁 变体 大写 Ṿ 点 下	7751	-1
+ṿ	E	英文字母	Latin Letters	小写 ṿ 点 下	latin small letter v with dot below	英文 字母 拉丁 变体 小写 ṿ 点 下	7752	-1
+Ẁ	E	英文字母	Latin Letters	大写 Ẁ 重音 钝音	latin capital letter w with grave	英文 字母 拉丁 变体 大写 Ẁ 重音 钝音	7753	-1
+ẁ	E	英文字母	Latin Letters	小写 ẁ 重音 钝音	latin small letter w with grave	英文 字母 拉丁 变体 小写 ẁ 重音 钝音	7754	-1
+Ẃ	E	英文字母	Latin Letters	大写 Ẃ 重音 锐音	latin capital letter w with acute	英文 字母 拉丁 变体 大写 Ẃ 重音 锐音	7755	-1
+ẃ	E	英文字母	Latin Letters	小写 ẃ 重音 锐音	latin small letter w with acute	英文 字母 拉丁 变体 小写 ẃ 重音 锐音	7756	-1
+Ẅ	E	英文字母	Latin Letters	大写 Ẅ 分音 两点	latin capital letter w with diaeresis	英文 字母 拉丁 变体 大写 Ẅ 分音 两点	7757	-1
+ẅ	E	英文字母	Latin Letters	小写 ẅ 分音 两点	latin small letter w with diaeresis	英文 字母 拉丁 变体 小写 ẅ 分音 两点	7758	-1
+Ẇ	E	英文字母	Latin Letters	大写 Ẇ 点 上	latin capital letter w with dot above	英文 字母 拉丁 变体 大写 Ẇ 点 上	7759	-1
+ẇ	E	英文字母	Latin Letters	小写 ẇ 点 上	latin small letter w with dot above	英文 字母 拉丁 变体 小写 ẇ 点 上	7760	-1
+Ẉ	E	英文字母	Latin Letters	大写 Ẉ 点 下	latin capital letter w with dot below	英文 字母 拉丁 变体 大写 Ẉ 点 下	7761	-1
+ẉ	E	英文字母	Latin Letters	小写 ẉ 点 下	latin small letter w with dot below	英文 字母 拉丁 变体 小写 ẉ 点 下	7762	-1
+Ẋ	E	英文字母	Latin Letters	大写 Ẋ 点 上	latin capital letter x with dot above	英文 字母 拉丁 变体 大写 Ẋ 点 上	7763	-1
+ẋ	E	英文字母	Latin Letters	小写 ẋ 点 上	latin small letter x with dot above	英文 字母 拉丁 变体 小写 ẋ 点 上	7764	-1
+Ẍ	E	英文字母	Latin Letters	大写 Ẍ 分音 两点	latin capital letter x with diaeresis	英文 字母 拉丁 变体 大写 Ẍ 分音 两点	7765	-1
+ẍ	E	英文字母	Latin Letters	小写 ẍ 分音 两点	latin small letter x with diaeresis	英文 字母 拉丁 变体 小写 ẍ 分音 两点	7766	-1
+Ẏ	E	英文字母	Latin Letters	大写 Ẏ 点 上	latin capital letter y with dot above	英文 字母 拉丁 变体 大写 Ẏ 点 上	7767	-1
+ẏ	E	英文字母	Latin Letters	小写 ẏ 点 上	latin small letter y with dot above	英文 字母 拉丁 变体 小写 ẏ 点 上	7768	-1
+Ẑ	E	英文字母	Latin Letters	大写 Ẑ 重音 长音 抑扬	latin capital letter z with circumflex	英文 字母 拉丁 变体 大写 Ẑ 重音 长音 抑扬	7769	-1
+ẑ	E	英文字母	Latin Letters	小写 ẑ 重音 长音 抑扬	latin small letter z with circumflex	英文 字母 拉丁 变体 小写 ẑ 重音 长音 抑扬	7770	-1
+Ẓ	E	英文字母	Latin Letters	大写 Ẓ 点 下	latin capital letter z with dot below	英文 字母 拉丁 变体 大写 Ẓ 点 下	7771	-1
+ẓ	E	英文字母	Latin Letters	小写 ẓ 点 下	latin small letter z with dot below	英文 字母 拉丁 变体 小写 ẓ 点 下	7772	-1
+Ẕ	E	英文字母	Latin Letters	大写 Ẕ 线 下	latin capital letter z with line below	英文 字母 拉丁 变体 大写 Ẕ 线 下	7773	-1
+ẕ	E	英文字母	Latin Letters	小写 ẕ 线 下	latin small letter z with line below	英文 字母 拉丁 变体 小写 ẕ 线 下	7774	-1
+ẖ	E	英文字母	Latin Letters	小写 ẖ 线 下	latin small letter h with line below	英文 字母 拉丁 变体 小写 ẖ 线 下	7775	-1
+ẗ	E	英文字母	Latin Letters	小写 ẗ 分音 两点	latin small letter t with diaeresis	英文 字母 拉丁 变体 小写 ẗ 分音 两点	7776	-1
+ẘ	E	英文字母	Latin Letters	小写 ẘ 圆环 上	latin small letter w with ring above	英文 字母 拉丁 变体 小写 ẘ 圆环 上	7777	-1
+ẙ	E	英文字母	Latin Letters	小写 ẙ 圆环 上	latin small letter y with ring above	英文 字母 拉丁 变体 小写 ẙ 圆环 上	7778	-1
+ẚ	E	英文字母	Latin Letters	小写 ẚ 右 半 圆环	latin small letter a with right half ring	英文 字母 拉丁 变体 小写 ẚ 右 半 圆环	7779	-1
+ẛ	E	英文字母	Latin Letters	小写 ẛ 长 点 上	latin small letter long s with dot above	英文 字母 拉丁 变体 小写 ẛ 长 点 上	7780	-1
+ẜ	E	英文字母	Latin Letters	小写 ẜ 长 斜 斜线	latin small letter long s with diagonal stroke	英文 字母 拉丁 变体 小写 ẜ 长 斜 斜线	7781	-1
+ẝ	E	英文字母	Latin Letters	小写 ẝ 长 斜线	latin small letter long s with high stroke	英文 字母 拉丁 变体 小写 ẝ 长 斜线	7782	-1
+ẞ	E	英文字母	Latin Letters	大写 ẞ 尖	latin capital letter sharp s	英文 字母 拉丁 变体 大写 ẞ 尖	7783	-1
+ẟ	E	英文字母	Latin Letters	小写 ẟ δ	latin small letter delta	英文 字母 拉丁 变体 小写 ẟ δ	7784	-1
+Ạ	E	英文字母	Latin Letters	大写 Ạ 点 下	latin capital letter a with dot below	英文 字母 拉丁 变体 大写 Ạ 点 下	7785	-1
+ạ	E	英文字母	Latin Letters	小写 ạ 点 下	latin small letter a with dot below	英文 字母 拉丁 变体 小写 ạ 点 下	7786	-1
+Ả	E	英文字母	Latin Letters	大写 Ả 钩 上	latin capital letter a with hook above	英文 字母 拉丁 变体 大写 Ả 钩 上	7787	-1
+ả	E	英文字母	Latin Letters	小写 ả 钩 上	latin small letter a with hook above	英文 字母 拉丁 变体 小写 ả 钩 上	7788	-1
+Ấ	E	英文字母	Latin Letters	大写 Ấ 重音 长音 抑扬 重音 锐音	latin capital letter a with circumflex and acute	英文 字母 拉丁 变体 大写 Ấ 重音 长音 抑扬 重音 锐音	7789	-1
+ấ	E	英文字母	Latin Letters	小写 ấ 重音 长音 抑扬 重音 锐音	latin small letter a with circumflex and acute	英文 字母 拉丁 变体 小写 ấ 重音 长音 抑扬 重音 锐音	7790	-1
+Ầ	E	英文字母	Latin Letters	大写 Ầ 重音 长音 抑扬 重音 钝音	latin capital letter a with circumflex and grave	英文 字母 拉丁 变体 大写 Ầ 重音 长音 抑扬 重音 钝音	7791	-1
+ầ	E	英文字母	Latin Letters	小写 ầ 重音 长音 抑扬 重音 钝音	latin small letter a with circumflex and grave	英文 字母 拉丁 变体 小写 ầ 重音 长音 抑扬 重音 钝音	7792	-1
+Ẩ	E	英文字母	Latin Letters	大写 Ẩ 重音 长音 抑扬 钩 上	latin capital letter a with circumflex and hook above	英文 字母 拉丁 变体 大写 Ẩ 重音 长音 抑扬 钩 上	7793	-1
+ẩ	E	英文字母	Latin Letters	小写 ẩ 重音 长音 抑扬 钩 上	latin small letter a with circumflex and hook above	英文 字母 拉丁 变体 小写 ẩ 重音 长音 抑扬 钩 上	7794	-1
+Ẫ	E	英文字母	Latin Letters	大写 Ẫ 重音 长音 抑扬 波浪 鼻音	latin capital letter a with circumflex and tilde	英文 字母 拉丁 变体 大写 Ẫ 重音 长音 抑扬 波浪 鼻音	7795	-1
+ẫ	E	英文字母	Latin Letters	小写 ẫ 重音 长音 抑扬 波浪 鼻音	latin small letter a with circumflex and tilde	英文 字母 拉丁 变体 小写 ẫ 重音 长音 抑扬 波浪 鼻音	7796	-1
+Ậ	E	英文字母	Latin Letters	大写 Ậ 重音 长音 抑扬 点 下	latin capital letter a with circumflex and dot below	英文 字母 拉丁 变体 大写 Ậ 重音 长音 抑扬 点 下	7797	-1
+ậ	E	英文字母	Latin Letters	小写 ậ 重音 长音 抑扬 点 下	latin small letter a with circumflex and dot below	英文 字母 拉丁 变体 小写 ậ 重音 长音 抑扬 点 下	7798	-1
+Ắ	E	英文字母	Latin Letters	大写 Ắ 短音 重音 锐音	latin capital letter a with breve and acute	英文 字母 拉丁 变体 大写 Ắ 短音 重音 锐音	7799	-1
+ắ	E	英文字母	Latin Letters	小写 ắ 短音 重音 锐音	latin small letter a with breve and acute	英文 字母 拉丁 变体 小写 ắ 短音 重音 锐音	7800	-1
+Ằ	E	英文字母	Latin Letters	大写 Ằ 短音 重音 钝音	latin capital letter a with breve and grave	英文 字母 拉丁 变体 大写 Ằ 短音 重音 钝音	7801	-1
+ằ	E	英文字母	Latin Letters	小写 ằ 短音 重音 钝音	latin small letter a with breve and grave	英文 字母 拉丁 变体 小写 ằ 短音 重音 钝音	7802	-1
+Ẳ	E	英文字母	Latin Letters	大写 Ẳ 短音 钩 上	latin capital letter a with breve and hook above	英文 字母 拉丁 变体 大写 Ẳ 短音 钩 上	7803	-1
+ẳ	E	英文字母	Latin Letters	小写 ẳ 短音 钩 上	latin small letter a with breve and hook above	英文 字母 拉丁 变体 小写 ẳ 短音 钩 上	7804	-1
+Ẵ	E	英文字母	Latin Letters	大写 Ẵ 短音 波浪 鼻音	latin capital letter a with breve and tilde	英文 字母 拉丁 变体 大写 Ẵ 短音 波浪 鼻音	7805	-1
+ẵ	E	英文字母	Latin Letters	小写 ẵ 短音 波浪 鼻音	latin small letter a with breve and tilde	英文 字母 拉丁 变体 小写 ẵ 短音 波浪 鼻音	7806	-1
+Ặ	E	英文字母	Latin Letters	大写 Ặ 短音 点 下	latin capital letter a with breve and dot below	英文 字母 拉丁 变体 大写 Ặ 短音 点 下	7807	-1
+ặ	E	英文字母	Latin Letters	小写 ặ 短音 点 下	latin small letter a with breve and dot below	英文 字母 拉丁 变体 小写 ặ 短音 点 下	7808	-1
+Ẹ	E	英文字母	Latin Letters	大写 Ẹ 点 下	latin capital letter e with dot below	英文 字母 拉丁 变体 大写 Ẹ 点 下	7809	-1
+ẹ	E	英文字母	Latin Letters	小写 ẹ 点 下	latin small letter e with dot below	英文 字母 拉丁 变体 小写 ẹ 点 下	7810	-1
+Ẻ	E	英文字母	Latin Letters	大写 Ẻ 钩 上	latin capital letter e with hook above	英文 字母 拉丁 变体 大写 Ẻ 钩 上	7811	-1
+ẻ	E	英文字母	Latin Letters	小写 ẻ 钩 上	latin small letter e with hook above	英文 字母 拉丁 变体 小写 ẻ 钩 上	7812	-1
+Ẽ	E	英文字母	Latin Letters	大写 Ẽ 波浪 鼻音	latin capital letter e with tilde	英文 字母 拉丁 变体 大写 Ẽ 波浪 鼻音	7813	-1
+ẽ	E	英文字母	Latin Letters	小写 ẽ 波浪 鼻音	latin small letter e with tilde	英文 字母 拉丁 变体 小写 ẽ 波浪 鼻音	7814	-1
+Ế	E	英文字母	Latin Letters	大写 Ế 重音 长音 抑扬 重音 锐音	latin capital letter e with circumflex and acute	英文 字母 拉丁 变体 大写 Ế 重音 长音 抑扬 重音 锐音	7815	-1
+ế	E	英文字母	Latin Letters	小写 ế 重音 长音 抑扬 重音 锐音	latin small letter e with circumflex and acute	英文 字母 拉丁 变体 小写 ế 重音 长音 抑扬 重音 锐音	7816	-1
+Ề	E	英文字母	Latin Letters	大写 Ề 重音 长音 抑扬 重音 钝音	latin capital letter e with circumflex and grave	英文 字母 拉丁 变体 大写 Ề 重音 长音 抑扬 重音 钝音	7817	-1
+ề	E	英文字母	Latin Letters	小写 ề 重音 长音 抑扬 重音 钝音	latin small letter e with circumflex and grave	英文 字母 拉丁 变体 小写 ề 重音 长音 抑扬 重音 钝音	7818	-1
+Ể	E	英文字母	Latin Letters	大写 Ể 重音 长音 抑扬 钩 上	latin capital letter e with circumflex and hook above	英文 字母 拉丁 变体 大写 Ể 重音 长音 抑扬 钩 上	7819	-1
+ể	E	英文字母	Latin Letters	小写 ể 重音 长音 抑扬 钩 上	latin small letter e with circumflex and hook above	英文 字母 拉丁 变体 小写 ể 重音 长音 抑扬 钩 上	7820	-1
+Ễ	E	英文字母	Latin Letters	大写 Ễ 重音 长音 抑扬 波浪 鼻音	latin capital letter e with circumflex and tilde	英文 字母 拉丁 变体 大写 Ễ 重音 长音 抑扬 波浪 鼻音	7821	-1
+ễ	E	英文字母	Latin Letters	小写 ễ 重音 长音 抑扬 波浪 鼻音	latin small letter e with circumflex and tilde	英文 字母 拉丁 变体 小写 ễ 重音 长音 抑扬 波浪 鼻音	7822	-1
+Ệ	E	英文字母	Latin Letters	大写 Ệ 重音 长音 抑扬 点 下	latin capital letter e with circumflex and dot below	英文 字母 拉丁 变体 大写 Ệ 重音 长音 抑扬 点 下	7823	-1
+ệ	E	英文字母	Latin Letters	小写 ệ 重音 长音 抑扬 点 下	latin small letter e with circumflex and dot below	英文 字母 拉丁 变体 小写 ệ 重音 长音 抑扬 点 下	7824	-1
+Ỉ	E	英文字母	Latin Letters	大写 Ỉ 钩 上	latin capital letter i with hook above	英文 字母 拉丁 变体 大写 Ỉ 钩 上	7825	-1
+ỉ	E	英文字母	Latin Letters	小写 ỉ 钩 上	latin small letter i with hook above	英文 字母 拉丁 变体 小写 ỉ 钩 上	7826	-1
+Ị	E	英文字母	Latin Letters	大写 Ị 点 下	latin capital letter i with dot below	英文 字母 拉丁 变体 大写 Ị 点 下	7827	-1
+ị	E	英文字母	Latin Letters	小写 ị 点 下	latin small letter i with dot below	英文 字母 拉丁 变体 小写 ị 点 下	7828	-1
+Ọ	E	英文字母	Latin Letters	大写 Ọ 点 下	latin capital letter o with dot below	英文 字母 拉丁 变体 大写 Ọ 点 下	7829	-1
+ọ	E	英文字母	Latin Letters	小写 ọ 点 下	latin small letter o with dot below	英文 字母 拉丁 变体 小写 ọ 点 下	7830	-1
+Ỏ	E	英文字母	Latin Letters	大写 Ỏ 钩 上	latin capital letter o with hook above	英文 字母 拉丁 变体 大写 Ỏ 钩 上	7831	-1
+ỏ	E	英文字母	Latin Letters	小写 ỏ 钩 上	latin small letter o with hook above	英文 字母 拉丁 变体 小写 ỏ 钩 上	7832	-1
+Ố	E	英文字母	Latin Letters	大写 Ố 重音 长音 抑扬 重音 锐音	latin capital letter o with circumflex and acute	英文 字母 拉丁 变体 大写 Ố 重音 长音 抑扬 重音 锐音	7833	-1
+ố	E	英文字母	Latin Letters	小写 ố 重音 长音 抑扬 重音 锐音	latin small letter o with circumflex and acute	英文 字母 拉丁 变体 小写 ố 重音 长音 抑扬 重音 锐音	7834	-1
+Ồ	E	英文字母	Latin Letters	大写 Ồ 重音 长音 抑扬 重音 钝音	latin capital letter o with circumflex and grave	英文 字母 拉丁 变体 大写 Ồ 重音 长音 抑扬 重音 钝音	7835	-1
+ồ	E	英文字母	Latin Letters	小写 ồ 重音 长音 抑扬 重音 钝音	latin small letter o with circumflex and grave	英文 字母 拉丁 变体 小写 ồ 重音 长音 抑扬 重音 钝音	7836	-1
+Ổ	E	英文字母	Latin Letters	大写 Ổ 重音 长音 抑扬 钩 上	latin capital letter o with circumflex and hook above	英文 字母 拉丁 变体 大写 Ổ 重音 长音 抑扬 钩 上	7837	-1
+ổ	E	英文字母	Latin Letters	小写 ổ 重音 长音 抑扬 钩 上	latin small letter o with circumflex and hook above	英文 字母 拉丁 变体 小写 ổ 重音 长音 抑扬 钩 上	7838	-1
+Ỗ	E	英文字母	Latin Letters	大写 Ỗ 重音 长音 抑扬 波浪 鼻音	latin capital letter o with circumflex and tilde	英文 字母 拉丁 变体 大写 Ỗ 重音 长音 抑扬 波浪 鼻音	7839	-1
+ỗ	E	英文字母	Latin Letters	小写 ỗ 重音 长音 抑扬 波浪 鼻音	latin small letter o with circumflex and tilde	英文 字母 拉丁 变体 小写 ỗ 重音 长音 抑扬 波浪 鼻音	7840	-1
+Ộ	E	英文字母	Latin Letters	大写 Ộ 重音 长音 抑扬 点 下	latin capital letter o with circumflex and dot below	英文 字母 拉丁 变体 大写 Ộ 重音 长音 抑扬 点 下	7841	-1
+ộ	E	英文字母	Latin Letters	小写 ộ 重音 长音 抑扬 点 下	latin small letter o with circumflex and dot below	英文 字母 拉丁 变体 小写 ộ 重音 长音 抑扬 点 下	7842	-1
+Ớ	E	英文字母	Latin Letters	大写 Ớ 角 重音 锐音	latin capital letter o with horn and acute	英文 字母 拉丁 变体 大写 Ớ 角 重音 锐音	7843	-1
+ớ	E	英文字母	Latin Letters	小写 ớ 角 重音 锐音	latin small letter o with horn and acute	英文 字母 拉丁 变体 小写 ớ 角 重音 锐音	7844	-1
+Ờ	E	英文字母	Latin Letters	大写 Ờ 角 重音 钝音	latin capital letter o with horn and grave	英文 字母 拉丁 变体 大写 Ờ 角 重音 钝音	7845	-1
+ờ	E	英文字母	Latin Letters	小写 ờ 角 重音 钝音	latin small letter o with horn and grave	英文 字母 拉丁 变体 小写 ờ 角 重音 钝音	7846	-1
+Ở	E	英文字母	Latin Letters	大写 Ở 角 钩 上	latin capital letter o with horn and hook above	英文 字母 拉丁 变体 大写 Ở 角 钩 上	7847	-1
+ở	E	英文字母	Latin Letters	小写 ở 角 钩 上	latin small letter o with horn and hook above	英文 字母 拉丁 变体 小写 ở 角 钩 上	7848	-1
+Ỡ	E	英文字母	Latin Letters	大写 Ỡ 角 波浪 鼻音	latin capital letter o with horn and tilde	英文 字母 拉丁 变体 大写 Ỡ 角 波浪 鼻音	7849	-1
+ỡ	E	英文字母	Latin Letters	小写 ỡ 角 波浪 鼻音	latin small letter o with horn and tilde	英文 字母 拉丁 变体 小写 ỡ 角 波浪 鼻音	7850	-1
+Ợ	E	英文字母	Latin Letters	大写 Ợ 角 点 下	latin capital letter o with horn and dot below	英文 字母 拉丁 变体 大写 Ợ 角 点 下	7851	-1
+ợ	E	英文字母	Latin Letters	小写 ợ 角 点 下	latin small letter o with horn and dot below	英文 字母 拉丁 变体 小写 ợ 角 点 下	7852	-1
+Ụ	E	英文字母	Latin Letters	大写 Ụ 点 下	latin capital letter u with dot below	英文 字母 拉丁 变体 大写 Ụ 点 下	7853	-1
+ụ	E	英文字母	Latin Letters	小写 ụ 点 下	latin small letter u with dot below	英文 字母 拉丁 变体 小写 ụ 点 下	7854	-1
+Ủ	E	英文字母	Latin Letters	大写 Ủ 钩 上	latin capital letter u with hook above	英文 字母 拉丁 变体 大写 Ủ 钩 上	7855	-1
+ủ	E	英文字母	Latin Letters	小写 ủ 钩 上	latin small letter u with hook above	英文 字母 拉丁 变体 小写 ủ 钩 上	7856	-1
+Ứ	E	英文字母	Latin Letters	大写 Ứ 角 重音 锐音	latin capital letter u with horn and acute	英文 字母 拉丁 变体 大写 Ứ 角 重音 锐音	7857	-1
+ứ	E	英文字母	Latin Letters	小写 ứ 角 重音 锐音	latin small letter u with horn and acute	英文 字母 拉丁 变体 小写 ứ 角 重音 锐音	7858	-1
+Ừ	E	英文字母	Latin Letters	大写 Ừ 角 重音 钝音	latin capital letter u with horn and grave	英文 字母 拉丁 变体 大写 Ừ 角 重音 钝音	7859	-1
+ừ	E	英文字母	Latin Letters	小写 ừ 角 重音 钝音	latin small letter u with horn and grave	英文 字母 拉丁 变体 小写 ừ 角 重音 钝音	7860	-1
+Ử	E	英文字母	Latin Letters	大写 Ử 角 钩 上	latin capital letter u with horn and hook above	英文 字母 拉丁 变体 大写 Ử 角 钩 上	7861	-1
+ử	E	英文字母	Latin Letters	小写 ử 角 钩 上	latin small letter u with horn and hook above	英文 字母 拉丁 变体 小写 ử 角 钩 上	7862	-1
+Ữ	E	英文字母	Latin Letters	大写 Ữ 角 波浪 鼻音	latin capital letter u with horn and tilde	英文 字母 拉丁 变体 大写 Ữ 角 波浪 鼻音	7863	-1
+ữ	E	英文字母	Latin Letters	小写 ữ 角 波浪 鼻音	latin small letter u with horn and tilde	英文 字母 拉丁 变体 小写 ữ 角 波浪 鼻音	7864	-1
+Ự	E	英文字母	Latin Letters	大写 Ự 角 点 下	latin capital letter u with horn and dot below	英文 字母 拉丁 变体 大写 Ự 角 点 下	7865	-1
+ự	E	英文字母	Latin Letters	小写 ự 角 点 下	latin small letter u with horn and dot below	英文 字母 拉丁 变体 小写 ự 角 点 下	7866	-1
+Ỳ	E	英文字母	Latin Letters	大写 Ỳ 重音 钝音	latin capital letter y with grave	英文 字母 拉丁 变体 大写 Ỳ 重音 钝音	7867	-1
+ỳ	E	英文字母	Latin Letters	小写 ỳ 重音 钝音	latin small letter y with grave	英文 字母 拉丁 变体 小写 ỳ 重音 钝音	7868	-1
+Ỵ	E	英文字母	Latin Letters	大写 Ỵ 点 下	latin capital letter y with dot below	英文 字母 拉丁 变体 大写 Ỵ 点 下	7869	-1
+ỵ	E	英文字母	Latin Letters	小写 ỵ 点 下	latin small letter y with dot below	英文 字母 拉丁 变体 小写 ỵ 点 下	7870	-1
+Ỷ	E	英文字母	Latin Letters	大写 Ỷ 钩 上	latin capital letter y with hook above	英文 字母 拉丁 变体 大写 Ỷ 钩 上	7871	-1
+ỷ	E	英文字母	Latin Letters	小写 ỷ 钩 上	latin small letter y with hook above	英文 字母 拉丁 变体 小写 ỷ 钩 上	7872	-1
+Ỹ	E	英文字母	Latin Letters	大写 Ỹ 波浪 鼻音	latin capital letter y with tilde	英文 字母 拉丁 变体 大写 Ỹ 波浪 鼻音	7873	-1
+ỹ	E	英文字母	Latin Letters	小写 ỹ 波浪 鼻音	latin small letter y with tilde	英文 字母 拉丁 变体 小写 ỹ 波浪 鼻音	7874	-1
+Ỻ	E	英文字母	Latin Letters	大写 Ỻ	latin capital letter middle-welsh ll	英文 字母 拉丁 变体 大写 Ỻ	7875	-1
+ỻ	E	英文字母	Latin Letters	小写 ỻ	latin small letter middle-welsh ll	英文 字母 拉丁 变体 小写 ỻ	7876	-1
+Ỽ	E	英文字母	Latin Letters	大写 Ỽ	latin capital letter middle-welsh v	英文 字母 拉丁 变体 大写 Ỽ	7877	-1
+ỽ	E	英文字母	Latin Letters	小写 ỽ	latin small letter middle-welsh v	英文 字母 拉丁 变体 小写 ỽ	7878	-1
+Ỿ	E	英文字母	Latin Letters	大写 Ỿ 环	latin capital letter y with loop	英文 字母 拉丁 变体 大写 Ỿ 环	7879	-1
+ỿ	E	英文字母	Latin Letters	小写 ỿ 环	latin small letter y with loop	英文 字母 拉丁 变体 小写 ỿ 环	7880	-1
+Ⱡ	E	英文字母	Latin Letters	大写 Ⱡ 双 横线	latin capital letter l with double bar	英文 字母 拉丁 变体 大写 Ⱡ 双 横线	7881	-1
+ⱡ	E	英文字母	Latin Letters	小写 ⱡ 双 横线	latin small letter l with double bar	英文 字母 拉丁 变体 小写 ⱡ 双 横线	7882	-1
+Ɫ	E	英文字母	Latin Letters	大写 Ɫ 中 波浪 鼻音	latin capital letter l with middle tilde	英文 字母 拉丁 变体 大写 Ɫ 中 波浪 鼻音	7883	-1
+Ᵽ	E	英文字母	Latin Letters	大写 Ᵽ 斜线	latin capital letter p with stroke	英文 字母 拉丁 变体 大写 Ᵽ 斜线	7884	-1
+Ɽ	E	英文字母	Latin Letters	大写 Ɽ 尾	latin capital letter r with tail	英文 字母 拉丁 变体 大写 Ɽ 尾	7885	-1
+ⱥ	E	英文字母	Latin Letters	小写 ⱥ 斜线	latin small letter a with stroke	英文 字母 拉丁 变体 小写 ⱥ 斜线	7886	-1
+ⱦ	E	英文字母	Latin Letters	小写 ⱦ 斜 斜线	latin small letter t with diagonal stroke	英文 字母 拉丁 变体 小写 ⱦ 斜 斜线	7887	-1
+Ⱨ	E	英文字母	Latin Letters	大写 Ⱨ 下伸	latin capital letter h with descender	英文 字母 拉丁 变体 大写 Ⱨ 下伸	7888	-1
+ⱨ	E	英文字母	Latin Letters	小写 ⱨ 下伸	latin small letter h with descender	英文 字母 拉丁 变体 小写 ⱨ 下伸	7889	-1
+Ⱪ	E	英文字母	Latin Letters	大写 Ⱪ 下伸	latin capital letter k with descender	英文 字母 拉丁 变体 大写 Ⱪ 下伸	7890	-1
+ⱪ	E	英文字母	Latin Letters	小写 ⱪ 下伸	latin small letter k with descender	英文 字母 拉丁 变体 小写 ⱪ 下伸	7891	-1
+Ⱬ	E	英文字母	Latin Letters	大写 Ⱬ 下伸	latin capital letter z with descender	英文 字母 拉丁 变体 大写 Ⱬ 下伸	7892	-1
+ⱬ	E	英文字母	Latin Letters	小写 ⱬ 下伸	latin small letter z with descender	英文 字母 拉丁 变体 小写 ⱬ 下伸	7893	-1
+Ɑ	E	英文字母	Latin Letters	大写 Ɑ α	latin capital letter alpha	英文 字母 拉丁 变体 大写 Ɑ α	7894	-1
+Ɱ	E	英文字母	Latin Letters	大写 Ɱ 钩	latin capital letter m with hook	英文 字母 拉丁 变体 大写 Ɱ 钩	7895	-1
+Ɐ	E	英文字母	Latin Letters	大写 Ɐ 翻转	latin capital letter turned a	英文 字母 拉丁 变体 大写 Ɐ 翻转	7896	-1
+Ɒ	E	英文字母	Latin Letters	大写 Ɒ 翻转 α	latin capital letter turned alpha	英文 字母 拉丁 变体 大写 Ɒ 翻转 α	7897	-1
+ⱱ	E	英文字母	Latin Letters	小写 ⱱ 右 钩	latin small letter v with right hook	英文 字母 拉丁 变体 小写 ⱱ 右 钩	7898	-1
+Ⱳ	E	英文字母	Latin Letters	大写 Ⱳ 钩	latin capital letter w with hook	英文 字母 拉丁 变体 大写 Ⱳ 钩	7899	-1
+ⱳ	E	英文字母	Latin Letters	小写 ⱳ 钩	latin small letter w with hook	英文 字母 拉丁 变体 小写 ⱳ 钩	7900	-1
+ⱴ	E	英文字母	Latin Letters	小写 ⱴ 卷	latin small letter v with curl	英文 字母 拉丁 变体 小写 ⱴ 卷	7901	-1
+Ⱶ	E	英文字母	Latin Letters	大写 Ⱶ 半	latin capital letter half h	英文 字母 拉丁 变体 大写 Ⱶ 半	7902	-1
+ⱶ	E	英文字母	Latin Letters	小写 ⱶ 半	latin small letter half h	英文 字母 拉丁 变体 小写 ⱶ 半	7903	-1
+ⱷ	E	英文字母	Latin Letters	小写 ⱷ	latin small letter tailless phi	英文 字母 拉丁 变体 小写 ⱷ	7904	-1
+ⱸ	E	英文字母	Latin Letters	小写 ⱸ	latin small letter e with notch	英文 字母 拉丁 变体 小写 ⱸ	7905	-1
+ⱹ	E	英文字母	Latin Letters	小写 ⱹ 翻转 尾	latin small letter turned r with tail	英文 字母 拉丁 变体 小写 ⱹ 翻转 尾	7906	-1
+ⱺ	E	英文字母	Latin Letters	小写 ⱺ 圆环	latin small letter o with low ring inside	英文 字母 拉丁 变体 小写 ⱺ 圆环	7907	-1
+ⱻ	E	英文字母	Latin Letters	小写 ⱻ 翻转	latin letter small capital turned e	英文 字母 拉丁 变体 小写 ⱻ 翻转	7908	-1
+ⱼ	E	英文字母	Latin Letters	字母 ⱼ	latin subscript small letter j	英文 字母 拉丁 变体 字母 ⱼ	7909	-1
+ⱽ	E	英文字母	Latin Letters	字母 ⱽ	modifier letter capital v	英文 字母 拉丁 变体 字母 ⱽ	7910	-1
+Ȿ	E	英文字母	Latin Letters	大写 Ȿ 花饰 尾	latin capital letter s with swash tail	英文 字母 拉丁 变体 大写 Ȿ 花饰 尾	7911	-1
+Ɀ	E	英文字母	Latin Letters	大写 Ɀ 花饰 尾	latin capital letter z with swash tail	英文 字母 拉丁 变体 大写 Ɀ 花饰 尾	7912	-1
 🌃	A	星形装饰	Stars & Sparkles	夜晚	night with stars	night | star | stars | 夜晚 | 星空 | 晚上	908	908	908
 🌑	w	天空和天气	Sky & Weather	朔月	new moon	dark | moon | new | space | 新月 | 月亮 | 朔月	1028	1028	1028
 🌒	w	天空和天气	Sky & Weather	蛾眉月	waxing crescent moon	crescent | dreams | moon | space | waxing | 三日月 | 娥眉月 | 弯月 | 月亮 | 盈月 | 眉月 | 蛾眉月	1029	1029	1029

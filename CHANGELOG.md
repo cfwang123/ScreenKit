@@ -65,6 +65,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Symbol panel: add categories for units, currency, fractions, circled numbers, math, arrows, shapes, box drawing, technical symbols, and playing cards/mahjong
 - Symbol panel: merge chess into the cards category as Games; add categories for super/subscripts, enclosed text, hexagrams, zodiac, weather, and stars
 - Symbol panel: add a Phonetics category with IPA symbols (vowels, consonants, modifiers) plus English phonetics in British DJ (48) and American KK (41) sets
+- Symbol panel: add English letters category under Text with Latin variants (basic a-z/A-Z excluded)
 
 #### Changed
 
@@ -85,6 +86,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 符号输入面板：新增单位、货币、分数、带圈数字、数学、箭头、形状、制表符、技术符号、扑克麻将分类
 - 符号输入面板：棋类并入扑克麻将成为棋牌分类，新增上下标、带圈文字、卦象、星座、天气、星形装饰分类
 - 符号输入面板：新增音标符号分类，收录 IPA 国际音标与修饰字母，以及英式 DJ（48 个）和美式 KK（41 个）英语音标
+- 符号面板：文字新增英文字母分类，收录拉丁字母各种变体（不含基本 a-z、A-Z）
 
 #### 变更
 
