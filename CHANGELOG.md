@@ -74,6 +74,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 #### Fixed
 
 - Symbol panel: fix clicking a symbol not inserting in WezTerm; symbols are now delivered as window messages
+- Symbol panel: move dingbat circled digits (black circled 1-10 and sans-serif variants) into the circled numbers category
 
 ### 中文
 
@@ -92,6 +93,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 #### 修复
 
 - 符号输入面板：修复在 WezTerm 下点击符号无法输入，符号改为窗口消息送入
+- 符号面板：装饰符号区的带圈数字（黑底带圈 1-10 及无衬线变体）归入带圈数字分类
 
 ## v1.0.45 (2026-12-17)
 

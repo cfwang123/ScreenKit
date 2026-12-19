@@ -134,6 +134,10 @@ for i in range(10):
     OVERRIDE[0x24EB + i] = "黑底带圈数字%d" % (i + 11)
     OVERRIDE[0x24F5 + i] = "双圈数字%d" % (i + 1)
 OVERRIDE[0x24FF] = "黑底带圈数字0"
+for i in range(10):
+    OVERRIDE[0x2776 + i] = "黑底带圈数字%d" % (i + 1)
+    OVERRIDE[0x2780 + i] = "带圈无衬线数字%d" % (i + 1)
+    OVERRIDE[0x278A + i] = "黑底带圈无衬线数字%d" % (i + 1)
 OVERRIDE.update({
     0x00BC: "四分之一", 0x00BD: "二分之一", 0x00BE: "四分之三",
     0x2150: "七分之一", 0x2151: "九分之一", 0x2152: "十分之一",
@@ -228,6 +232,8 @@ def reclass(cp, ch, cat):
             return "q", None, None
         if 0x2070 <= cp <= 0x209F or cp in (0x00B2, 0x00B3, 0x00B9):
             return "i", "上下标", "Super/Subscripts"
+        if 0x2776 <= cp <= 0x2793:
+            return "o", None, None
         if 0x2460 <= cp <= 0x24FF or 0x1F100 <= cp <= 0x1F1E5:
             if unicodedata.category(ch) == "No":
                 return "o", None, None
