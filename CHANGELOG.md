@@ -68,6 +68,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Symbol panel: add English letters category under Text with Latin variants (basic a-z/A-Z excluded)
 - Symbol panel: add Math Alphanumerics, Braille, Domino Tiles and Egyptian Hieroglyphs categories
 - Symbol panel: add English, common Chinese and common Japanese punctuation subcategories under Punctuation & Symbols
+- Symbol panel: add CJK Compatibility subcategory under Text and move those characters into it
 
 #### Changed
 
@@ -95,6 +96,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 符号面板：文字新增英文字母分类，收录拉丁字母各种变体（不含基本 a-z、A-Z）
 - 符号面板：新增数学字母、盲文、多米诺牌、埃及圣书体分类
 - 符号面板：标点与符号下新增英文标点、中文常用标点、日文常用标点三个子分类
+- 符号面板：文字下新增「中日韩兼容字符」子分类，相关字符从符号移入
 
 #### 变更
 

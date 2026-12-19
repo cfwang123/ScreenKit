@@ -234,7 +234,7 @@ public partial class SymbolWindow : Window {
 	}
 
 	int calcCols() {
-		var w = lgrid.ActualWidth > 0 ? lgrid.ActualWidth : Math.Max(200, Width - 232);
+		var w = lgrid.ActualWidth > 0 ? lgrid.ActualWidth : Math.Max(200, Width - 254);
 		return Math.Max(6, (int)((w - 8) / 30));
 	}
 

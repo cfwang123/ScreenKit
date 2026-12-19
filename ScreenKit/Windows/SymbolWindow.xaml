@@ -1,7 +1,7 @@
 <Window x:Class="ScreenKit.SymbolWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="符号输入" Width="620" Height="490" MinWidth="540" MinHeight="430"
+        Title="符号输入" Width="640" Height="490" MinWidth="560" MinHeight="430"
         WindowStyle="ToolWindow" ShowInTaskbar="False" Topmost="True" ShowActivated="False"
         ResizeMode="CanResizeWithGrip" Background="{StaticResource BgApp}"
         FontFamily="Segoe UI, Microsoft YaHei UI"
@@ -44,7 +44,7 @@
 	<Grid Margin="6,5,6,5">
 		<Grid.ColumnDefinitions>
 			<ColumnDefinition Width="90"/>
-			<ColumnDefinition Width="116"/>
+			<ColumnDefinition Width="136"/>
 			<ColumnDefinition Width="*"/>
 		</Grid.ColumnDefinitions>
 		<Grid.RowDefinitions>

@@ -1046,6 +1046,11 @@ def main():
 
     addpuncts(entries, seen)
 
+    # 中日韩兼容字符：从符号移到文字下的 K 类
+    for e in entries:
+        if e[1] == "y" and e[2] == "中日韩兼容字符":
+            e[1] = "K"
+
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         imgi = 0
         for e in entries:
