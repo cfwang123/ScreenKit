@@ -20,6 +20,9 @@ public partial class SymbolWindow : Window {
 	const int GRP_FAV = -2;
 	const int GRP_ALL = -1;
 	static readonly IntPtr HwndTopmost = new(-1);
+	static int lastGroup = 0;
+	static int lastChild = 0;
+	static double lastScroll = 0;
 
 	IntPtr self;
 	IntPtr target;
@@ -42,7 +45,10 @@ public partial class SymbolWindow : Window {
 		lst.EntryClicked += it => insert(it);
 		lst.FavChanged += () => paint(true);
 		SourceInitialized += (_, _) => initwin();
-		Closed += (_, _) => source?.RemoveHook(wndproc);
+		Closed += (_, _) => {
+			savestate();
+			source?.RemoveHook(wndproc);
+		};
 		esearch.LostKeyboardFocus += (_, _) => restorenonactivate();
 		Deactivated += (_, _) => restorenonactivate();
 		SizeChanged += (_, _) => {
@@ -70,8 +76,10 @@ public partial class SymbolWindow : Window {
 		_ = new WindowInteropHelper(this).EnsureHandle();
 		target = GetForegroundWindow();
 		if (target == self) target = IntPtr.Zero;
-		curGroup = 0;
-		curChild = 0;
+		curGroup = lastGroup == GRP_FAV || lastGroup == GRP_ALL || (lastGroup >= 0 && lastGroup < SymbolCatalog.Groups.Count) ? lastGroup : 0;
+		curChild = curGroup >= 0
+			? Math.Max(0, Math.Min(lastChild, SymbolCatalog.Groups[curGroup].Children.Length - 1))
+			: -1;
 		esearch.Text = "";
 		applylang();
 		catscroll1.ScrollToTop();
@@ -81,14 +89,31 @@ public partial class SymbolWindow : Window {
 		position();
 		Show();
 		SetWindowPos(self, HwndTopmost, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+		if (lastScroll > 0) restorescroll(lastScroll);
 	}
 
 	public void HidePanel() {
 		if (!IsVisible) return;
+		savestate();
 		var wasactive = IsActive;
 		restorenonactivate();
 		Hide();
 		if (wasactive && target != IntPtr.Zero) forceforeground(target);
+	}
+
+	void savestate() {
+		lastGroup = curGroup;
+		lastChild = curChild;
+		lastScroll = lst?.ScrollOffset ?? 0;
+	}
+
+	void restorescroll(double y) {
+		UpdateLayout();
+		lst.ScrollToOffset(y);
+		var first = lst.FirstVisibleEntry();
+		if (first == null) return;
+		var idx = view.IndexOf(first);
+		if (idx >= 0) select(idx);
 	}
 
 	public void SelectGroup(string id, int child = 0) {

@@ -31,6 +31,7 @@ sealed class SymbolGrid : UserControl {
 	double[] rowY = Array.Empty<double>();
 	double[] rowH = Array.Empty<double>();
 	double totalH;
+	double restoreY = -1;
 	int cols = 1;
 	bool showfav = true;
 	int hovrow = -1, hovcol = -1;
@@ -85,11 +86,13 @@ sealed class SymbolGrid : UserControl {
 		};
 		scroll.ScrollChanged += (_, e) => {
 			pin();
+			applyscroll();
 			if (e.VerticalChange != 0 || e.ExtentHeightChange != 0 || e.ViewportHeightChange != 0 || e.ViewportWidthChange != 0)
 				surface.InvalidateVisual();
 		};
 		scroll.SizeChanged += (_, _) => {
 			pin();
+			applyscroll();
 			surface.InvalidateVisual();
 		};
 		Content = scroll;
@@ -130,13 +133,43 @@ sealed class SymbolGrid : UserControl {
 
 	public void Refresh() => surface.InvalidateVisual();
 
+	public double ScrollOffset => scroll.VerticalOffset;
+
+	public void ScrollToOffset(double y) {
+		restoreY = double.IsNaN(y) || y < 0 ? 0 : y;
+		applyscroll();
+	}
+
+	public SymEntry FirstVisibleEntry() {
+		if (rows.Count == 0) return null;
+		var r = firstrow(scroll.VerticalOffset);
+		for (; r < rows.Count; r++) {
+			var cells = rows[r].Cells;
+			if (cells != null && cells.Count > 0) return cells[0];
+		}
+		return null;
+	}
+
+	void applyscroll() {
+		if (restoreY < 0) return;
+		var vh = scroll.ViewportHeight;
+		var eh = scroll.ExtentHeight;
+		if (double.IsNaN(vh) || vh <= 0 || double.IsNaN(eh) || eh <= 0) return;
+		var y = Math.Min(restoreY, Math.Max(0, eh - vh));
+		restoreY = -1;
+		scroll.ScrollToVerticalOffset(y);
+		surface.InvalidateVisual();
+	}
+
 	public void ScrollToTop() {
+		restoreY = -1;
 		if (scroll.VerticalOffset > 0) scroll.ScrollToVerticalOffset(0);
 		surface.InvalidateVisual();
 	}
 
 	public void ScrollToEntry(SymEntry it) {
 		if (it == null || rows.Count == 0) return;
+		restoreY = -1;
 		var r = -1;
 		for (var i = 0; i < rows.Count; i++) {
 			var c = rows[i].Cells;
