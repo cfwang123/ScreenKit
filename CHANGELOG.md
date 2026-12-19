@@ -66,12 +66,14 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Symbol panel: merge chess into the cards category as Games; add categories for super/subscripts, enclosed text, hexagrams, zodiac, weather, and stars
 - Symbol panel: add a Phonetics category with IPA symbols (vowels, consonants, modifiers) plus English phonetics in British DJ (48) and American KK (41) sets
 - Symbol panel: add English letters category under Text with Latin variants (basic a-z/A-Z excluded)
+- Symbol panel: add Math Alphanumerics, Braille, Domino Tiles and Egyptian Hieroglyphs categories
 
 #### Changed
 
 - Symbol panel no longer closes on outside click or Esc, nor steals keystrokes; only the hotkey, close button or Alt+F4 closes it, and only the search box takes search input
 - Symbol panel: Japanese kana are now grouped by type (plain, small, voiced, semi-voiced) instead of interleaved by code point
 - Symbol panel: merge circled digits into a single group under Circled Numbers
+- Symbol panel: English letters now hold fullwidth Latin letters, super/subscript letters and regional indicators; add supplementary phonetics, fullwidth digits and halfwidth kana
 
 #### Fixed
 
@@ -87,12 +89,14 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 符号输入面板：棋类并入扑克麻将成为棋牌分类，新增上下标、带圈文字、卦象、星座、天气、星形装饰分类
 - 符号输入面板：新增音标符号分类，收录 IPA 国际音标与修饰字母，以及英式 DJ（48 个）和美式 KK（41 个）英语音标
 - 符号面板：文字新增英文字母分类，收录拉丁字母各种变体（不含基本 a-z、A-Z）
+- 符号面板：新增数学字母、盲文、多米诺牌、埃及圣书体分类
 
 #### 变更
 
 - 符号面板不再点外部或 Esc 自动关闭，也不再抢输入；仅快捷键、关闭按钮或 Alt+F4 关闭，点搜索框才输入搜索词
 - 符号输入面板：日文假名改为按类型连续排列（清音、小假名、浊音、半浊音），不再按码位把小假名和浊音插在清音中间
 - 符号面板：带圈数字分类合并为一组，不再分带圈补充和装饰符号
+- 符号面板：英文字母改为全角英文字母、字母上下标与区域指示符；音标补入音标符号补充，数字补入全角数字，日文假名补入半角假名
 
 #### 修复
 

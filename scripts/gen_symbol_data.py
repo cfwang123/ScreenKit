@@ -777,60 +777,141 @@ def addphonetic(entries, seen):
     addset(KK_CONSONANTS, "美式音标 KK 辅音", "American KK Consonants", "kk 美式音标 英语音标")
 
 
-# 英文字母：拉丁块里非 ASCII 的字母与各种变体（不含基本 a-z、A-Z）
-LATIN_BLOCKS = (
-    (0x00C0, 0x00FF),
-    (0x0100, 0x017F),
-    (0x0180, 0x024F),
-    (0x1E00, 0x1EFF),
-    (0x2C60, 0x2C7F),
-)
-LATIN_DESC = {
-    "ACUTE": "重音 锐音", "BREVE": "短音", "CARON": "倒折", "CEDILLA": "软音符",
-    "CIRCUMFLEX": "重音 长音 抑扬", "DIAERESIS": "分音 两点", "DOT": "点",
-    "GRAVE": "重音 钝音", "HOOK": "钩", "HORN": "角", "MACRON": "长音",
-    "OGONEK": "尾形", "RING": "圆环", "STROKE": "斜线", "TILDE": "波浪 鼻音",
-    "ABOVE": "上", "BELOW": "下", "DOUBLE": "双", "BAR": "横线", "TOPBAR": "上横线",
-    "LEG": "腿", "TAIL": "尾", "DESCENDER": "下伸", "MIDDLE": "中", "CURL": "卷",
-    "LINE": "线", "INVERTED": "倒置", "TURNED": "翻转", "REVERSED": "反向",
-    "LIGATURE": "连字", "SHARP": "尖", "DOTLESS": "无点", "OPEN": "开口",
-    "LOOP": "环", "SWASH": "花饰", "WELSH": "威尔士", "AFRICAN": "非洲",
-    "CLICK": "搭嘴音", "DENTAL": "齿", "LATERAL": "边", "ALVEOLAR": "齿龈",
-    "RETROFLEX": "卷舌", "PALATAL": "硬腭", "GLOTTAL": "声门", "STOP": "塞音",
-    "HALF": "半", "LONG": "长", "DIAGONAL": "斜", "COMMA": "逗号",
-    "LEFT": "左", "RIGHT": "右", "TOP": "顶", "TONE": "声调", "TWO": "二",
-    "SIX": "六", "FIVE": "五", "SCHWA": "央元音", "EZH": "ʒ", "ESH": "ʃ",
-    "ETH": "ð", "THORN": "þ", "ENG": "ŋ", "GAMMA": "γ", "DELTA": "δ",
-    "ALPHA": "α", "EPSILON": "ε", "IOTA": "ι", "LAMBDA": "λ", "UPSILON": "υ",
-}
-
-
+# 英文字母：全角英文字母、字母上下标、区域指示符（不含基本 a-z、A-Z）；另补音标补充、全角数字、半角假名
 def addlatin(entries, seen):
-    for a, b in LATIN_BLOCKS:
-        for cp in range(a, b + 1):
+    def add(ch, cat, gzh, gen, zh, en, kw):
+        add_lang(entries, seen, ch, cat, gzh, gen, zh, en, kw, dup=True)
+
+    # 全角英文字母：大写 A-Z、小写 a-z
+    for cp in range(0xFF21, 0xFF3B):
+        ch = chr(cp)
+        add(ch, "E", "全角英文字母", "Fullwidth English Letters",
+            "全角大写 " + ch, unicodedata.name(ch, "").lower(), "全角 英文 字母 大写 fullwidth english letter")
+    for cp in range(0xFF41, 0xFF5B):
+        ch = chr(cp)
+        add(ch, "E", "全角英文字母", "Fullwidth English Letters",
+            "全角小写 " + ch, unicodedata.name(ch, "").lower(), "全角 英文 字母 小写 fullwidth english letter")
+
+    # 字母上下标（U+2070 块补齐的字母形式）
+    for cp in (0x2071, 0x207F):
+        ch = chr(cp)
+        add(ch, "E", "字母上下标", "Letter Super/Subscripts",
+            "上标字母 " + ch, unicodedata.name(ch, "").lower(), "上标 下标 字母 superscript latin letter")
+    for cp in range(0x2090, 0x209D):
+        ch = chr(cp)
+        zh = "下标字母 " + ch + ("（schwa）" if cp == 0x2094 else "")
+        add(ch, "E", "字母上下标", "Letter Super/Subscripts",
+            zh, unicodedata.name(ch, "").lower(), "上标 下标 字母 subscript latin letter")
+
+    # 区域指示符（国旗字母组件）A-Z
+    for cp in range(0x1F1E6, 0x1F200):
+        ch = chr(cp)
+        add(ch, "E", "区域指示符", "Regional Indicators",
+            "区域指示符 " + ch, unicodedata.name(ch, "").lower(), "区域指示符 国旗 字母 regional indicator flag")
+
+    # 音标符号补充：Phonetic Extensions + Phonetic Extensions Supplement
+    for a, b in ((0x1D00, 0x1D80), (0x1D80, 0x1DC0)):
+        for cp in range(a, b):
             ch = chr(cp)
-            cat = unicodedata.category(ch)
-            if not cat.startswith("L"):
+            if unicodedata.category(ch)[0] not in "LNPS":
                 continue
-            en = unicodedata.name(ch, "")
-            if not en or ("LATIN" not in en and "LETTER" not in en):
-                continue
-            if cat == "Lu":
-                head = "大写"
-            elif cat == "Ll":
-                head = "小写"
-            elif cat == "Lt":
-                head = "大写小写"
-            else:
-                head = "字母"
-            descs = []
-            for w in en.split():
-                t = LATIN_DESC.get(w, "")
-                if t and t not in descs:
-                    descs.append(t)
-            zh = head + " " + ch + (" " + " ".join(descs) if descs else "")
-            kw = ("英文 字母 拉丁 变体 " + head + " " + ch + " " + " ".join(descs)).strip()
-            add_lang(entries, seen, ch, "E", "英文字母", "Latin Letters", zh, en.lower(), kw, dup=True)
+            add(ch, "I", "音标符号补充", "Phonetic Extensions",
+                "音标补充 " + ch, unicodedata.name(ch, "").lower(),
+                "ipa 国际音标 音标 补充 音标符号补充 phonetic extension")
+
+    # 数字：全角数字 ０-９
+    for cp in range(0xFF10, 0xFF1A):
+        ch = chr(cp)
+        add(ch, "n", "全角数字", "Fullwidth Digits",
+            "全角数字" + str(cp - 0xFF10), unicodedata.name(ch, "").lower(), "全角 数字 fullwidth digit")
+
+    # 日文假名：半角片假名（含长音符、浊音、半浊音符）
+    for cp in range(0xFF66, 0xFFA0):
+        ch = chr(cp)
+        if unicodedata.category(ch) in ("Cn", "Co", "Cs"):
+            continue
+        add(ch, "k", "半角假名", "Halfwidth Kana",
+            "半角假名 " + ch, unicodedata.name(ch, "").lower(),
+            "japanese kana katakana halfwidth 半角 假名 片假名")
+
+
+# 新增分类：数学字母数字、盲文、多米诺牌、埃及圣书体
+MATH_STYLES = (
+    ("SANS-SERIF BOLD ITALIC", "无衬线粗斜体"),
+    ("SANS-SERIF BOLD", "无衬线粗体"),
+    ("SANS-SERIF ITALIC", "无衬线斜体"),
+    ("BOLD ITALIC", "粗斜体"), ("BOLD SCRIPT", "粗手写体"), ("BOLD FRAKTUR", "粗哥特体"),
+    ("SANS-SERIF", "无衬线体"), ("DOUBLE-STRUCK", "双线体"), ("MONOSPACE", "等宽体"),
+    ("ITALIC", "斜体"), ("SCRIPT", "手写体"), ("FRAKTUR", "哥特体"), ("BOLD", "粗体"),
+)
+
+
+def addnewcats(entries, seen):
+    # 数学字母数字：粗体、斜体、手写体、哥特体、双线体、无衬线体、等宽体等
+    for cp in range(0x1D400, 0x1D800):
+        ch = chr(cp)
+        if unicodedata.category(ch)[0] not in "LNS":
+            continue
+        nm = unicodedata.name(ch, "")
+        if not nm:
+            continue
+        rest = nm[len("MATHEMATICAL "):] if nm.startswith("MATHEMATICAL ") else nm
+        style_zh = ""
+        for key, zhv in MATH_STYLES:
+            if rest.startswith(key + " "):
+                style_zh = zhv
+                break
+        zh = ("数学" + style_zh + " ") + ch if style_zh else ("数学字母 " + ch)
+        kw = ("数学字母 数学字母数字 字母数字 " + style_zh + " mathematical alphanumeric letter digit").strip()
+        add_lang(entries, seen, ch, "M", "数学字母数字", "Mathematical Alphanumeric Symbols",
+                 zh, nm.lower(), kw, dup=True)
+
+    # 盲文：U+2800-U+28FF
+    for cp in range(0x2800, 0x2900):
+        ch = chr(cp)
+        if unicodedata.category(ch)[0] not in "LNPS":
+            continue
+        nm = unicodedata.name(ch, "")
+        if not nm:
+            continue
+        tail = nm.replace("BRAILLE PATTERN ", "")
+        if tail == "BLANK":
+            zh = "盲文 空白"
+        elif tail.startswith("DOTS-"):
+            zh = "盲文 点 " + tail[5:]
+        else:
+            zh = "盲文 " + ch
+        add_lang(entries, seen, ch, "B", "盲文", "Braille Patterns",
+                 zh, nm.lower(), "盲文 点字 凸点 braille pattern dots", dup=True)
+
+    # 多米诺牌：U+1F030-U+1F09F
+    for cp in range(0x1F030, 0x1F0A0):
+        ch = chr(cp)
+        if unicodedata.category(ch)[0] not in "LNS":
+            continue
+        nm = unicodedata.name(ch, "")
+        if not nm:
+            continue
+        zh = "多米诺牌 " + ch
+        m = __import__("re").match(r"DOMINO TILE (HORIZONTAL|VERTICAL)-(\d\d)-(\d\d)", nm)
+        if m:
+            zh = "多米诺牌 " + ("横" if m.group(1) == "HORIZONTAL" else "竖") + " " + m.group(2) + "-" + m.group(3)
+        elif nm.endswith("BACK"):
+            zh = "多米诺牌 " + ("横" if "HORIZONTAL" in nm else "竖") + " 背面"
+        add_lang(entries, seen, ch, "D", "多米诺牌", "Domino Tiles",
+                 zh, nm.lower(), "多米诺 骨牌 牌 domino tile", dup=True)
+
+    # 埃及圣书体：U+13000-U+1345F
+    for cp in range(0x13000, 0x13460):
+        ch = chr(cp)
+        if unicodedata.category(ch)[0] not in "LNP":
+            continue
+        nm = unicodedata.name(ch, "")
+        if not nm:
+            continue
+        suffix = nm.split("EGYPTIAN HIEROGLYPH ", 1)[-1] if "EGYPTIAN HIEROGLYPH " in nm else nm
+        add_lang(entries, seen, ch, "H", "埃及圣书体", "Egyptian Hieroglyphs",
+                 "埃及圣书体 " + suffix, nm.lower(), "埃及 圣书体 象形文字 egyptian hieroglyph", dup=True)
 
 
 # 音标符号（IPA 国际音标 + 英语音标 DJ/KK）：在补充块之后追加，不影响通用符号原有的归属
@@ -912,6 +993,7 @@ def main():
 
     addphonetic(entries, seen)
     addlatin(entries, seen)
+    addnewcats(entries, seen)
     apply_reclass(entries)
 
     # 带圈数字：补充区、装饰符号区的带圈数字并进主块同一组
