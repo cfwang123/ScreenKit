@@ -179,6 +179,7 @@ static class SymbolCatalog {
 	public const char ChinesePunct = 'C';
 	public const char JapanesePunct = 'J';
 	public const char CjkCompat = 'K';
+	public const char Runic = 'R';
 
 	public static readonly IReadOnlyList<SymGroup> Groups = buildgroups();
 
@@ -292,6 +293,7 @@ static class SymbolCatalog {
 		ChinesePunct => Loc.T("sym.zhpunct"),
 		JapanesePunct => Loc.T("sym.jppunct"),
 		CjkCompat => Loc.T("sym.cjkcompat"),
+		Runic => Loc.T("sym.runic"),
 		_ => Loc.T("sym.all"),
 	};
 
@@ -313,7 +315,7 @@ static class SymbolCatalog {
 			child("domino", Domino, "sym.domino"),
 		};
 		var text = new[] {
-			groupall("all", English, FullAscii, Pinyin, Zhuyin, Kana, CjkCompat, Greek, Phonetic, Rus, Viet, Thai, Egypt),
+			groupall("all", English, FullAscii, Pinyin, Zhuyin, Kana, CjkCompat, Greek, Phonetic, Rus, Viet, Thai, Egypt, Runic),
 			child("english", English, "sym.english"),
 			child("fullascii", FullAscii, "sym.fullascii"),
 			child("pinyin", Pinyin, "sym.pinyin"),
@@ -326,6 +328,7 @@ static class SymbolCatalog {
 			child("viet", Viet, "sym.viet"),
 			child("thai", Thai, "sym.thai"),
 			child("egypt", Egypt, "sym.egypt"),
+			child("runic", Runic, "sym.runic"),
 		};
 		var num = new[] {
 			groupall("all", Number, Fraction, Circled, Enclosed, SupSub, Unit, Currency),

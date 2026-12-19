@@ -69,6 +69,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Symbol panel: add Math Alphanumerics, Braille, Domino Tiles and Egyptian Hieroglyphs categories
 - Symbol panel: add English, common Chinese and common Japanese punctuation subcategories under Punctuation & Symbols
 - Symbol panel: add CJK Compatibility subcategory under Text and move those characters into it
+- Symbol panel: add Runic category under Text
 
 #### Changed
 
@@ -79,6 +80,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Symbol panel: add Fullwidth ASCII category under Text and move fullwidth Latin letters, digits and symbols into it
 - Symbol panel: two-level category navigation with 5 groups and 47 child items, item counts, and search scoped to the selected category
 - Symbol panel: reopening restores the last category and scroll position
+- Symbol panel: merge Emoji/Pictographs supplement into Emoji and Tai Xuan Jing symbols into Hexagrams
 
 #### Fixed
 
@@ -97,6 +99,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 符号面板：新增数学字母、盲文、多米诺牌、埃及圣书体分类
 - 符号面板：标点与符号下新增英文标点、中文常用标点、日文常用标点三个子分类
 - 符号面板：文字下新增「中日韩兼容字符」子分类，相关字符从符号移入
+- 符号面板：文字下新增卢恩文分类（83 个字母）
 
 #### 变更
 
@@ -107,6 +110,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 符号面板：文字下新增「全角ASCII」分类，全角英文、数字、符号统一移入
 - 符号面板：改为两列两级分类导航（5 个一级组、47 个二级子项），分类显示符号数量，搜索只筛选当前分类
 - 符号面板：重新打开时恢复上次关闭的分类和滚动位置
+- 符号面板：Emoji / 象形补充并入表情，太玄经符号并入卦象
 
 #### 修复
 

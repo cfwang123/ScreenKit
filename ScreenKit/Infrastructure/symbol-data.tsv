@@ -10199,3 +10199,340 @@ _	P	英文标点	English Punctuation	下划线	LOW LINE	English punctuation 英�
 ｣	J	日文常用标点	Common Japanese Punctuation	半角右角括号	HALFWIDTH RIGHT CORNER BRACKET	Japanese punctuation 日文常用标点 日文 标点	10198	-1
 ､	J	日文常用标点	Common Japanese Punctuation	半角顿号	HALFWIDTH IDEOGRAPHIC COMMA	Japanese punctuation 日文常用标点 日文 标点	10199	-1
 ･	J	日文常用标点	Common Japanese Punctuation	半角中点	HALFWIDTH KATAKANA MIDDLE DOT	Japanese punctuation 日文常用标点 日文 标点	10200	-1
+🌢	e	符号	Symbols		black droplet	emoji 表情 象形 补充 pictograph symbol	10201	0
+🌣	e	符号	Symbols		white sun	emoji 表情 象形 补充 pictograph symbol	10202	1
+🎔	e	符号	Symbols		heart with tip on the left	emoji 表情 象形 补充 pictograph symbol	10203	2
+🎕	e	符号	Symbols		bouquet of flowers	emoji 表情 象形 补充 pictograph symbol	10204	3
+🎘	e	符号	Symbols		musical keyboard with jacks	emoji 表情 象形 补充 pictograph symbol	10205	4
+🎜	e	符号	Symbols		beamed ascending musical notes	emoji 表情 象形 补充 pictograph symbol	10206	5
+🎝	e	符号	Symbols		beamed descending musical notes	emoji 表情 象形 补充 pictograph symbol	10207	6
+🏱	e	符号	Symbols		white pennant	emoji 表情 象形 补充 pictograph symbol	10208	7
+🏲	e	符号	Symbols		black pennant	emoji 表情 象形 补充 pictograph symbol	10209	8
+🏶	e	符号	Symbols		black rosette	emoji 表情 象形 补充 pictograph symbol	10210	9
+🏻	e	人物和身体	People & Body		emoji modifier fitzpatrick type-1-2	emoji 表情 象形 补充 pictograph symbol	10211	10
+🏼	e	人物和身体	People & Body		emoji modifier fitzpatrick type-3	emoji 表情 象形 补充 pictograph symbol	10212	11
+🏽	e	人物和身体	People & Body		emoji modifier fitzpatrick type-4	emoji 表情 象形 补充 pictograph symbol	10213	12
+🏾	e	人物和身体	People & Body		emoji modifier fitzpatrick type-5	emoji 表情 象形 补充 pictograph symbol	10214	13
+🏿	e	人物和身体	People & Body		emoji modifier fitzpatrick type-6	emoji 表情 象形 补充 pictograph symbol	10215	14
+📾	e	符号	Symbols		portable stereo	emoji 表情 象形 补充 pictograph symbol	10216	15
+🔾	e	符号	Symbols		lower right shadowed white circle	emoji 表情 象形 补充 pictograph symbol	10217	16
+🔿	e	符号	Symbols		upper right shadowed white circle	emoji 表情 象形 补充 pictograph symbol	10218	17
+🕀	e	符号	Symbols		circled cross pommee	emoji 表情 象形 补充 pictograph symbol	10219	18
+🕁	e	符号	Symbols		cross pommee with half-circle below	emoji 表情 象形 补充 pictograph symbol	10220	19
+🕂	e	符号	Symbols		cross pommee	emoji 表情 象形 补充 pictograph symbol	10221	20
+🕃	e	符号	Symbols		notched left semicircle with three dots	emoji 表情 象形 补充 pictograph symbol	10222	21
+🕄	e	符号	Symbols		notched right semicircle with three dots	emoji 表情 象形 补充 pictograph symbol	10223	22
+🕅	e	符号	Symbols		symbol for marks chapter	emoji 表情 象形 补充 pictograph symbol	10224	23
+🕆	e	符号	Symbols		white latin cross	emoji 表情 象形 补充 pictograph symbol	10225	24
+🕇	e	符号	Symbols		heavy latin cross	emoji 表情 象形 补充 pictograph symbol	10226	25
+🕈	e	符号	Symbols		celtic cross	emoji 表情 象形 补充 pictograph symbol	10227	26
+🕏	e	符号	Symbols		bowl of hygieia	emoji 表情 象形 补充 pictograph symbol	10228	27
+🕨	e	符号	Symbols		right speaker	emoji 表情 象形 补充 pictograph symbol	10229	28
+🕩	e	符号	Symbols		right speaker with one sound wave	emoji 表情 象形 补充 pictograph symbol	10230	29
+🕪	e	符号	Symbols		right speaker with three sound waves	emoji 表情 象形 补充 pictograph symbol	10231	30
+🕫	e	符号	Symbols		bullhorn	emoji 表情 象形 补充 pictograph symbol	10232	31
+🕬	e	符号	Symbols		bullhorn with sound waves	emoji 表情 象形 补充 pictograph symbol	10233	32
+🕭	e	符号	Symbols		ringing bell	emoji 表情 象形 补充 pictograph symbol	10234	33
+🕮	e	符号	Symbols		book	emoji 表情 象形 补充 pictograph symbol	10235	34
+🕱	e	符号	Symbols		black skull and crossbones	emoji 表情 象形 补充 pictograph symbol	10236	35
+🕲	e	符号	Symbols		no piracy	emoji 表情 象形 补充 pictograph symbol	10237	36
+🕻	e	符号	Symbols		left hand telephone receiver	emoji 表情 象形 补充 pictograph symbol	10238	37
+🕼	e	符号	Symbols		telephone receiver with page	emoji 表情 象形 补充 pictograph symbol	10239	38
+🕽	e	符号	Symbols		right hand telephone receiver	emoji 表情 象形 补充 pictograph symbol	10240	39
+🕾	e	符号	Symbols		white touchtone telephone	emoji 表情 象形 补充 pictograph symbol	10241	40
+🕿	e	符号	Symbols		black touchtone telephone	emoji 表情 象形 补充 pictograph symbol	10242	41
+🖀	e	符号	Symbols		telephone on top of modem	emoji 表情 象形 补充 pictograph symbol	10243	42
+🖁	e	符号	Symbols		clamshell mobile phone	emoji 表情 象形 补充 pictograph symbol	10244	43
+🖂	e	符号	Symbols		back of envelope	emoji 表情 象形 补充 pictograph symbol	10245	44
+🖃	e	符号	Symbols		stamped envelope	emoji 表情 象形 补充 pictograph symbol	10246	45
+🖄	e	符号	Symbols		envelope with lightning	emoji 表情 象形 补充 pictograph symbol	10247	46
+🖅	e	符号	Symbols		flying envelope	emoji 表情 象形 补充 pictograph symbol	10248	47
+🖆	e	符号	Symbols		pen over stamped envelope	emoji 表情 象形 补充 pictograph symbol	10249	48
+🖈	e	符号	Symbols		black pushpin	emoji 表情 象形 补充 pictograph symbol	10250	49
+🖉	e	符号	Symbols		lower left pencil	emoji 表情 象形 补充 pictograph symbol	10251	50
+🖎	e	符号	Symbols		left writing hand	emoji 表情 象形 补充 pictograph symbol	10252	51
+🖏	e	符号	Symbols		turned ok hand sign	emoji 表情 象形 补充 pictograph symbol	10253	52
+🖑	e	符号	Symbols		reversed raised hand with fingers splayed	emoji 表情 象形 补充 pictograph symbol	10254	53
+🖒	e	符号	Symbols		reversed thumbs up sign	emoji 表情 象形 补充 pictograph symbol	10255	54
+🖓	e	符号	Symbols		reversed thumbs down sign	emoji 表情 象形 补充 pictograph symbol	10256	55
+🖔	e	符号	Symbols		reversed victory hand	emoji 表情 象形 补充 pictograph symbol	10257	56
+🖗	e	符号	Symbols		white down pointing left hand index	emoji 表情 象形 补充 pictograph symbol	10258	57
+🖘	e	符号	Symbols		sideways white left pointing index	emoji 表情 象形 补充 pictograph symbol	10259	58
+🖙	e	符号	Symbols		sideways white right pointing index	emoji 表情 象形 补充 pictograph symbol	10260	59
+🖚	e	符号	Symbols		sideways black left pointing index	emoji 表情 象形 补充 pictograph symbol	10261	60
+🖛	e	符号	Symbols		sideways black right pointing index	emoji 表情 象形 补充 pictograph symbol	10262	61
+🖜	e	符号	Symbols		black left pointing backhand index	emoji 表情 象形 补充 pictograph symbol	10263	62
+🖝	e	符号	Symbols		black right pointing backhand index	emoji 表情 象形 补充 pictograph symbol	10264	63
+🖞	e	符号	Symbols		sideways white up pointing index	emoji 表情 象形 补充 pictograph symbol	10265	64
+🖟	e	符号	Symbols		sideways white down pointing index	emoji 表情 象形 补充 pictograph symbol	10266	65
+🖠	e	符号	Symbols		sideways black up pointing index	emoji 表情 象形 补充 pictograph symbol	10267	66
+🖡	e	符号	Symbols		sideways black down pointing index	emoji 表情 象形 补充 pictograph symbol	10268	67
+🖢	e	符号	Symbols		black up pointing backhand index	emoji 表情 象形 补充 pictograph symbol	10269	68
+🖣	e	符号	Symbols		black down pointing backhand index	emoji 表情 象形 补充 pictograph symbol	10270	69
+🖦	e	符号	Symbols		keyboard and mouse	emoji 表情 象形 补充 pictograph symbol	10271	70
+🖧	e	符号	Symbols		three networked computers	emoji 表情 象形 补充 pictograph symbol	10272	71
+🖩	e	符号	Symbols		pocket calculator	emoji 表情 象形 补充 pictograph symbol	10273	72
+🖪	e	符号	Symbols		black hard shell floppy disk	emoji 表情 象形 补充 pictograph symbol	10274	73
+🖫	e	符号	Symbols		white hard shell floppy disk	emoji 表情 象形 补充 pictograph symbol	10275	74
+🖬	e	符号	Symbols		soft shell floppy disk	emoji 表情 象形 补充 pictograph symbol	10276	75
+🖭	e	符号	Symbols		tape cartridge	emoji 表情 象形 补充 pictograph symbol	10277	76
+🖮	e	符号	Symbols		wired keyboard	emoji 表情 象形 补充 pictograph symbol	10278	77
+🖯	e	符号	Symbols		one button mouse	emoji 表情 象形 补充 pictograph symbol	10279	78
+🖰	e	符号	Symbols		two button mouse	emoji 表情 象形 补充 pictograph symbol	10280	79
+🖳	e	符号	Symbols		old personal computer	emoji 表情 象形 补充 pictograph symbol	10281	80
+🖴	e	符号	Symbols		hard disk	emoji 表情 象形 补充 pictograph symbol	10282	81
+🖵	e	符号	Symbols		screen	emoji 表情 象形 补充 pictograph symbol	10283	82
+🖶	e	符号	Symbols		printer icon	emoji 表情 象形 补充 pictograph symbol	10284	83
+🖷	e	符号	Symbols		fax icon	emoji 表情 象形 补充 pictograph symbol	10285	84
+🖸	e	符号	Symbols		optical disc icon	emoji 表情 象形 补充 pictograph symbol	10286	85
+🖹	e	符号	Symbols		document with text	emoji 表情 象形 补充 pictograph symbol	10287	86
+🖺	e	符号	Symbols		document with text and picture	emoji 表情 象形 补充 pictograph symbol	10288	87
+🖻	e	符号	Symbols		document with picture	emoji 表情 象形 补充 pictograph symbol	10289	88
+🖽	e	符号	Symbols		frame with tiles	emoji 表情 象形 补充 pictograph symbol	10290	89
+🖾	e	符号	Symbols		frame with an x	emoji 表情 象形 补充 pictograph symbol	10291	90
+🖿	e	符号	Symbols		black folder	emoji 表情 象形 补充 pictograph symbol	10292	91
+🗀	e	符号	Symbols		folder	emoji 表情 象形 补充 pictograph symbol	10293	92
+🗁	e	符号	Symbols		open folder	emoji 表情 象形 补充 pictograph symbol	10294	93
+🗅	e	符号	Symbols		empty note	emoji 表情 象形 补充 pictograph symbol	10295	94
+🗆	e	符号	Symbols		empty note page	emoji 表情 象形 补充 pictograph symbol	10296	95
+🗇	e	符号	Symbols		empty note pad	emoji 表情 象形 补充 pictograph symbol	10297	96
+🗈	e	符号	Symbols		note	emoji 表情 象形 补充 pictograph symbol	10298	97
+🗉	e	符号	Symbols		note page	emoji 表情 象形 补充 pictograph symbol	10299	98
+🗊	e	符号	Symbols		note pad	emoji 表情 象形 补充 pictograph symbol	10300	99
+🗋	e	符号	Symbols		empty document	emoji 表情 象形 补充 pictograph symbol	10301	100
+🗌	e	符号	Symbols		empty page	emoji 表情 象形 补充 pictograph symbol	10302	101
+🗍	e	符号	Symbols		empty pages	emoji 表情 象形 补充 pictograph symbol	10303	102
+🗎	e	符号	Symbols		document	emoji 表情 象形 补充 pictograph symbol	10304	103
+🗏	e	符号	Symbols		page	emoji 表情 象形 补充 pictograph symbol	10305	104
+🗐	e	符号	Symbols		pages	emoji 表情 象形 补充 pictograph symbol	10306	105
+🗔	e	符号	Symbols		desktop window	emoji 表情 象形 补充 pictograph symbol	10307	106
+🗕	e	符号	Symbols		minimize	emoji 表情 象形 补充 pictograph symbol	10308	107
+🗖	e	符号	Symbols		maximize	emoji 表情 象形 补充 pictograph symbol	10309	108
+🗗	e	符号	Symbols		overlap	emoji 表情 象形 补充 pictograph symbol	10310	109
+🗘	e	符号	Symbols		clockwise right and left semicircle arrows	emoji 表情 象形 补充 pictograph symbol	10311	110
+🗙	e	符号	Symbols		cancellation x	emoji 表情 象形 补充 pictograph symbol	10312	111
+🗚	e	符号	Symbols		increase font size symbol	emoji 表情 象形 补充 pictograph symbol	10313	112
+🗛	e	符号	Symbols		decrease font size symbol	emoji 表情 象形 补充 pictograph symbol	10314	113
+🗟	e	符号	Symbols		page with circled text	emoji 表情 象形 补充 pictograph symbol	10315	114
+🗠	e	符号	Symbols		stock chart	emoji 表情 象形 补充 pictograph symbol	10316	115
+🗢	e	符号	Symbols		lips	emoji 表情 象形 补充 pictograph symbol	10317	116
+🗤	e	符号	Symbols		three rays above	emoji 表情 象形 补充 pictograph symbol	10318	117
+🗥	e	符号	Symbols		three rays below	emoji 表情 象形 补充 pictograph symbol	10319	118
+🗦	e	符号	Symbols		three rays left	emoji 表情 象形 补充 pictograph symbol	10320	119
+🗧	e	符号	Symbols		three rays right	emoji 表情 象形 补充 pictograph symbol	10321	120
+🗩	e	符号	Symbols		right speech bubble	emoji 表情 象形 补充 pictograph symbol	10322	121
+🗪	e	符号	Symbols		two speech bubbles	emoji 表情 象形 补充 pictograph symbol	10323	122
+🗫	e	符号	Symbols		three speech bubbles	emoji 表情 象形 补充 pictograph symbol	10324	123
+🗬	e	符号	Symbols		left thought bubble	emoji 表情 象形 补充 pictograph symbol	10325	124
+🗭	e	符号	Symbols		right thought bubble	emoji 表情 象形 补充 pictograph symbol	10326	125
+🗮	e	符号	Symbols		left anger bubble	emoji 表情 象形 补充 pictograph symbol	10327	126
+🗰	e	符号	Symbols		mood bubble	emoji 表情 象形 补充 pictograph symbol	10328	127
+🗱	e	符号	Symbols		lightning mood bubble	emoji 表情 象形 补充 pictograph symbol	10329	128
+🗲	e	符号	Symbols		lightning mood	emoji 表情 象形 补充 pictograph symbol	10330	129
+🗴	e	符号	Symbols		ballot script x	emoji 表情 象形 补充 pictograph symbol	10331	130
+🗵	e	符号	Symbols		ballot box with script x	emoji 表情 象形 补充 pictograph symbol	10332	131
+🗶	e	符号	Symbols		ballot bold script x	emoji 表情 象形 补充 pictograph symbol	10333	132
+🗷	e	符号	Symbols		ballot box with bold script x	emoji 表情 象形 补充 pictograph symbol	10334	133
+🗸	e	符号	Symbols		light check mark	emoji 表情 象形 补充 pictograph symbol	10335	134
+🗹	e	符号	Symbols		ballot box with bold check	emoji 表情 象形 补充 pictograph symbol	10336	135
+🛆	e	符号	Symbols		triangle with rounded corners	emoji 表情 象形 补充 pictograph symbol	10337	136
+🛇	e	符号	Symbols		prohibited sign	emoji 表情 象形 补充 pictograph symbol	10338	137
+🛈	e	符号	Symbols		circled information source	emoji 表情 象形 补充 pictograph symbol	10339	138
+🛉	e	符号	Symbols		boys symbol	emoji 表情 象形 补充 pictograph symbol	10340	139
+🛊	e	符号	Symbols		girls symbol	emoji 表情 象形 补充 pictograph symbol	10341	140
+🛓	e	符号	Symbols		stupa	emoji 表情 象形 补充 pictograph symbol	10342	141
+🛔	e	符号	Symbols		pagoda	emoji 表情 象形 补充 pictograph symbol	10343	142
+🛦	e	符号	Symbols		up-pointing military airplane	emoji 表情 象形 补充 pictograph symbol	10344	143
+🛧	e	符号	Symbols		up-pointing airplane	emoji 表情 象形 补充 pictograph symbol	10345	144
+🛨	e	符号	Symbols		up-pointing small airplane	emoji 表情 象形 补充 pictograph symbol	10346	145
+🛪	e	符号	Symbols		northeast-pointing airplane	emoji 表情 象形 补充 pictograph symbol	10347	146
+🛱	e	符号	Symbols		oncoming fire engine	emoji 表情 象形 补充 pictograph symbol	10348	147
+🛲	e	符号	Symbols		diesel locomotive	emoji 表情 象形 补充 pictograph symbol	10349	148
+🤀	e	符号	Symbols		circled cross formee with four dots	emoji 表情 象形 补充 pictograph symbol	10350	149
+🤁	e	符号	Symbols		circled cross formee with two dots	emoji 表情 象形 补充 pictograph symbol	10351	150
+🤂	e	符号	Symbols		circled cross formee	emoji 表情 象形 补充 pictograph symbol	10352	151
+🤃	e	符号	Symbols		left half circle with four dots	emoji 表情 象形 补充 pictograph symbol	10353	152
+🤄	e	符号	Symbols		left half circle with three dots	emoji 表情 象形 补充 pictograph symbol	10354	153
+🤅	e	符号	Symbols		left half circle with two dots	emoji 表情 象形 补充 pictograph symbol	10355	154
+🤆	e	符号	Symbols		left half circle with dot	emoji 表情 象形 补充 pictograph symbol	10356	155
+🤇	e	符号	Symbols		left half circle	emoji 表情 象形 补充 pictograph symbol	10357	156
+🤈	e	符号	Symbols		downward facing hook	emoji 表情 象形 补充 pictograph symbol	10358	157
+🤉	e	符号	Symbols		downward facing notched hook	emoji 表情 象形 补充 pictograph symbol	10359	158
+🤊	e	符号	Symbols		downward facing hook with dot	emoji 表情 象形 补充 pictograph symbol	10360	159
+🤋	e	符号	Symbols		downward facing notched hook with dot	emoji 表情 象形 补充 pictograph symbol	10361	160
+🤻	e	符号	Symbols		modern pentathlon	emoji 表情 象形 补充 pictograph symbol	10362	161
+🥆	e	符号	Symbols		rifle	emoji 表情 象形 补充 pictograph symbol	10363	162
+🦰	e	人物和身体	People & Body		emoji component red hair	emoji 表情 象形 补充 pictograph symbol	10364	163
+🦱	e	人物和身体	People & Body		emoji component curly hair	emoji 表情 象形 补充 pictograph symbol	10365	164
+🦲	e	人物和身体	People & Body		emoji component bald	emoji 表情 象形 补充 pictograph symbol	10366	165
+🦳	e	人物和身体	People & Body		emoji component white hair	emoji 表情 象形 补充 pictograph symbol	10367	166
+𝌀	b	卦象	Hexagrams		monogram for earth	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10368	-1
+𝌁	b	卦象	Hexagrams		digram for heavenly earth	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10369	-1
+𝌂	b	卦象	Hexagrams		digram for human earth	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10370	-1
+𝌃	b	卦象	Hexagrams		digram for earthly heaven	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10371	-1
+𝌄	b	卦象	Hexagrams		digram for earthly human	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10372	-1
+𝌅	b	卦象	Hexagrams		digram for earth	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10373	-1
+𝌆	b	卦象	Hexagrams		tetragram for centre	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10374	-1
+𝌇	b	卦象	Hexagrams		tetragram for full circle	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10375	-1
+𝌈	b	卦象	Hexagrams		tetragram for mired	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10376	-1
+𝌉	b	卦象	Hexagrams		tetragram for barrier	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10377	-1
+𝌊	b	卦象	Hexagrams		tetragram for keeping small	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10378	-1
+𝌋	b	卦象	Hexagrams		tetragram for contrariety	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10379	-1
+𝌌	b	卦象	Hexagrams		tetragram for ascent	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10380	-1
+𝌍	b	卦象	Hexagrams		tetragram for opposition	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10381	-1
+𝌎	b	卦象	Hexagrams		tetragram for branching out	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10382	-1
+𝌏	b	卦象	Hexagrams		tetragram for defectiveness or distortion	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10383	-1
+𝌐	b	卦象	Hexagrams		tetragram for divergence	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10384	-1
+𝌑	b	卦象	Hexagrams		tetragram for youthfulness	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10385	-1
+𝌒	b	卦象	Hexagrams		tetragram for increase	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10386	-1
+𝌓	b	卦象	Hexagrams		tetragram for penetration	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10387	-1
+𝌔	b	卦象	Hexagrams		tetragram for reach	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10388	-1
+𝌕	b	卦象	Hexagrams		tetragram for contact	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10389	-1
+𝌖	b	卦象	Hexagrams		tetragram for holding back	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10390	-1
+𝌗	b	卦象	Hexagrams		tetragram for waiting	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10391	-1
+𝌘	b	卦象	Hexagrams		tetragram for following	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10392	-1
+𝌙	b	卦象	Hexagrams		tetragram for advance	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10393	-1
+𝌚	b	卦象	Hexagrams		tetragram for release	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10394	-1
+𝌛	b	卦象	Hexagrams		tetragram for resistance	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10395	-1
+𝌜	b	卦象	Hexagrams		tetragram for ease	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10396	-1
+𝌝	b	卦象	Hexagrams		tetragram for joy	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10397	-1
+𝌞	b	卦象	Hexagrams		tetragram for contention	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10398	-1
+𝌟	b	卦象	Hexagrams		tetragram for endeavour	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10399	-1
+𝌠	b	卦象	Hexagrams		tetragram for duties	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10400	-1
+𝌡	b	卦象	Hexagrams		tetragram for change	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10401	-1
+𝌢	b	卦象	Hexagrams		tetragram for decisiveness	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10402	-1
+𝌣	b	卦象	Hexagrams		tetragram for bold resolution	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10403	-1
+𝌤	b	卦象	Hexagrams		tetragram for packing	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10404	-1
+𝌥	b	卦象	Hexagrams		tetragram for legion	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10405	-1
+𝌦	b	卦象	Hexagrams		tetragram for closeness	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10406	-1
+𝌧	b	卦象	Hexagrams		tetragram for kinship	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10407	-1
+𝌨	b	卦象	Hexagrams		tetragram for gathering	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10408	-1
+𝌩	b	卦象	Hexagrams		tetragram for strength	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10409	-1
+𝌪	b	卦象	Hexagrams		tetragram for purity	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10410	-1
+𝌫	b	卦象	Hexagrams		tetragram for fullness	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10411	-1
+𝌬	b	卦象	Hexagrams		tetragram for residence	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10412	-1
+𝌭	b	卦象	Hexagrams		tetragram for law or model	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10413	-1
+𝌮	b	卦象	Hexagrams		tetragram for response	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10414	-1
+𝌯	b	卦象	Hexagrams		tetragram for going to meet	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10415	-1
+𝌰	b	卦象	Hexagrams		tetragram for encounters	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10416	-1
+𝌱	b	卦象	Hexagrams		tetragram for stove	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10417	-1
+𝌲	b	卦象	Hexagrams		tetragram for greatness	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10418	-1
+𝌳	b	卦象	Hexagrams		tetragram for enlargement	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10419	-1
+𝌴	b	卦象	Hexagrams		tetragram for pattern	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10420	-1
+𝌵	b	卦象	Hexagrams		tetragram for ritual	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10421	-1
+𝌶	b	卦象	Hexagrams		tetragram for flight	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10422	-1
+𝌷	b	卦象	Hexagrams		tetragram for vastness or wasting	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10423	-1
+𝌸	b	卦象	Hexagrams		tetragram for constancy	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10424	-1
+𝌹	b	卦象	Hexagrams		tetragram for measure	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10425	-1
+𝌺	b	卦象	Hexagrams		tetragram for eternity	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10426	-1
+𝌻	b	卦象	Hexagrams		tetragram for unity	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10427	-1
+𝌼	b	卦象	Hexagrams		tetragram for diminishment	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10428	-1
+𝌽	b	卦象	Hexagrams		tetragram for closed mouth	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10429	-1
+𝌾	b	卦象	Hexagrams		tetragram for guardedness	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10430	-1
+𝌿	b	卦象	Hexagrams		tetragram for gathering in	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10431	-1
+𝍀	b	卦象	Hexagrams		tetragram for massing	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10432	-1
+𝍁	b	卦象	Hexagrams		tetragram for accumulation	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10433	-1
+𝍂	b	卦象	Hexagrams		tetragram for embellishment	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10434	-1
+𝍃	b	卦象	Hexagrams		tetragram for doubt	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10435	-1
+𝍄	b	卦象	Hexagrams		tetragram for watch	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10436	-1
+𝍅	b	卦象	Hexagrams		tetragram for sinking	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10437	-1
+𝍆	b	卦象	Hexagrams		tetragram for inner	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10438	-1
+𝍇	b	卦象	Hexagrams		tetragram for departure	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10439	-1
+𝍈	b	卦象	Hexagrams		tetragram for darkening	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10440	-1
+𝍉	b	卦象	Hexagrams		tetragram for dimming	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10441	-1
+𝍊	b	卦象	Hexagrams		tetragram for exhaustion	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10442	-1
+𝍋	b	卦象	Hexagrams		tetragram for severance	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10443	-1
+𝍌	b	卦象	Hexagrams		tetragram for stoppage	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10444	-1
+𝍍	b	卦象	Hexagrams		tetragram for hardness	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10445	-1
+𝍎	b	卦象	Hexagrams		tetragram for completion	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10446	-1
+𝍏	b	卦象	Hexagrams		tetragram for closure	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10447	-1
+𝍐	b	卦象	Hexagrams		tetragram for failure	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10448	-1
+𝍑	b	卦象	Hexagrams		tetragram for aggravation	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10449	-1
+𝍒	b	卦象	Hexagrams		tetragram for compliance	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10450	-1
+𝍓	b	卦象	Hexagrams		tetragram for on the verge	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10451	-1
+𝍔	b	卦象	Hexagrams		tetragram for difficulties	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10452	-1
+𝍕	b	卦象	Hexagrams		tetragram for labouring	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10453	-1
+𝍖	b	卦象	Hexagrams		tetragram for fostering	太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram	10454	-1
+ᚠ	R	卢恩文	Runic	卢恩文 fehu feoh fe f	runic letter fehu feoh fe f	runic rune 卢恩 卢恩文 卢恩字母	10455	-1
+ᚡ	R	卢恩文	Runic	卢恩文 v	runic letter v	runic rune 卢恩 卢恩文 卢恩字母	10456	-1
+ᚢ	R	卢恩文	Runic	卢恩文 uruz ur u	runic letter uruz ur u	runic rune 卢恩 卢恩文 卢恩字母	10457	-1
+ᚣ	R	卢恩文	Runic	卢恩文 yr	runic letter yr	runic rune 卢恩 卢恩文 卢恩字母	10458	-1
+ᚤ	R	卢恩文	Runic	卢恩文 y	runic letter y	runic rune 卢恩 卢恩文 卢恩字母	10459	-1
+ᚥ	R	卢恩文	Runic	卢恩文 w	runic letter w	runic rune 卢恩 卢恩文 卢恩字母	10460	-1
+ᚦ	R	卢恩文	Runic	卢恩文 thurisaz thurs thorn	runic letter thurisaz thurs thorn	runic rune 卢恩 卢恩文 卢恩字母	10461	-1
+ᚧ	R	卢恩文	Runic	卢恩文 eth	runic letter eth	runic rune 卢恩 卢恩文 卢恩字母	10462	-1
+ᚨ	R	卢恩文	Runic	卢恩文 ansuz a	runic letter ansuz a	runic rune 卢恩 卢恩文 卢恩字母	10463	-1
+ᚩ	R	卢恩文	Runic	卢恩文 os o	runic letter os o	runic rune 卢恩 卢恩文 卢恩字母	10464	-1
+ᚪ	R	卢恩文	Runic	卢恩文 ac a	runic letter ac a	runic rune 卢恩 卢恩文 卢恩字母	10465	-1
+ᚫ	R	卢恩文	Runic	卢恩文 aesc	runic letter aesc	runic rune 卢恩 卢恩文 卢恩字母	10466	-1
+ᚬ	R	卢恩文	Runic	卢恩文 long-branch-oss o	runic letter long-branch-oss o	runic rune 卢恩 卢恩文 卢恩字母	10467	-1
+ᚭ	R	卢恩文	Runic	卢恩文 short-twig-oss o	runic letter short-twig-oss o	runic rune 卢恩 卢恩文 卢恩字母	10468	-1
+ᚮ	R	卢恩文	Runic	卢恩文 o	runic letter o	runic rune 卢恩 卢恩文 卢恩字母	10469	-1
+ᚯ	R	卢恩文	Runic	卢恩文 oe	runic letter oe	runic rune 卢恩 卢恩文 卢恩字母	10470	-1
+ᚰ	R	卢恩文	Runic	卢恩文 on	runic letter on	runic rune 卢恩 卢恩文 卢恩字母	10471	-1
+ᚱ	R	卢恩文	Runic	卢恩文 raido rad reid r	runic letter raido rad reid r	runic rune 卢恩 卢恩文 卢恩字母	10472	-1
+ᚲ	R	卢恩文	Runic	卢恩文 kauna	runic letter kauna	runic rune 卢恩 卢恩文 卢恩字母	10473	-1
+ᚳ	R	卢恩文	Runic	卢恩文 cen	runic letter cen	runic rune 卢恩 卢恩文 卢恩字母	10474	-1
+ᚴ	R	卢恩文	Runic	卢恩文 kaun k	runic letter kaun k	runic rune 卢恩 卢恩文 卢恩字母	10475	-1
+ᚵ	R	卢恩文	Runic	卢恩文 g	runic letter g	runic rune 卢恩 卢恩文 卢恩字母	10476	-1
+ᚶ	R	卢恩文	Runic	卢恩文 eng	runic letter eng	runic rune 卢恩 卢恩文 卢恩字母	10477	-1
+ᚷ	R	卢恩文	Runic	卢恩文 gebo gyfu g	runic letter gebo gyfu g	runic rune 卢恩 卢恩文 卢恩字母	10478	-1
+ᚸ	R	卢恩文	Runic	卢恩文 gar	runic letter gar	runic rune 卢恩 卢恩文 卢恩字母	10479	-1
+ᚹ	R	卢恩文	Runic	卢恩文 wunjo wynn w	runic letter wunjo wynn w	runic rune 卢恩 卢恩文 卢恩字母	10480	-1
+ᚺ	R	卢恩文	Runic	卢恩文 haglaz h	runic letter haglaz h	runic rune 卢恩 卢恩文 卢恩字母	10481	-1
+ᚻ	R	卢恩文	Runic	卢恩文 haegl h	runic letter haegl h	runic rune 卢恩 卢恩文 卢恩字母	10482	-1
+ᚼ	R	卢恩文	Runic	卢恩文 long-branch-hagall h	runic letter long-branch-hagall h	runic rune 卢恩 卢恩文 卢恩字母	10483	-1
+ᚽ	R	卢恩文	Runic	卢恩文 short-twig-hagall h	runic letter short-twig-hagall h	runic rune 卢恩 卢恩文 卢恩字母	10484	-1
+ᚾ	R	卢恩文	Runic	卢恩文 naudiz nyd naud n	runic letter naudiz nyd naud n	runic rune 卢恩 卢恩文 卢恩字母	10485	-1
+ᚿ	R	卢恩文	Runic	卢恩文 short-twig-naud n	runic letter short-twig-naud n	runic rune 卢恩 卢恩文 卢恩字母	10486	-1
+ᛀ	R	卢恩文	Runic	卢恩文 dotted-n	runic letter dotted-n	runic rune 卢恩 卢恩文 卢恩字母	10487	-1
+ᛁ	R	卢恩文	Runic	卢恩文 isaz is iss i	runic letter isaz is iss i	runic rune 卢恩 卢恩文 卢恩字母	10488	-1
+ᛂ	R	卢恩文	Runic	卢恩文 e	runic letter e	runic rune 卢恩 卢恩文 卢恩字母	10489	-1
+ᛃ	R	卢恩文	Runic	卢恩文 jeran j	runic letter jeran j	runic rune 卢恩 卢恩文 卢恩字母	10490	-1
+ᛄ	R	卢恩文	Runic	卢恩文 ger	runic letter ger	runic rune 卢恩 卢恩文 卢恩字母	10491	-1
+ᛅ	R	卢恩文	Runic	卢恩文 long-branch-ar ae	runic letter long-branch-ar ae	runic rune 卢恩 卢恩文 卢恩字母	10492	-1
+ᛆ	R	卢恩文	Runic	卢恩文 short-twig-ar a	runic letter short-twig-ar a	runic rune 卢恩 卢恩文 卢恩字母	10493	-1
+ᛇ	R	卢恩文	Runic	卢恩文 iwaz eoh	runic letter iwaz eoh	runic rune 卢恩 卢恩文 卢恩字母	10494	-1
+ᛈ	R	卢恩文	Runic	卢恩文 pertho peorth p	runic letter pertho peorth p	runic rune 卢恩 卢恩文 卢恩字母	10495	-1
+ᛉ	R	卢恩文	Runic	卢恩文 algiz eolhx	runic letter algiz eolhx	runic rune 卢恩 卢恩文 卢恩字母	10496	-1
+ᛊ	R	卢恩文	Runic	卢恩文 sowilo s	runic letter sowilo s	runic rune 卢恩 卢恩文 卢恩字母	10497	-1
+ᛋ	R	卢恩文	Runic	卢恩文 sigel long-branch-sol s	runic letter sigel long-branch-sol s	runic rune 卢恩 卢恩文 卢恩字母	10498	-1
+ᛌ	R	卢恩文	Runic	卢恩文 short-twig-sol s	runic letter short-twig-sol s	runic rune 卢恩 卢恩文 卢恩字母	10499	-1
+ᛍ	R	卢恩文	Runic	卢恩文 c	runic letter c	runic rune 卢恩 卢恩文 卢恩字母	10500	-1
+ᛎ	R	卢恩文	Runic	卢恩文 z	runic letter z	runic rune 卢恩 卢恩文 卢恩字母	10501	-1
+ᛏ	R	卢恩文	Runic	卢恩文 tiwaz tir tyr t	runic letter tiwaz tir tyr t	runic rune 卢恩 卢恩文 卢恩字母	10502	-1
+ᛐ	R	卢恩文	Runic	卢恩文 short-twig-tyr t	runic letter short-twig-tyr t	runic rune 卢恩 卢恩文 卢恩字母	10503	-1
+ᛑ	R	卢恩文	Runic	卢恩文 d	runic letter d	runic rune 卢恩 卢恩文 卢恩字母	10504	-1
+ᛒ	R	卢恩文	Runic	卢恩文 berkanan beorc bjarkan b	runic letter berkanan beorc bjarkan b	runic rune 卢恩 卢恩文 卢恩字母	10505	-1
+ᛓ	R	卢恩文	Runic	卢恩文 short-twig-bjarkan b	runic letter short-twig-bjarkan b	runic rune 卢恩 卢恩文 卢恩字母	10506	-1
+ᛔ	R	卢恩文	Runic	卢恩文 dotted-p	runic letter dotted-p	runic rune 卢恩 卢恩文 卢恩字母	10507	-1
+ᛕ	R	卢恩文	Runic	卢恩文 open-p	runic letter open-p	runic rune 卢恩 卢恩文 卢恩字母	10508	-1
+ᛖ	R	卢恩文	Runic	卢恩文 ehwaz eh e	runic letter ehwaz eh e	runic rune 卢恩 卢恩文 卢恩字母	10509	-1
+ᛗ	R	卢恩文	Runic	卢恩文 mannaz man m	runic letter mannaz man m	runic rune 卢恩 卢恩文 卢恩字母	10510	-1
+ᛘ	R	卢恩文	Runic	卢恩文 long-branch-madr m	runic letter long-branch-madr m	runic rune 卢恩 卢恩文 卢恩字母	10511	-1
+ᛙ	R	卢恩文	Runic	卢恩文 short-twig-madr m	runic letter short-twig-madr m	runic rune 卢恩 卢恩文 卢恩字母	10512	-1
+ᛚ	R	卢恩文	Runic	卢恩文 laukaz lagu logr l	runic letter laukaz lagu logr l	runic rune 卢恩 卢恩文 卢恩字母	10513	-1
+ᛛ	R	卢恩文	Runic	卢恩文 dotted-l	runic letter dotted-l	runic rune 卢恩 卢恩文 卢恩字母	10514	-1
+ᛜ	R	卢恩文	Runic	卢恩文 ingwaz	runic letter ingwaz	runic rune 卢恩 卢恩文 卢恩字母	10515	-1
+ᛝ	R	卢恩文	Runic	卢恩文 ing	runic letter ing	runic rune 卢恩 卢恩文 卢恩字母	10516	-1
+ᛞ	R	卢恩文	Runic	卢恩文 dagaz daeg d	runic letter dagaz daeg d	runic rune 卢恩 卢恩文 卢恩字母	10517	-1
+ᛟ	R	卢恩文	Runic	卢恩文 othalan ethel o	runic letter othalan ethel o	runic rune 卢恩 卢恩文 卢恩字母	10518	-1
+ᛠ	R	卢恩文	Runic	卢恩文 ear	runic letter ear	runic rune 卢恩 卢恩文 卢恩字母	10519	-1
+ᛡ	R	卢恩文	Runic	卢恩文 ior	runic letter ior	runic rune 卢恩 卢恩文 卢恩字母	10520	-1
+ᛢ	R	卢恩文	Runic	卢恩文 cweorth	runic letter cweorth	runic rune 卢恩 卢恩文 卢恩字母	10521	-1
+ᛣ	R	卢恩文	Runic	卢恩文 calc	runic letter calc	runic rune 卢恩 卢恩文 卢恩字母	10522	-1
+ᛤ	R	卢恩文	Runic	卢恩文 cealc	runic letter cealc	runic rune 卢恩 卢恩文 卢恩字母	10523	-1
+ᛥ	R	卢恩文	Runic	卢恩文 stan	runic letter stan	runic rune 卢恩 卢恩文 卢恩字母	10524	-1
+ᛦ	R	卢恩文	Runic	卢恩文 long-branch-yr	runic letter long-branch-yr	runic rune 卢恩 卢恩文 卢恩字母	10525	-1
+ᛧ	R	卢恩文	Runic	卢恩文 short-twig-yr	runic letter short-twig-yr	runic rune 卢恩 卢恩文 卢恩字母	10526	-1
+ᛨ	R	卢恩文	Runic	卢恩文 icelandic-yr	runic letter icelandic-yr	runic rune 卢恩 卢恩文 卢恩字母	10527	-1
+ᛩ	R	卢恩文	Runic	卢恩文 q	runic letter q	runic rune 卢恩 卢恩文 卢恩字母	10528	-1
+ᛪ	R	卢恩文	Runic	卢恩文 x	runic letter x	runic rune 卢恩 卢恩文 卢恩字母	10529	-1
+ᛱ	R	卢恩文	Runic	卢恩文 k	runic letter k	runic rune 卢恩 卢恩文 卢恩字母	10530	-1
+ᛲ	R	卢恩文	Runic	卢恩文 sh	runic letter sh	runic rune 卢恩 卢恩文 卢恩字母	10531	-1
+ᛳ	R	卢恩文	Runic	卢恩文 oo	runic letter oo	runic rune 卢恩 卢恩文 卢恩字母	10532	-1
+ᛴ	R	卢恩文	Runic	卢恩文 franks casket os	runic letter franks casket os	runic rune 卢恩 卢恩文 卢恩字母	10533	-1
+ᛵ	R	卢恩文	Runic	卢恩文 franks casket is	runic letter franks casket is	runic rune 卢恩 卢恩文 卢恩字母	10534	-1
+ᛶ	R	卢恩文	Runic	卢恩文 franks casket eh	runic letter franks casket eh	runic rune 卢恩 卢恩文 卢恩字母	10535	-1
+ᛷ	R	卢恩文	Runic	卢恩文 franks casket ac	runic letter franks casket ac	runic rune 卢恩 卢恩文 卢恩字母	10536	-1
+ᛸ	R	卢恩文	Runic	卢恩文 franks casket aesc	runic letter franks casket aesc	runic rune 卢恩 卢恩文 卢恩字母	10537	-1

@@ -949,6 +949,40 @@ def addpuncts(entries, seen):
     addset(JP_PUNCT, "J", "日文常用标点", "Common Japanese Punctuation", "Japanese punctuation 日文常用标点 日文 标点")
 
 
+def addextras(entries, seen):
+    for a, b in ((0x1F300, 0x1F5FF), (0x1F680, 0x1F6FF), (0x1F900, 0x1F9FF)):
+        for cp in range(a, b + 1):
+            ch = chr(cp)
+            if unicodedata.category(ch) == "Cn" or not unicodedata.name(ch, ""):
+                continue
+            if ch in seen or ch + "\ufe0f" in seen or ch + "\ufe0e" in seen:
+                continue
+            nm = unicodedata.name(ch, "")
+            if "EMOJI MODIFIER" in nm or "EMOJI COMPONENT" in nm:
+                gzh, gen = "人物和身体", "People & Body"
+            else:
+                gzh, gen = "符号", "Symbols"
+            add_lang(entries, seen, ch, "e", gzh, gen, "", nm.lower(),
+                     "emoji 表情 象形 补充 pictograph symbol", dup=True)
+
+    for cp in range(0x1D300, 0x1D360):
+        ch = chr(cp)
+        nm = unicodedata.name(ch, "")
+        if not nm:
+            continue
+        add_lang(entries, seen, ch, "b", "卦象", "Hexagrams", "", nm.lower(),
+                 "太玄经 太玄 卦象 符号 tai xuan jing monogram digram trigram tetragram", dup=True)
+
+    for cp in list(range(0x16A0, 0x16EB)) + list(range(0x16F1, 0x16F9)):
+        ch = chr(cp)
+        nm = unicodedata.name(ch, "")
+        if not nm:
+            continue
+        zh = "卢恩文 " + nm.replace("RUNIC LETTER ", "").lower()
+        add_lang(entries, seen, ch, "R", "卢恩文", "Runic", zh, nm.lower(),
+                 "runic rune 卢恩 卢恩文 卢恩字母", dup=True)
+
+
 # 音标符号（IPA 国际音标 + 英语音标 DJ/KK）：在补充块之后追加，不影响通用符号原有的归属
 def main():
     entries = []
@@ -1045,6 +1079,7 @@ def main():
             e[3] = "Fullwidth ASCII"
 
     addpuncts(entries, seen)
+    addextras(entries, seen)
 
     # 中日韩兼容字符：从符号移到文字下的 K 类
     for e in entries:
