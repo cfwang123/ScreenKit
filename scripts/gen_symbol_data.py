@@ -785,12 +785,12 @@ def addlatin(entries, seen):
     # 全角英文字母：大写 A-Z、小写 a-z
     for cp in range(0xFF21, 0xFF3B):
         ch = chr(cp)
-        add(ch, "E", "全角英文字母", "Fullwidth English Letters",
-            "全角大写 " + ch, unicodedata.name(ch, "").lower(), "全角 英文 字母 大写 fullwidth english letter")
+        add(ch, "F", "全角ASCII", "Fullwidth ASCII",
+            "全角大写 " + ch, unicodedata.name(ch, "").lower(), "全角 ascii 英文 字母 大写 fullwidth letter")
     for cp in range(0xFF41, 0xFF5B):
         ch = chr(cp)
-        add(ch, "E", "全角英文字母", "Fullwidth English Letters",
-            "全角小写 " + ch, unicodedata.name(ch, "").lower(), "全角 英文 字母 小写 fullwidth english letter")
+        add(ch, "F", "全角ASCII", "Fullwidth ASCII",
+            "全角小写 " + ch, unicodedata.name(ch, "").lower(), "全角 ascii 英文 字母 小写 fullwidth letter")
 
     # 字母上下标（U+2070 块补齐的字母形式）
     for cp in (0x2071, 0x207F):
@@ -819,11 +819,11 @@ def addlatin(entries, seen):
                 "音标补充 " + ch, unicodedata.name(ch, "").lower(),
                 "ipa 国际音标 音标 补充 音标符号补充 phonetic extension")
 
-    # 数字：全角数字 ０-９
+    # 全角ASCII 里的全角数字 ０-９
     for cp in range(0xFF10, 0xFF1A):
         ch = chr(cp)
-        add(ch, "n", "全角数字", "Fullwidth Digits",
-            "全角数字" + str(cp - 0xFF10), unicodedata.name(ch, "").lower(), "全角 数字 fullwidth digit")
+        add(ch, "F", "全角ASCII", "Fullwidth ASCII",
+            "全角数字" + str(cp - 0xFF10), unicodedata.name(ch, "").lower(), "全角 ascii 全角数字 数字 fullwidth digit")
 
     # 日文假名：半角片假名（含长音符、浊音、半浊音符）
     for cp in range(0xFF66, 0xFFA0):
@@ -1001,6 +1001,13 @@ def main():
         if e[1] == "o":
             e[2] = "带圈字母数字"
             e[3] = "Enclosed Alphanumerics"
+
+    # 全角ASCII：把全角英文字母、数字、符号统一归到 F 类
+    for e in entries:
+        if len(e[0]) == 1 and 0xFF01 <= ord(e[0]) <= 0xFF5E:
+            e[1] = "F"
+            e[2] = "全角ASCII"
+            e[3] = "Fullwidth ASCII"
 
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         imgi = 0

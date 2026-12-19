@@ -74,6 +74,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Symbol panel: Japanese kana are now grouped by type (plain, small, voiced, semi-voiced) instead of interleaved by code point
 - Symbol panel: merge circled digits into a single group under Circled Numbers
 - Symbol panel: English letters now hold fullwidth Latin letters, super/subscript letters and regional indicators; add supplementary phonetics, fullwidth digits and halfwidth kana
+- Symbol panel: add Fullwidth ASCII category under Text and move fullwidth Latin letters, digits and symbols into it
 
 #### Fixed
 
@@ -97,6 +98,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 符号输入面板：日文假名改为按类型连续排列（清音、小假名、浊音、半浊音），不再按码位把小假名和浊音插在清音中间
 - 符号面板：带圈数字分类合并为一组，不再分带圈补充和装饰符号
 - 符号面板：英文字母改为全角英文字母、字母上下标与区域指示符；音标补入音标符号补充，数字补入全角数字，日文假名补入半角假名
+- 符号面板：文字下新增「全角ASCII」分类，全角英文、数字、符号统一移入
 
 #### 修复
 

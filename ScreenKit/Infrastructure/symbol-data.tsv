@@ -6331,38 +6331,38 @@ _	p	ASCII 符号	Basic Latin	下划线	LOW LINE		5168	-1
 ﹩	y	小写变体	Small Form Variants		SMALL DOLLAR SIGN		6330	-1
 ﹪	p	小写变体	Small Form Variants		SMALL PERCENT SIGN		6331	-1
 ﹫	p	小写变体	Small Form Variants		SMALL COMMERCIAL AT		6332	-1
-！	p	全角半角	Halfwidth and Fullwidth Forms	全角感叹号	FULLWIDTH EXCLAMATION MARK		6333	-1
-＂	p	全角半角	Halfwidth and Fullwidth Forms	全角双引号	FULLWIDTH QUOTATION MARK		6334	-1
-＃	p	全角半角	Halfwidth and Fullwidth Forms	全角井号	FULLWIDTH NUMBER SIGN		6335	-1
-＄	y	全角半角	Halfwidth and Fullwidth Forms	全角美元符号	FULLWIDTH DOLLAR SIGN		6336	-1
-％	p	全角半角	Halfwidth and Fullwidth Forms	全角百分号	FULLWIDTH PERCENT SIGN		6337	-1
-＆	p	全角半角	Halfwidth and Fullwidth Forms	全角和号	FULLWIDTH AMPERSAND		6338	-1
-＇	p	全角半角	Halfwidth and Fullwidth Forms	全角单引号	FULLWIDTH APOSTROPHE		6339	-1
-（	p	全角半角	Halfwidth and Fullwidth Forms	全角左圆括号	FULLWIDTH LEFT PARENTHESIS		6340	-1
-）	p	全角半角	Halfwidth and Fullwidth Forms	全角右圆括号	FULLWIDTH RIGHT PARENTHESIS		6341	-1
-＊	p	全角半角	Halfwidth and Fullwidth Forms	全角星号	FULLWIDTH ASTERISK		6342	-1
-＋	y	全角半角	Halfwidth and Fullwidth Forms	全角加号	FULLWIDTH PLUS SIGN		6343	-1
-，	p	全角半角	Halfwidth and Fullwidth Forms	全角逗号	FULLWIDTH COMMA		6344	-1
-－	p	全角半角	Halfwidth and Fullwidth Forms	全角连字符-减号	FULLWIDTH HYPHEN-MINUS		6345	-1
-．	p	全角半角	Halfwidth and Fullwidth Forms	全角句点	FULLWIDTH FULL STOP		6346	-1
-／	p	全角半角	Halfwidth and Fullwidth Forms	全角斜杠	FULLWIDTH SOLIDUS		6347	-1
-：	p	全角半角	Halfwidth and Fullwidth Forms	全角冒号	FULLWIDTH COLON		6348	-1
-；	p	全角半角	Halfwidth and Fullwidth Forms	全角分号	FULLWIDTH SEMICOLON		6349	-1
-＜	y	全角半角	Halfwidth and Fullwidth Forms	全角小于号	FULLWIDTH LESS-THAN SIGN		6350	-1
-＝	y	全角半角	Halfwidth and Fullwidth Forms	全角等号	FULLWIDTH EQUALS SIGN		6351	-1
-＞	y	全角半角	Halfwidth and Fullwidth Forms	全角大于号	FULLWIDTH GREATER-THAN SIGN		6352	-1
-？	p	全角半角	Halfwidth and Fullwidth Forms	全角问号	FULLWIDTH QUESTION MARK		6353	-1
-＠	p	全角半角	Halfwidth and Fullwidth Forms	全角艾特符号	FULLWIDTH COMMERCIAL AT		6354	-1
-［	p	全角半角	Halfwidth and Fullwidth Forms	全角左方括号	FULLWIDTH LEFT SQUARE BRACKET		6355	-1
-＼	p	全角半角	Halfwidth and Fullwidth Forms	全角反斜杠	FULLWIDTH REVERSE SOLIDUS		6356	-1
-］	p	全角半角	Halfwidth and Fullwidth Forms	全角右方括号	FULLWIDTH RIGHT SQUARE BRACKET		6357	-1
-＾	y	全角半角	Halfwidth and Fullwidth Forms	全角脱字符	FULLWIDTH CIRCUMFLEX ACCENT		6358	-1
-＿	p	全角半角	Halfwidth and Fullwidth Forms	全角下划线	FULLWIDTH LOW LINE		6359	-1
-｀	y	全角半角	Halfwidth and Fullwidth Forms	全角反引号	FULLWIDTH GRAVE ACCENT		6360	-1
-｛	p	全角半角	Halfwidth and Fullwidth Forms	全角左花括号	FULLWIDTH LEFT CURLY BRACKET		6361	-1
-｜	y	全角半角	Halfwidth and Fullwidth Forms	全角竖线	FULLWIDTH VERTICAL LINE		6362	-1
-｝	p	全角半角	Halfwidth and Fullwidth Forms	全角右花括号	FULLWIDTH RIGHT CURLY BRACKET		6363	-1
-～	y	全角半角	Halfwidth and Fullwidth Forms	全角波浪号	FULLWIDTH TILDE		6364	-1
+！	F	全角ASCII	Fullwidth ASCII	全角感叹号	FULLWIDTH EXCLAMATION MARK		6333	-1
+＂	F	全角ASCII	Fullwidth ASCII	全角双引号	FULLWIDTH QUOTATION MARK		6334	-1
+＃	F	全角ASCII	Fullwidth ASCII	全角井号	FULLWIDTH NUMBER SIGN		6335	-1
+＄	F	全角ASCII	Fullwidth ASCII	全角美元符号	FULLWIDTH DOLLAR SIGN		6336	-1
+％	F	全角ASCII	Fullwidth ASCII	全角百分号	FULLWIDTH PERCENT SIGN		6337	-1
+＆	F	全角ASCII	Fullwidth ASCII	全角和号	FULLWIDTH AMPERSAND		6338	-1
+＇	F	全角ASCII	Fullwidth ASCII	全角单引号	FULLWIDTH APOSTROPHE		6339	-1
+（	F	全角ASCII	Fullwidth ASCII	全角左圆括号	FULLWIDTH LEFT PARENTHESIS		6340	-1
+）	F	全角ASCII	Fullwidth ASCII	全角右圆括号	FULLWIDTH RIGHT PARENTHESIS		6341	-1
+＊	F	全角ASCII	Fullwidth ASCII	全角星号	FULLWIDTH ASTERISK		6342	-1
+＋	F	全角ASCII	Fullwidth ASCII	全角加号	FULLWIDTH PLUS SIGN		6343	-1
+，	F	全角ASCII	Fullwidth ASCII	全角逗号	FULLWIDTH COMMA		6344	-1
+－	F	全角ASCII	Fullwidth ASCII	全角连字符-减号	FULLWIDTH HYPHEN-MINUS		6345	-1
+．	F	全角ASCII	Fullwidth ASCII	全角句点	FULLWIDTH FULL STOP		6346	-1
+／	F	全角ASCII	Fullwidth ASCII	全角斜杠	FULLWIDTH SOLIDUS		6347	-1
+：	F	全角ASCII	Fullwidth ASCII	全角冒号	FULLWIDTH COLON		6348	-1
+；	F	全角ASCII	Fullwidth ASCII	全角分号	FULLWIDTH SEMICOLON		6349	-1
+＜	F	全角ASCII	Fullwidth ASCII	全角小于号	FULLWIDTH LESS-THAN SIGN		6350	-1
+＝	F	全角ASCII	Fullwidth ASCII	全角等号	FULLWIDTH EQUALS SIGN		6351	-1
+＞	F	全角ASCII	Fullwidth ASCII	全角大于号	FULLWIDTH GREATER-THAN SIGN		6352	-1
+？	F	全角ASCII	Fullwidth ASCII	全角问号	FULLWIDTH QUESTION MARK		6353	-1
+＠	F	全角ASCII	Fullwidth ASCII	全角艾特符号	FULLWIDTH COMMERCIAL AT		6354	-1
+［	F	全角ASCII	Fullwidth ASCII	全角左方括号	FULLWIDTH LEFT SQUARE BRACKET		6355	-1
+＼	F	全角ASCII	Fullwidth ASCII	全角反斜杠	FULLWIDTH REVERSE SOLIDUS		6356	-1
+］	F	全角ASCII	Fullwidth ASCII	全角右方括号	FULLWIDTH RIGHT SQUARE BRACKET		6357	-1
+＾	F	全角ASCII	Fullwidth ASCII	全角脱字符	FULLWIDTH CIRCUMFLEX ACCENT		6358	-1
+＿	F	全角ASCII	Fullwidth ASCII	全角下划线	FULLWIDTH LOW LINE		6359	-1
+｀	F	全角ASCII	Fullwidth ASCII	全角反引号	FULLWIDTH GRAVE ACCENT		6360	-1
+｛	F	全角ASCII	Fullwidth ASCII	全角左花括号	FULLWIDTH LEFT CURLY BRACKET		6361	-1
+｜	F	全角ASCII	Fullwidth ASCII	全角竖线	FULLWIDTH VERTICAL LINE		6362	-1
+｝	F	全角ASCII	Fullwidth ASCII	全角右花括号	FULLWIDTH RIGHT CURLY BRACKET		6363	-1
+～	F	全角ASCII	Fullwidth ASCII	全角波浪号	FULLWIDTH TILDE		6364	-1
 ｟	p	全角半角	Halfwidth and Fullwidth Forms		FULLWIDTH LEFT WHITE PARENTHESIS		6365	-1
 ｠	p	全角半角	Halfwidth and Fullwidth Forms		FULLWIDTH RIGHT WHITE PARENTHESIS		6366	-1
 ｡	p	全角半角	Halfwidth and Fullwidth Forms	全角句号	HALFWIDTH IDEOGRAPHIC FULL STOP		6367	-1
@@ -7225,58 +7225,58 @@ l	I	美式音标 KK 辅音	American KK Consonants	流音 l（light）	KK liquid 
 r	I	美式音标 KK 辅音	American KK Consonants	流音 r（red）	KK liquid r (red)	浊辅音 流音 辅音 kk 美式音标 英语音标 r	7224	-1
 j	I	美式音标 KK 辅音	American KK Consonants	半元音 j（yes）	KK semivowel j (yes)	浊辅音 半元音 辅音 kk 美式音标 英语音标 j	7225	-1
 w	I	美式音标 KK 辅音	American KK Consonants	半元音 w（we）	KK semivowel w (we)	浊辅音 半元音 辅音 kk 美式音标 英语音标 w	7226	-1
-Ａ	E	全角英文字母	Fullwidth English Letters	全角大写 Ａ	fullwidth latin capital letter a	全角 英文 字母 大写 fullwidth english letter	7227	-1
-Ｂ	E	全角英文字母	Fullwidth English Letters	全角大写 Ｂ	fullwidth latin capital letter b	全角 英文 字母 大写 fullwidth english letter	7228	-1
-Ｃ	E	全角英文字母	Fullwidth English Letters	全角大写 Ｃ	fullwidth latin capital letter c	全角 英文 字母 大写 fullwidth english letter	7229	-1
-Ｄ	E	全角英文字母	Fullwidth English Letters	全角大写 Ｄ	fullwidth latin capital letter d	全角 英文 字母 大写 fullwidth english letter	7230	-1
-Ｅ	E	全角英文字母	Fullwidth English Letters	全角大写 Ｅ	fullwidth latin capital letter e	全角 英文 字母 大写 fullwidth english letter	7231	-1
-Ｆ	E	全角英文字母	Fullwidth English Letters	全角大写 Ｆ	fullwidth latin capital letter f	全角 英文 字母 大写 fullwidth english letter	7232	-1
-Ｇ	E	全角英文字母	Fullwidth English Letters	全角大写 Ｇ	fullwidth latin capital letter g	全角 英文 字母 大写 fullwidth english letter	7233	-1
-Ｈ	E	全角英文字母	Fullwidth English Letters	全角大写 Ｈ	fullwidth latin capital letter h	全角 英文 字母 大写 fullwidth english letter	7234	-1
-Ｉ	E	全角英文字母	Fullwidth English Letters	全角大写 Ｉ	fullwidth latin capital letter i	全角 英文 字母 大写 fullwidth english letter	7235	-1
-Ｊ	E	全角英文字母	Fullwidth English Letters	全角大写 Ｊ	fullwidth latin capital letter j	全角 英文 字母 大写 fullwidth english letter	7236	-1
-Ｋ	E	全角英文字母	Fullwidth English Letters	全角大写 Ｋ	fullwidth latin capital letter k	全角 英文 字母 大写 fullwidth english letter	7237	-1
-Ｌ	E	全角英文字母	Fullwidth English Letters	全角大写 Ｌ	fullwidth latin capital letter l	全角 英文 字母 大写 fullwidth english letter	7238	-1
-Ｍ	E	全角英文字母	Fullwidth English Letters	全角大写 Ｍ	fullwidth latin capital letter m	全角 英文 字母 大写 fullwidth english letter	7239	-1
-Ｎ	E	全角英文字母	Fullwidth English Letters	全角大写 Ｎ	fullwidth latin capital letter n	全角 英文 字母 大写 fullwidth english letter	7240	-1
-Ｏ	E	全角英文字母	Fullwidth English Letters	全角大写 Ｏ	fullwidth latin capital letter o	全角 英文 字母 大写 fullwidth english letter	7241	-1
-Ｐ	E	全角英文字母	Fullwidth English Letters	全角大写 Ｐ	fullwidth latin capital letter p	全角 英文 字母 大写 fullwidth english letter	7242	-1
-Ｑ	E	全角英文字母	Fullwidth English Letters	全角大写 Ｑ	fullwidth latin capital letter q	全角 英文 字母 大写 fullwidth english letter	7243	-1
-Ｒ	E	全角英文字母	Fullwidth English Letters	全角大写 Ｒ	fullwidth latin capital letter r	全角 英文 字母 大写 fullwidth english letter	7244	-1
-Ｓ	E	全角英文字母	Fullwidth English Letters	全角大写 Ｓ	fullwidth latin capital letter s	全角 英文 字母 大写 fullwidth english letter	7245	-1
-Ｔ	E	全角英文字母	Fullwidth English Letters	全角大写 Ｔ	fullwidth latin capital letter t	全角 英文 字母 大写 fullwidth english letter	7246	-1
-Ｕ	E	全角英文字母	Fullwidth English Letters	全角大写 Ｕ	fullwidth latin capital letter u	全角 英文 字母 大写 fullwidth english letter	7247	-1
-Ｖ	E	全角英文字母	Fullwidth English Letters	全角大写 Ｖ	fullwidth latin capital letter v	全角 英文 字母 大写 fullwidth english letter	7248	-1
-Ｗ	E	全角英文字母	Fullwidth English Letters	全角大写 Ｗ	fullwidth latin capital letter w	全角 英文 字母 大写 fullwidth english letter	7249	-1
-Ｘ	E	全角英文字母	Fullwidth English Letters	全角大写 Ｘ	fullwidth latin capital letter x	全角 英文 字母 大写 fullwidth english letter	7250	-1
-Ｙ	E	全角英文字母	Fullwidth English Letters	全角大写 Ｙ	fullwidth latin capital letter y	全角 英文 字母 大写 fullwidth english letter	7251	-1
-Ｚ	E	全角英文字母	Fullwidth English Letters	全角大写 Ｚ	fullwidth latin capital letter z	全角 英文 字母 大写 fullwidth english letter	7252	-1
-ａ	E	全角英文字母	Fullwidth English Letters	全角小写 ａ	fullwidth latin small letter a	全角 英文 字母 小写 fullwidth english letter	7253	-1
-ｂ	E	全角英文字母	Fullwidth English Letters	全角小写 ｂ	fullwidth latin small letter b	全角 英文 字母 小写 fullwidth english letter	7254	-1
-ｃ	E	全角英文字母	Fullwidth English Letters	全角小写 ｃ	fullwidth latin small letter c	全角 英文 字母 小写 fullwidth english letter	7255	-1
-ｄ	E	全角英文字母	Fullwidth English Letters	全角小写 ｄ	fullwidth latin small letter d	全角 英文 字母 小写 fullwidth english letter	7256	-1
-ｅ	E	全角英文字母	Fullwidth English Letters	全角小写 ｅ	fullwidth latin small letter e	全角 英文 字母 小写 fullwidth english letter	7257	-1
-ｆ	E	全角英文字母	Fullwidth English Letters	全角小写 ｆ	fullwidth latin small letter f	全角 英文 字母 小写 fullwidth english letter	7258	-1
-ｇ	E	全角英文字母	Fullwidth English Letters	全角小写 ｇ	fullwidth latin small letter g	全角 英文 字母 小写 fullwidth english letter	7259	-1
-ｈ	E	全角英文字母	Fullwidth English Letters	全角小写 ｈ	fullwidth latin small letter h	全角 英文 字母 小写 fullwidth english letter	7260	-1
-ｉ	E	全角英文字母	Fullwidth English Letters	全角小写 ｉ	fullwidth latin small letter i	全角 英文 字母 小写 fullwidth english letter	7261	-1
-ｊ	E	全角英文字母	Fullwidth English Letters	全角小写 ｊ	fullwidth latin small letter j	全角 英文 字母 小写 fullwidth english letter	7262	-1
-ｋ	E	全角英文字母	Fullwidth English Letters	全角小写 ｋ	fullwidth latin small letter k	全角 英文 字母 小写 fullwidth english letter	7263	-1
-ｌ	E	全角英文字母	Fullwidth English Letters	全角小写 ｌ	fullwidth latin small letter l	全角 英文 字母 小写 fullwidth english letter	7264	-1
-ｍ	E	全角英文字母	Fullwidth English Letters	全角小写 ｍ	fullwidth latin small letter m	全角 英文 字母 小写 fullwidth english letter	7265	-1
-ｎ	E	全角英文字母	Fullwidth English Letters	全角小写 ｎ	fullwidth latin small letter n	全角 英文 字母 小写 fullwidth english letter	7266	-1
-ｏ	E	全角英文字母	Fullwidth English Letters	全角小写 ｏ	fullwidth latin small letter o	全角 英文 字母 小写 fullwidth english letter	7267	-1
-ｐ	E	全角英文字母	Fullwidth English Letters	全角小写 ｐ	fullwidth latin small letter p	全角 英文 字母 小写 fullwidth english letter	7268	-1
-ｑ	E	全角英文字母	Fullwidth English Letters	全角小写 ｑ	fullwidth latin small letter q	全角 英文 字母 小写 fullwidth english letter	7269	-1
-ｒ	E	全角英文字母	Fullwidth English Letters	全角小写 ｒ	fullwidth latin small letter r	全角 英文 字母 小写 fullwidth english letter	7270	-1
-ｓ	E	全角英文字母	Fullwidth English Letters	全角小写 ｓ	fullwidth latin small letter s	全角 英文 字母 小写 fullwidth english letter	7271	-1
-ｔ	E	全角英文字母	Fullwidth English Letters	全角小写 ｔ	fullwidth latin small letter t	全角 英文 字母 小写 fullwidth english letter	7272	-1
-ｕ	E	全角英文字母	Fullwidth English Letters	全角小写 ｕ	fullwidth latin small letter u	全角 英文 字母 小写 fullwidth english letter	7273	-1
-ｖ	E	全角英文字母	Fullwidth English Letters	全角小写 ｖ	fullwidth latin small letter v	全角 英文 字母 小写 fullwidth english letter	7274	-1
-ｗ	E	全角英文字母	Fullwidth English Letters	全角小写 ｗ	fullwidth latin small letter w	全角 英文 字母 小写 fullwidth english letter	7275	-1
-ｘ	E	全角英文字母	Fullwidth English Letters	全角小写 ｘ	fullwidth latin small letter x	全角 英文 字母 小写 fullwidth english letter	7276	-1
-ｙ	E	全角英文字母	Fullwidth English Letters	全角小写 ｙ	fullwidth latin small letter y	全角 英文 字母 小写 fullwidth english letter	7277	-1
-ｚ	E	全角英文字母	Fullwidth English Letters	全角小写 ｚ	fullwidth latin small letter z	全角 英文 字母 小写 fullwidth english letter	7278	-1
+Ａ	F	全角ASCII	Fullwidth ASCII	全角大写 Ａ	fullwidth latin capital letter a	全角 ascii 英文 字母 大写 fullwidth letter	7227	-1
+Ｂ	F	全角ASCII	Fullwidth ASCII	全角大写 Ｂ	fullwidth latin capital letter b	全角 ascii 英文 字母 大写 fullwidth letter	7228	-1
+Ｃ	F	全角ASCII	Fullwidth ASCII	全角大写 Ｃ	fullwidth latin capital letter c	全角 ascii 英文 字母 大写 fullwidth letter	7229	-1
+Ｄ	F	全角ASCII	Fullwidth ASCII	全角大写 Ｄ	fullwidth latin capital letter d	全角 ascii 英文 字母 大写 fullwidth letter	7230	-1
+Ｅ	F	全角ASCII	Fullwidth ASCII	全角大写 Ｅ	fullwidth latin capital letter e	全角 ascii 英文 字母 大写 fullwidth letter	7231	-1
+Ｆ	F	全角ASCII	Fullwidth ASCII	全角大写 Ｆ	fullwidth latin capital letter f	全角 ascii 英文 字母 大写 fullwidth letter	7232	-1
+Ｇ	F	全角ASCII	Fullwidth ASCII	全角大写 Ｇ	fullwidth latin capital letter g	全角 ascii 英文 字母 大写 fullwidth letter	7233	-1
+Ｈ	F	全角ASCII	Fullwidth ASCII	全角大写 Ｈ	fullwidth latin capital letter h	全角 ascii 英文 字母 大写 fullwidth letter	7234	-1
+Ｉ	F	全角ASCII	Fullwidth ASCII	全角大写 Ｉ	fullwidth latin capital letter i	全角 ascii 英文 字母 大写 fullwidth letter	7235	-1
+Ｊ	F	全角ASCII	Fullwidth ASCII	全角大写 Ｊ	fullwidth latin capital letter j	全角 ascii 英文 字母 大写 fullwidth letter	7236	-1
+Ｋ	F	全角ASCII	Fullwidth ASCII	全角大写 Ｋ	fullwidth latin capital letter k	全角 ascii 英文 字母 大写 fullwidth letter	7237	-1
+Ｌ	F	全角ASCII	Fullwidth ASCII	全角大写 Ｌ	fullwidth latin capital letter l	全角 ascii 英文 字母 大写 fullwidth letter	7238	-1
+Ｍ	F	全角ASCII	Fullwidth ASCII	全角大写 Ｍ	fullwidth latin capital letter m	全角 ascii 英文 字母 大写 fullwidth letter	7239	-1
+Ｎ	F	全角ASCII	Fullwidth ASCII	全角大写 Ｎ	fullwidth latin capital letter n	全角 ascii 英文 字母 大写 fullwidth letter	7240	-1
+Ｏ	F	全角ASCII	Fullwidth ASCII	全角大写 Ｏ	fullwidth latin capital letter o	全角 ascii 英文 字母 大写 fullwidth letter	7241	-1
+Ｐ	F	全角ASCII	Fullwidth ASCII	全角大写 Ｐ	fullwidth latin capital letter p	全角 ascii 英文 字母 大写 fullwidth letter	7242	-1
+Ｑ	F	全角ASCII	Fullwidth ASCII	全角大写 Ｑ	fullwidth latin capital letter q	全角 ascii 英文 字母 大写 fullwidth letter	7243	-1
+Ｒ	F	全角ASCII	Fullwidth ASCII	全角大写 Ｒ	fullwidth latin capital letter r	全角 ascii 英文 字母 大写 fullwidth letter	7244	-1
+Ｓ	F	全角ASCII	Fullwidth ASCII	全角大写 Ｓ	fullwidth latin capital letter s	全角 ascii 英文 字母 大写 fullwidth letter	7245	-1
+Ｔ	F	全角ASCII	Fullwidth ASCII	全角大写 Ｔ	fullwidth latin capital letter t	全角 ascii 英文 字母 大写 fullwidth letter	7246	-1
+Ｕ	F	全角ASCII	Fullwidth ASCII	全角大写 Ｕ	fullwidth latin capital letter u	全角 ascii 英文 字母 大写 fullwidth letter	7247	-1
+Ｖ	F	全角ASCII	Fullwidth ASCII	全角大写 Ｖ	fullwidth latin capital letter v	全角 ascii 英文 字母 大写 fullwidth letter	7248	-1
+Ｗ	F	全角ASCII	Fullwidth ASCII	全角大写 Ｗ	fullwidth latin capital letter w	全角 ascii 英文 字母 大写 fullwidth letter	7249	-1
+Ｘ	F	全角ASCII	Fullwidth ASCII	全角大写 Ｘ	fullwidth latin capital letter x	全角 ascii 英文 字母 大写 fullwidth letter	7250	-1
+Ｙ	F	全角ASCII	Fullwidth ASCII	全角大写 Ｙ	fullwidth latin capital letter y	全角 ascii 英文 字母 大写 fullwidth letter	7251	-1
+Ｚ	F	全角ASCII	Fullwidth ASCII	全角大写 Ｚ	fullwidth latin capital letter z	全角 ascii 英文 字母 大写 fullwidth letter	7252	-1
+ａ	F	全角ASCII	Fullwidth ASCII	全角小写 ａ	fullwidth latin small letter a	全角 ascii 英文 字母 小写 fullwidth letter	7253	-1
+ｂ	F	全角ASCII	Fullwidth ASCII	全角小写 ｂ	fullwidth latin small letter b	全角 ascii 英文 字母 小写 fullwidth letter	7254	-1
+ｃ	F	全角ASCII	Fullwidth ASCII	全角小写 ｃ	fullwidth latin small letter c	全角 ascii 英文 字母 小写 fullwidth letter	7255	-1
+ｄ	F	全角ASCII	Fullwidth ASCII	全角小写 ｄ	fullwidth latin small letter d	全角 ascii 英文 字母 小写 fullwidth letter	7256	-1
+ｅ	F	全角ASCII	Fullwidth ASCII	全角小写 ｅ	fullwidth latin small letter e	全角 ascii 英文 字母 小写 fullwidth letter	7257	-1
+ｆ	F	全角ASCII	Fullwidth ASCII	全角小写 ｆ	fullwidth latin small letter f	全角 ascii 英文 字母 小写 fullwidth letter	7258	-1
+ｇ	F	全角ASCII	Fullwidth ASCII	全角小写 ｇ	fullwidth latin small letter g	全角 ascii 英文 字母 小写 fullwidth letter	7259	-1
+ｈ	F	全角ASCII	Fullwidth ASCII	全角小写 ｈ	fullwidth latin small letter h	全角 ascii 英文 字母 小写 fullwidth letter	7260	-1
+ｉ	F	全角ASCII	Fullwidth ASCII	全角小写 ｉ	fullwidth latin small letter i	全角 ascii 英文 字母 小写 fullwidth letter	7261	-1
+ｊ	F	全角ASCII	Fullwidth ASCII	全角小写 ｊ	fullwidth latin small letter j	全角 ascii 英文 字母 小写 fullwidth letter	7262	-1
+ｋ	F	全角ASCII	Fullwidth ASCII	全角小写 ｋ	fullwidth latin small letter k	全角 ascii 英文 字母 小写 fullwidth letter	7263	-1
+ｌ	F	全角ASCII	Fullwidth ASCII	全角小写 ｌ	fullwidth latin small letter l	全角 ascii 英文 字母 小写 fullwidth letter	7264	-1
+ｍ	F	全角ASCII	Fullwidth ASCII	全角小写 ｍ	fullwidth latin small letter m	全角 ascii 英文 字母 小写 fullwidth letter	7265	-1
+ｎ	F	全角ASCII	Fullwidth ASCII	全角小写 ｎ	fullwidth latin small letter n	全角 ascii 英文 字母 小写 fullwidth letter	7266	-1
+ｏ	F	全角ASCII	Fullwidth ASCII	全角小写 ｏ	fullwidth latin small letter o	全角 ascii 英文 字母 小写 fullwidth letter	7267	-1
+ｐ	F	全角ASCII	Fullwidth ASCII	全角小写 ｐ	fullwidth latin small letter p	全角 ascii 英文 字母 小写 fullwidth letter	7268	-1
+ｑ	F	全角ASCII	Fullwidth ASCII	全角小写 ｑ	fullwidth latin small letter q	全角 ascii 英文 字母 小写 fullwidth letter	7269	-1
+ｒ	F	全角ASCII	Fullwidth ASCII	全角小写 ｒ	fullwidth latin small letter r	全角 ascii 英文 字母 小写 fullwidth letter	7270	-1
+ｓ	F	全角ASCII	Fullwidth ASCII	全角小写 ｓ	fullwidth latin small letter s	全角 ascii 英文 字母 小写 fullwidth letter	7271	-1
+ｔ	F	全角ASCII	Fullwidth ASCII	全角小写 ｔ	fullwidth latin small letter t	全角 ascii 英文 字母 小写 fullwidth letter	7272	-1
+ｕ	F	全角ASCII	Fullwidth ASCII	全角小写 ｕ	fullwidth latin small letter u	全角 ascii 英文 字母 小写 fullwidth letter	7273	-1
+ｖ	F	全角ASCII	Fullwidth ASCII	全角小写 ｖ	fullwidth latin small letter v	全角 ascii 英文 字母 小写 fullwidth letter	7274	-1
+ｗ	F	全角ASCII	Fullwidth ASCII	全角小写 ｗ	fullwidth latin small letter w	全角 ascii 英文 字母 小写 fullwidth letter	7275	-1
+ｘ	F	全角ASCII	Fullwidth ASCII	全角小写 ｘ	fullwidth latin small letter x	全角 ascii 英文 字母 小写 fullwidth letter	7276	-1
+ｙ	F	全角ASCII	Fullwidth ASCII	全角小写 ｙ	fullwidth latin small letter y	全角 ascii 英文 字母 小写 fullwidth letter	7277	-1
+ｚ	F	全角ASCII	Fullwidth ASCII	全角小写 ｚ	fullwidth latin small letter z	全角 ascii 英文 字母 小写 fullwidth letter	7278	-1
 ⁱ	E	字母上下标	Letter Super/Subscripts	上标字母 ⁱ	superscript latin small letter i	上标 下标 字母 superscript latin letter	7279	-1
 ⁿ	E	字母上下标	Letter Super/Subscripts	上标字母 ⁿ	superscript latin small letter n	上标 下标 字母 superscript latin letter	7280	-1
 ₐ	E	字母上下标	Letter Super/Subscripts	下标字母 ₐ	latin subscript small letter a	上标 下标 字母 subscript latin letter	7281	-1
@@ -7510,16 +7510,16 @@ w	I	美式音标 KK 辅音	American KK Consonants	半元音 w（we）	KK semivow
 ᶽ	I	音标符号补充	Phonetic Extensions	音标补充 ᶽ	modifier letter small z with curl	ipa 国际音标 音标 补充 音标符号补充 phonetic extension	7509	-1
 ᶾ	I	音标符号补充	Phonetic Extensions	音标补充 ᶾ	modifier letter small ezh	ipa 国际音标 音标 补充 音标符号补充 phonetic extension	7510	-1
 ᶿ	I	音标符号补充	Phonetic Extensions	音标补充 ᶿ	modifier letter small theta	ipa 国际音标 音标 补充 音标符号补充 phonetic extension	7511	-1
-０	n	全角数字	Fullwidth Digits	全角数字0	fullwidth digit zero	全角 数字 fullwidth digit	7512	-1
-１	n	全角数字	Fullwidth Digits	全角数字1	fullwidth digit one	全角 数字 fullwidth digit	7513	-1
-２	n	全角数字	Fullwidth Digits	全角数字2	fullwidth digit two	全角 数字 fullwidth digit	7514	-1
-３	n	全角数字	Fullwidth Digits	全角数字3	fullwidth digit three	全角 数字 fullwidth digit	7515	-1
-４	n	全角数字	Fullwidth Digits	全角数字4	fullwidth digit four	全角 数字 fullwidth digit	7516	-1
-５	n	全角数字	Fullwidth Digits	全角数字5	fullwidth digit five	全角 数字 fullwidth digit	7517	-1
-６	n	全角数字	Fullwidth Digits	全角数字6	fullwidth digit six	全角 数字 fullwidth digit	7518	-1
-７	n	全角数字	Fullwidth Digits	全角数字7	fullwidth digit seven	全角 数字 fullwidth digit	7519	-1
-８	n	全角数字	Fullwidth Digits	全角数字8	fullwidth digit eight	全角 数字 fullwidth digit	7520	-1
-９	n	全角数字	Fullwidth Digits	全角数字9	fullwidth digit nine	全角 数字 fullwidth digit	7521	-1
+０	F	全角ASCII	Fullwidth ASCII	全角数字0	fullwidth digit zero	全角 ascii 全角数字 数字 fullwidth digit	7512	-1
+１	F	全角ASCII	Fullwidth ASCII	全角数字1	fullwidth digit one	全角 ascii 全角数字 数字 fullwidth digit	7513	-1
+２	F	全角ASCII	Fullwidth ASCII	全角数字2	fullwidth digit two	全角 ascii 全角数字 数字 fullwidth digit	7514	-1
+３	F	全角ASCII	Fullwidth ASCII	全角数字3	fullwidth digit three	全角 ascii 全角数字 数字 fullwidth digit	7515	-1
+４	F	全角ASCII	Fullwidth ASCII	全角数字4	fullwidth digit four	全角 ascii 全角数字 数字 fullwidth digit	7516	-1
+５	F	全角ASCII	Fullwidth ASCII	全角数字5	fullwidth digit five	全角 ascii 全角数字 数字 fullwidth digit	7517	-1
+６	F	全角ASCII	Fullwidth ASCII	全角数字6	fullwidth digit six	全角 ascii 全角数字 数字 fullwidth digit	7518	-1
+７	F	全角ASCII	Fullwidth ASCII	全角数字7	fullwidth digit seven	全角 ascii 全角数字 数字 fullwidth digit	7519	-1
+８	F	全角ASCII	Fullwidth ASCII	全角数字8	fullwidth digit eight	全角 ascii 全角数字 数字 fullwidth digit	7520	-1
+９	F	全角ASCII	Fullwidth ASCII	全角数字9	fullwidth digit nine	全角 ascii 全角数字 数字 fullwidth digit	7521	-1
 ｦ	k	半角假名	Halfwidth Kana	半角假名 ｦ	halfwidth katakana letter wo	japanese kana katakana halfwidth 半角 假名 片假名	7522	-1
 ｧ	k	半角假名	Halfwidth Kana	半角假名 ｧ	halfwidth katakana letter small a	japanese kana katakana halfwidth 半角 假名 片假名	7523	-1
 ｨ	k	半角假名	Halfwidth Kana	半角假名 ｨ	halfwidth katakana letter small i	japanese kana katakana halfwidth 半角 假名 片假名	7524	-1
