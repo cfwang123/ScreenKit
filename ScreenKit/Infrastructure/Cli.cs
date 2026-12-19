@@ -8992,11 +8992,12 @@ INSERT INTO ja_word(reading,text,rank) VALUES('きょう','今日',1);";
 		Out("=== 符号面板 --test-symbol-panel ===");
 		Out("font=" + EmojiFont.Source);
 		Out($"items={SymbolCatalog.Items.Count} hidden={SymbolCatalog.HiddenCount} cover={GlyphCoverage.Count}");
+		Out($"groups={SymbolCatalog.Groups.Count} children={SymbolCatalog.Groups.Sum(g => g.Children.Length)}");
 		if (string.IsNullOrEmpty(png)) png = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "symbol-panel.png");
-		var w = new SymbolWindow { Width = 460, Height = 430, ShowInTaskbar = false };
+		var w = new SymbolWindow { Width = 620, Height = 490, ShowInTaskbar = false };
 		try {
 			w.ShowPanel();
-			w.cbcatemoji.IsChecked = true;
+			w.SelectGroup("emoji", 0);
 			w.UpdateLayout();
 			w.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle);
 			w.UpdateLayout();
@@ -11499,7 +11500,6 @@ sealed class CliZeroStream : Stream {
 	public override void SetLength(long value) => throw new NotSupportedException();
 	public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
 }
-
 
 
 

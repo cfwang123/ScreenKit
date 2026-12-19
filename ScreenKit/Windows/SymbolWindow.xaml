@@ -1,26 +1,26 @@
 <Window x:Class="ScreenKit.SymbolWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="符号输入" Width="460" Height="430" MinWidth="380" MinHeight="380"
+        Title="符号输入" Width="620" Height="490" MinWidth="540" MinHeight="430"
         WindowStyle="ToolWindow" ShowInTaskbar="False" Topmost="True" ShowActivated="False"
         ResizeMode="CanResizeWithGrip" Background="{StaticResource BgApp}"
         FontFamily="Segoe UI, Microsoft YaHei UI"
         AutomationProperties.AutomationId="symbol.panel">
 	<Window.Resources>
 		<Style x:Key="SymTabV" TargetType="RadioButton">
-			<Setter Property="Height" Value="30"/>
+			<Setter Property="Height" Value="29"/>
 			<Setter Property="Margin" Value="0,0,0,1"/>
-			<Setter Property="Padding" Value="7,0"/>
+			<Setter Property="Padding" Value="6,0"/>
 			<Setter Property="FontSize" Value="12"/>
 			<Setter Property="Cursor" Value="Hand"/>
 			<Setter Property="Foreground" Value="{StaticResource TextMuted}"/>
 			<Setter Property="Focusable" Value="False"/>
-			<Setter Property="HorizontalContentAlignment" Value="Left"/>
+			<Setter Property="HorizontalContentAlignment" Value="Stretch"/>
 			<Setter Property="Template">
 				<Setter.Value>
 					<ControlTemplate TargetType="RadioButton">
 						<Border x:Name="bd" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}">
-							<ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+							<ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
 						</Border>
 						<ControlTemplate.Triggers>
 							<Trigger Property="IsChecked" Value="True">
@@ -39,12 +39,12 @@
 				</Setter.Value>
 			</Setter>
 		</Style>
-
 	</Window.Resources>
 
 	<Grid Margin="6,5,6,5">
 		<Grid.ColumnDefinitions>
-			<ColumnDefinition Width="96"/>
+			<ColumnDefinition Width="90"/>
+			<ColumnDefinition Width="116"/>
 			<ColumnDefinition Width="*"/>
 		</Grid.ColumnDefinitions>
 		<Grid.RowDefinitions>
@@ -54,77 +54,32 @@
 			<RowDefinition Height="Auto"/>
 		</Grid.RowDefinitions>
 
-		<Border Grid.Column="0" Grid.RowSpan="4" BorderBrush="{StaticResource BorderSoft}"
-		        BorderThickness="0,0,1,0" Margin="0,0,6,0" Padding="0,0,3,0">
-			<ScrollViewer x:Name="catscroll" VerticalScrollBarVisibility="Auto"
-			              HorizontalScrollBarVisibility="Disabled" Focusable="False"
-			              PanningMode="VerticalOnly">
-			<StackPanel>
-				<RadioButton x:Name="cbcatsfav" GroupName="symcat" Tag="f" Content="收藏"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.fav"/>
-				<RadioButton x:Name="cbcatall" GroupName="symcat" Tag=" " IsChecked="True" Content="全部"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.all"/>
-				<RadioButton x:Name="cbcatemoji" GroupName="symcat" Tag="e" Content="表情"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.emoji"/>
-				<RadioButton x:Name="cbcatsymbol" GroupName="symcat" Tag="y" Content="符号"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.symbol"/>
-				<RadioButton x:Name="cbcatnumber" GroupName="symcat" Tag="n" Content="数字"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.number"/>
-				<RadioButton x:Name="cbcatpunct" GroupName="symcat" Tag="p" Content="标点"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.punct"/>
-				<RadioButton x:Name="cbcatpinyin" GroupName="symcat" Tag="a" Content="拼音"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.pinyin"/>
-				<RadioButton x:Name="cbcatgreek" GroupName="symcat" Tag="g" Content="希腊字母"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.greek"/>
-				<RadioButton x:Name="cbcatviet" GroupName="symcat" Tag="v" Content="越南语"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.viet"/>
-				<RadioButton x:Name="cbcatthai" GroupName="symcat" Tag="t" Content="泰语"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.thai"/>
-				<RadioButton x:Name="cbcatrus" GroupName="symcat" Tag="r" Content="俄语"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.rus"/>
-				<RadioButton x:Name="cbcatkana" GroupName="symcat" Tag="k" Content="日文假名"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.kana"/>
-				<RadioButton x:Name="cbcatzhuyin" GroupName="symcat" Tag="z" Content="注音符号"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.zhuyin"/>
-				<RadioButton x:Name="cbcatphonetic" GroupName="symcat" Tag="I" Content="音标符号"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.phonetic"/>
-				<RadioButton x:Name="cbcatunit" GroupName="symcat" Tag="u" Content="单位"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.unit"/>
-				<RadioButton x:Name="cbcatcur" GroupName="symcat" Tag="c" Content="货币"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.currency"/>
-				<RadioButton x:Name="cbcatfrac" GroupName="symcat" Tag="q" Content="分数"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.fraction"/>
-				<RadioButton x:Name="cbcatcircle" GroupName="symcat" Tag="o" Content="带圈数字"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.circled"/>
-				<RadioButton x:Name="cbcatsupsub" GroupName="symcat" Tag="i" Content="上下标"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.supsub"/>
-				<RadioButton x:Name="cbcatenclosed" GroupName="symcat" Tag="l" Content="带圈文字"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.enclosed"/>
-				<RadioButton x:Name="cbcatmath" GroupName="symcat" Tag="m" Content="数学"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.math"/>
-				<RadioButton x:Name="cbcatarrow" GroupName="symcat" Tag="h" Content="箭头"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.arrow"/>
-				<RadioButton x:Name="cbcatshape" GroupName="symcat" Tag="s" Content="形状"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.shape"/>
-				<RadioButton x:Name="cbcatstar" GroupName="symcat" Tag="A" Content="星形装饰"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.star"/>
-				<RadioButton x:Name="cbcatweather" GroupName="symcat" Tag="w" Content="天气"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.weather"/>
-				<RadioButton x:Name="cbcatzodiac" GroupName="symcat" Tag="Z" Content="星座"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.zodiac"/>
-				<RadioButton x:Name="cbcatbagua" GroupName="symcat" Tag="b" Content="卦象"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.bagua"/>
-				<RadioButton x:Name="cbcatbox" GroupName="symcat" Tag="d" Content="制表符"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.box"/>
-				<RadioButton x:Name="cbcattech" GroupName="symcat" Tag="x" Content="技术符号"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.tech"/>
-				<RadioButton x:Name="cbcatplay" GroupName="symcat" Tag="j" Content="棋牌"
-				             Style="{StaticResource SymTabV}" Click="oncat" AutomationProperties.AutomationId="symbol.cat.play"/>
-			</StackPanel>
-			</ScrollViewer>
+		<Border Grid.Column="0" Grid.ColumnSpan="2" Grid.RowSpan="4" BorderBrush="{StaticResource BorderSoft}"
+		        BorderThickness="0,0,1,0" Margin="0,0,6,0" Padding="0,0,5,0">
+			<Grid>
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="90"/>
+					<ColumnDefinition Width="*"/>
+				</Grid.ColumnDefinitions>
+				<ScrollViewer x:Name="catscroll1" Grid.Column="0" VerticalScrollBarVisibility="Auto"
+				              HorizontalScrollBarVisibility="Disabled" Focusable="False"
+				              PanningMode="VerticalOnly">
+					<StackPanel x:Name="l1panel"/>
+				</ScrollViewer>
+				<Border Grid.Column="0" HorizontalAlignment="Right" Width="1" Margin="0,2,0,2"
+				        Background="{StaticResource BorderSoft}"/>
+				<ScrollViewer x:Name="catscroll2" Grid.Column="1" Margin="5,0,0,0" VerticalScrollBarVisibility="Auto"
+				              HorizontalScrollBarVisibility="Disabled" Focusable="False"
+				              PanningMode="VerticalOnly">
+					<StackPanel x:Name="l2panel"/>
+				</ScrollViewer>
+				<TextBlock x:Name="l2hint" Grid.Column="1" Panel.ZIndex="1" Margin="11,10,4,0"
+				           FontSize="10.5" Foreground="{StaticResource TextMuted}"
+				           TextWrapping="Wrap" Visibility="Collapsed"/>
+			</Grid>
 		</Border>
 
-		<Border Grid.Column="1" Grid.Row="0" Background="{StaticResource BgPanel}" BorderBrush="{StaticResource BorderSoft}"
+		<Border Grid.Column="2" Grid.Row="0" Background="{StaticResource BgPanel}" BorderBrush="{StaticResource BorderSoft}"
 		        BorderThickness="1" CornerRadius="7" Margin="0,0,0,3" Height="30">
 			<Grid>
 				<TextBox x:Name="esearch" BorderThickness="0" Background="Transparent" Padding="8,3"
@@ -138,16 +93,16 @@
 			</Grid>
 		</Border>
 
-		<TextBlock x:Name="lbcount" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Right"
+		<TextBlock x:Name="lbcount" Grid.Column="2" Grid.Row="1" HorizontalAlignment="Right"
 		           Foreground="{StaticResource TextMuted}" FontSize="9.5" Margin="0,0,2,2"/>
 
-		<Grid x:Name="lgrid" Grid.Column="1" Grid.Row="2">
+		<Grid x:Name="lgrid" Grid.Column="2" Grid.Row="2">
 			<TextBlock x:Name="lbnone" Text="没有匹配的符号" HorizontalAlignment="Center"
 			           VerticalAlignment="Top" Margin="0,30,0,0"
 			           Foreground="{StaticResource TextMuted}" FontSize="12" Visibility="Collapsed"/>
 		</Grid>
 
-		<TextBlock x:Name="lbhint" Grid.Column="1" Grid.Row="3" Margin="1,3,1,0" FontSize="9.5"
+		<TextBlock x:Name="lbhint" Grid.Column="2" Grid.Row="3" Margin="1,3,1,0" FontSize="9.5"
 		           Foreground="{StaticResource TextMuted}" TextWrapping="Wrap"
 		           Text="点搜索框输入搜索 · 点击符号插入到光标处 · 快捷键或关闭按钮退出"/>
 	</Grid>

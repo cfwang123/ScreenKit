@@ -75,6 +75,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Symbol panel: merge circled digits into a single group under Circled Numbers
 - Symbol panel: English letters now hold fullwidth Latin letters, super/subscript letters and regional indicators; add supplementary phonetics, fullwidth digits and halfwidth kana
 - Symbol panel: add Fullwidth ASCII category under Text and move fullwidth Latin letters, digits and symbols into it
+- Symbol panel: two-level category navigation with 5 groups and 47 child items, item counts, and search scoped to the selected category
 
 #### Fixed
 
@@ -99,6 +100,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 符号面板：带圈数字分类合并为一组，不再分带圈补充和装饰符号
 - 符号面板：英文字母改为全角英文字母、字母上下标与区域指示符；音标补入音标符号补充，数字补入全角数字，日文假名补入半角假名
 - 符号面板：文字下新增「全角ASCII」分类，全角英文、数字、符号统一移入
+- 符号面板：改为两列两级分类导航（5 个一级组、47 个二级子项），分类显示符号数量，搜索只筛选当前分类
 
 #### 修复
 

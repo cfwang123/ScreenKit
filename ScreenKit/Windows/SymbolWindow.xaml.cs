@@ -5,7 +5,6 @@ using System.Windows.Threading;
 
 namespace ScreenKit;
 
-/// <summary>符号输入面板：置顶、默认不激活，不抢键盘输入，点符号插入到启动前的焦点位置。</summary>
 public partial class SymbolWindow : Window {
 	const int GWL_EXSTYLE = -20;
 	const int WS_EX_NOACTIVATE = 0x08000000;
@@ -18,6 +17,8 @@ public partial class SymbolWindow : Window {
 	const uint SWP_NOMOVE = 0x0002;
 	const uint SWP_NOACTIVATE = 0x0010;
 	const uint SWP_SHOWWINDOW = 0x0040;
+	const int GRP_FAV = -2;
+	const int GRP_ALL = -1;
 	static readonly IntPtr HwndTopmost = new(-1);
 
 	IntPtr self;
@@ -27,18 +28,19 @@ public partial class SymbolWindow : Window {
 	List<SymEntry> view = new();
 	SymbolGrid lst;
 	int selindex = -1;
-	char cat = SymbolCatalog.All;
+	int curGroup = 0;
+	int curChild = 0;
 	int cellcols = 12;
 
 	public SymbolWindow() {
 		InitializeComponent();
 		lst = new SymbolGrid { Visibility = Visibility.Visible };
 		AutomationProperties.SetAutomationId(lst, "symbol.list");
-		Grid.SetColumn(lst, 1);
+		Grid.SetColumn(lst, 2);
 		Grid.SetRow(lst, 2);
 		lgrid.Children.Insert(0, lst);
 		lst.EntryClicked += it => insert(it);
-		lst.FavChanged += () => paint(keepsel: true);
+		lst.FavChanged += () => paint(true);
 		SourceInitialized += (_, _) => initwin();
 		Closed += (_, _) => source?.RemoveHook(wndproc);
 		esearch.LostKeyboardFocus += (_, _) => restorenonactivate();
@@ -47,7 +49,7 @@ public partial class SymbolWindow : Window {
 			var n = calcCols();
 			if (n == cellcols) return;
 			cellcols = n;
-			paint(keepsel: true);
+			paint(true);
 		};
 	}
 
@@ -60,7 +62,6 @@ public partial class SymbolWindow : Window {
 		source?.AddHook(wndproc);
 	}
 
-	/// <summary>呼出；已显示则收起。启动时记下前台窗口，插入前再还回去。</summary>
 	public void ShowPanel() {
 		if (IsVisible) {
 			HidePanel();
@@ -69,13 +70,14 @@ public partial class SymbolWindow : Window {
 		_ = new WindowInteropHelper(this).EnsureHandle();
 		target = GetForegroundWindow();
 		if (target == self) target = IntPtr.Zero;
-		cat = SymbolCatalog.All;
-		cbcatall.IsChecked = true;
+		curGroup = 0;
+		curChild = 0;
 		esearch.Text = "";
 		applylang();
-		catscroll.ScrollToTop();
+		catscroll1.ScrollToTop();
+		catscroll2.ScrollToTop();
 		cellcols = calcCols();
-		paint(keepsel: false);
+		paint(false);
 		position();
 		Show();
 		SetWindowPos(self, HwndTopmost, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
@@ -89,57 +91,131 @@ public partial class SymbolWindow : Window {
 		if (wasactive && target != IntPtr.Zero) forceforeground(target);
 	}
 
+	public void SelectGroup(string id, int child = 0) {
+		for (var i = 0; i < SymbolCatalog.Groups.Count; i++) {
+			if (SymbolCatalog.Groups[i].Id != id) continue;
+			curGroup = i;
+			curChild = Math.Max(0, Math.Min(child, SymbolCatalog.Groups[i].Children.Length - 1));
+			buildnav();
+			catscroll2.ScrollToTop();
+			paint(false);
+			return;
+		}
+	}
+
 	void applylang() {
 		Title = Loc.T("sym.title");
 		lbsearchhint.Text = Loc.T("sym.ph");
 		lbhint.Text = Loc.T("sym.hint");
 		lbnone.Text = Loc.T("sym.none");
-		cbcatsfav.Content = Loc.T("sym.fav");
-		cbcatall.Content = Loc.T("sym.all");
-		cbcatemoji.Content = Loc.T("sym.emoji");
-		cbcatsymbol.Content = Loc.T("sym.symbol");
-		cbcatnumber.Content = Loc.T("sym.number");
-		cbcatpunct.Content = Loc.T("sym.punct");
-		cbcatpinyin.Content = Loc.T("sym.pinyin");
-		cbcatgreek.Content = Loc.T("sym.greek");
-		cbcatviet.Content = Loc.T("sym.viet");
-		cbcatthai.Content = Loc.T("sym.thai");
-		cbcatrus.Content = Loc.T("sym.rus");
-		cbcatkana.Content = Loc.T("sym.kana");
-		cbcatzhuyin.Content = Loc.T("sym.zhuyin");
-		cbcatphonetic.Content = Loc.T("sym.phonetic");
-		cbcatunit.Content = Loc.T("sym.unit");
-		cbcatcur.Content = Loc.T("sym.currency");
-		cbcatfrac.Content = Loc.T("sym.fraction");
-		cbcatcircle.Content = Loc.T("sym.circled");
-		cbcatsupsub.Content = Loc.T("sym.supsub");
-		cbcatenclosed.Content = Loc.T("sym.enclosed");
-		cbcatmath.Content = Loc.T("sym.math");
-		cbcatarrow.Content = Loc.T("sym.arrow");
-		cbcatshape.Content = Loc.T("sym.shape");
-		cbcatstar.Content = Loc.T("sym.star");
-		cbcatweather.Content = Loc.T("sym.weather");
-		cbcatzodiac.Content = Loc.T("sym.zodiac");
-		cbcatbagua.Content = Loc.T("sym.bagua");
-		cbcatbox.Content = Loc.T("sym.box");
-		cbcattech.Content = Loc.T("sym.tech");
-		cbcatplay.Content = Loc.T("sym.play");
+		l2hint.Text = Loc.T("sym.fixedhint");
+		buildnav();
+	}
+
+	void buildnav() {
+		l1panel.Children.Clear();
+		l2panel.Children.Clear();
+		l1panel.Children.Add(navbtn(Loc.T("sym.fav"), "symbol.cat.fav", "syml1", -1, curGroup == GRP_FAV, () => {
+			curGroup = GRP_FAV;
+			curChild = -1;
+			buildnav();
+			catscroll2.ScrollToTop();
+			paint(false);
+		}));
+		l1panel.Children.Add(navbtn(Loc.T("sym.all"), "symbol.cat.all", "syml1", -1, curGroup == GRP_ALL, () => {
+			curGroup = GRP_ALL;
+			curChild = -1;
+			buildnav();
+			catscroll2.ScrollToTop();
+			paint(false);
+		}));
+		l1panel.Children.Add(new Border {
+			Height = 1,
+			Margin = new Thickness(3, 4, 4, 4),
+			Background = (Brush)FindResource("BorderSoft"),
+		});
+		for (var i = 0; i < SymbolCatalog.Groups.Count; i++) {
+			var gi = i;
+			var g = SymbolCatalog.Groups[gi];
+			l1panel.Children.Add(navbtn(g.Label, $"symbol.grp.{g.Id}", "syml1", -1, curGroup == gi, () => {
+				curGroup = gi;
+				curChild = 0;
+				buildnav();
+				catscroll2.ScrollToTop();
+				paint(false);
+			}));
+		}
+		if (curGroup >= 0) {
+			var g = SymbolCatalog.Groups[curGroup];
+			l2hint.Visibility = Visibility.Collapsed;
+			for (var j = 0; j < g.Children.Length; j++) {
+				var idx = j;
+				var c = g.Children[idx];
+				l2panel.Children.Add(navbtn(c.Label, $"symbol.cat.{g.Id}.{c.Id}", "syml2", SymbolCatalog.Count(c.Sel), curChild == idx, () => {
+					curChild = idx;
+					paint(false);
+				}));
+			}
+		}
+		else {
+			l2hint.Visibility = Visibility.Visible;
+		}
+	}
+
+	RadioButton navbtn(string label, string aid, string group, int count, bool on, Action click) {
+		var rb = new RadioButton {
+			Style = (Style)FindResource("SymTabV"),
+			GroupName = group,
+			IsChecked = on,
+		};
+		AutomationProperties.SetAutomationId(rb, aid);
+		if (count < 0) {
+			rb.Content = new TextBlock {
+				Text = label,
+				VerticalAlignment = VerticalAlignment.Center,
+				TextTrimming = TextTrimming.CharacterEllipsis,
+			};
+		}
+		else {
+			var g = new Grid();
+			g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+			g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+			var tb = new TextBlock {
+				Text = label,
+				VerticalAlignment = VerticalAlignment.Center,
+				TextTrimming = TextTrimming.CharacterEllipsis,
+			};
+			var nb = new TextBlock {
+				Text = count.ToString(),
+				FontSize = 10,
+				Foreground = (Brush)FindResource("TextMuted"),
+				VerticalAlignment = VerticalAlignment.Center,
+				Margin = new Thickness(4, 0, 0, 0),
+			};
+			Grid.SetColumn(tb, 0);
+			Grid.SetColumn(nb, 1);
+			g.Children.Add(tb);
+			g.Children.Add(nb);
+			rb.Content = g;
+		}
+		rb.Click += (_, _) => click();
+		return rb;
+	}
+
+	SymSel selected() {
+		if (curGroup == GRP_FAV) return SymSel.Of(SymbolCatalog.Fav);
+		if (curGroup == GRP_ALL) return SymSel.Of(SymbolCatalog.All);
+		return SymbolCatalog.Groups[curGroup].Children[curChild].Sel;
 	}
 
 	int calcCols() {
-		var w = lst.ActualWidth > 0 ? lst.ActualWidth : Math.Max(200, Width - 86);
+		var w = lgrid.ActualWidth > 0 ? lgrid.ActualWidth : Math.Max(200, Width - 232);
 		return Math.Max(6, (int)((w - 8) / 30));
-	}
-
-	void oncat(object sender, RoutedEventArgs e) {
-		if (sender is not RadioButton rb || rb.Tag is not string s || s.Length == 0) return;
-		cat = s[0];
-		paint(keepsel: false);
 	}
 
 	void onsearchchanged(object sender, TextChangedEventArgs e) {
 		lbsearchhint.Visibility = string.IsNullOrEmpty(esearch.Text) ? Visibility.Visible : Visibility.Collapsed;
-		paint(keepsel: false);
+		paint(false);
 	}
 
 	void onsearchmousedown(object sender, MouseButtonEventArgs e) {
@@ -177,9 +253,10 @@ public partial class SymbolWindow : Window {
 		var keep = keepsel && selindex >= 0 && selindex < view.Count ? view[selindex] : null;
 		var q = esearch.Text ?? "";
 		var searching = q.Trim().Length > 0;
-		view = SymbolCatalog.Filter(q, cat);
-		var rows = SymbolCatalog.Rows(view, cellcols, !searching);
-		lst.SetRows(rows, cellcols, cat != SymbolCatalog.Fav);
+		var sel = selected();
+		view = SymbolCatalog.Filter(q, sel);
+		var rows = SymbolCatalog.Rows(view, cellcols, !searching && !sel.HasSub);
+		lst.SetRows(rows, cellcols, !sel.FavOnly);
 		lbcount.Text = SymbolCatalog.CountText(view.Count, searching);
 		var empty = view.Count == 0;
 		lbnone.Visibility = empty ? Visibility.Visible : Visibility.Collapsed;
