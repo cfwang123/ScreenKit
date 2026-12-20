@@ -37,7 +37,7 @@ public partial class SymbolWindow : Window {
 	int cellcols = 12;
 	SymEntry tiptentry;
 	string symfont = "";
-	HashSet<int> fontcps;
+	FontGlyphs fontglyphs;
 
 	public SymbolWindow() {
 		InitializeComponent();
@@ -164,7 +164,7 @@ public partial class SymbolWindow : Window {
 	void onfontchanged(object sender, SelectionChangedEventArgs e) {
 		var item = efont.SelectedItem as ComboBoxItem;
 		symfont = item?.Tag as string ?? "";
-		fontcps = symfont.Length == 0 ? null : GlyphCoverage.ForFont(symfont);
+		fontglyphs = symfont.Length == 0 ? null : new FontGlyphs(symfont);
 		efont.FontFamily = item?.FontFamily ?? new FontFamily("Segoe UI, Microsoft YaHei UI");
 		hidetip();
 		if (lst != null) lst.SetFont(symfont);
@@ -223,7 +223,7 @@ public partial class SymbolWindow : Window {
 			for (var j = 0; j < g.Children.Length; j++) {
 				var idx = j;
 				var c = g.Children[idx];
-				l2panel.Children.Add(navbtn(c.Label, $"symbol.cat.{g.Id}.{c.Id}", "syml2", SymbolCatalog.Count(c.Sel, fontcps), curChild == idx, () => {
+				l2panel.Children.Add(navbtn(c.Label, $"symbol.cat.{g.Id}.{c.Id}", "syml2", SymbolCatalog.Count(c.Sel, fontglyphs), curChild == idx, () => {
 					curChild = idx;
 					paint(false);
 				}));
@@ -326,7 +326,7 @@ public partial class SymbolWindow : Window {
 		var q = esearch.Text ?? "";
 		var searching = q.Trim().Length > 0;
 		var sel = selected();
-		view = SymbolCatalog.Filter(q, sel, fontcps);
+		view = SymbolCatalog.Filter(q, sel, fontglyphs);
 		var rows = SymbolCatalog.Rows(view, cellcols, !searching && !sel.HasSub);
 		lst.SetRows(rows, cellcols, !sel.FavOnly);
 		lbcount.Text = SymbolCatalog.CountText(view.Count, searching);

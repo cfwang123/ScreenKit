@@ -9045,7 +9045,25 @@ INSERT INTO ja_word(reading,text,rank) VALUES('きょう','今日',1);";
 				return 1;
 			}
 			var fname = emjfonts[0];
-			var cps = GlyphCoverage.ForFont(fname);
+			var fg = new FontGlyphs(fname);
+			var zwj = "\U0001F636\u200D\U0001F32B\uFE0F";
+			var flag = "\U0001F1E6\U0001F1E8";
+			var vs = "\u263A\uFE0F";
+			var keycap = "1\uFE0F\u20E3";
+			Out($"two-glyph test {fname}: iː={fg.Covers("iː")} zwj={fg.Covers(zwj)} flag={fg.Covers(flag)} vs={fg.Covers(vs)} vs0={fg.Covers("\u263A")} keycap={fg.Covers(keycap)} smile={fg.Covers("\U0001F600")}");
+			if (fg.Covers("iː") || fg.Covers(zwj) || fg.Covers(flag) || !fg.Covers(vs) || !fg.Covers(keycap) || !fg.Covers("\U0001F600")) {
+				Err("font shaping mismatch");
+				return 1;
+			}
+			var sy = emjfonts.FirstOrDefault(n => n == "Segoe UI Symbol");
+			if (sy != null) {
+				var sg = new FontGlyphs(sy);
+				Out($"two-glyph test {sy}: zwj={sg.Covers(zwj)} flag={sg.Covers(flag)} vs={sg.Covers(vs)} vs0={sg.Covers("\u263A")} keycap={sg.Covers(keycap)} smile={sg.Covers("\U0001F600")}");
+				if (sg.Covers(zwj) || sg.Covers(flag) || !sg.Covers(vs) || !sg.Covers(keycap) || !sg.Covers("\U0001F600")) {
+					Err("segui symbol shaping mismatch");
+					return 1;
+				}
+			}
 			SymSel fsel = null;
 			var fgi = -1;
 			var fci = -1;
@@ -9055,7 +9073,7 @@ INSERT INTO ja_word(reading,text,rank) VALUES('きょう','今日',1);";
 				for (var c = 0; c < grp.Children.Length; c++) {
 					var cs = grp.Children[c].Sel;
 					var n0 = SymbolCatalog.Count(cs);
-					var n1 = SymbolCatalog.Count(cs, cps);
+					var n1 = SymbolCatalog.Count(cs, fg);
 					if (n1 > 0 && n1 < n0) {
 						fsel = cs;
 						fgi = g;
@@ -9069,15 +9087,15 @@ INSERT INTO ja_word(reading,text,rank) VALUES('きょう','今日',1);";
 				Err("no partially supported category for " + fname);
 				return 1;
 			}
-			var want = SymbolCatalog.Count(fsel, cps);
+			var want = SymbolCatalog.Count(fsel, fg);
 			w.SelectFont(fname);
 			w.SelectGroup(SymbolCatalog.Groups[fgi].Id, fci);
 			w.UpdateLayout();
 			w.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle);
 			w.UpdateLayout();
 			var view = typeof(SymbolWindow).GetField("view", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(w) as List<SymEntry>;
-			Out($"font={fname} cps={cps.Count} group={SymbolCatalog.Groups[fgi].Id}/{fci} items={view?.Count ?? -1} want={want} before={before}");
-			if (cps.Count == 0 || want <= 0 || want >= before || (view?.Count ?? -1) != want) {
+			Out($"font={fname} cps={fg.Count} group={SymbolCatalog.Groups[fgi].Id}/{fci} items={view?.Count ?? -1} want={want} before={before}");
+			if (fg.Count == 0 || want <= 0 || want >= before || (view?.Count ?? -1) != want) {
 				Err("font filter mismatch");
 				return 1;
 			}

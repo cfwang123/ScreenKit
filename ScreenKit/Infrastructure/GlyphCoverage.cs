@@ -1,5 +1,3 @@
-using System.Windows.Media;
-
 namespace ScreenKit;
 
 // 本机字体装了什么码位：WPF 没字形就画成方框，面板据此不显示画不出来的符号
@@ -35,31 +33,6 @@ static class GlyphCoverage {
 			if (!set.Contains(cp)) return false;
 		}
 		return true;
-	}
-
-	public static HashSet<int> ForFont(string family) {
-		if (string.IsNullOrWhiteSpace(family)) return null;
-		try {
-			var ff = new FontFamily(family);
-			var face = new Typeface(ff, FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);
-			GlyphTypeface gt = null;
-			if (!face.TryGetGlyphTypeface(out gt)) {
-				foreach (var tf in ff.GetTypefaces()) {
-					if (tf.TryGetGlyphTypeface(out var hit)) {
-						gt = hit;
-						break;
-					}
-				}
-			}
-			if (gt == null) return new HashSet<int>();
-			var map = gt.CharacterToGlyphMap;
-			var set = new HashSet<int>(map.Count);
-			foreach (var cp in map.Keys) set.Add(cp);
-			return set;
-		}
-		catch {
-			return new HashSet<int>();
-		}
 	}
 
 	static void scan() {
