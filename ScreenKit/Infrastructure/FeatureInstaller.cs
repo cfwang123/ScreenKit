@@ -76,7 +76,7 @@ public enum FeatureKind {
 	DocOfficeLegacy,
 	/// <summary>FTP/FTPS/SFTP 文件管理：FluentFTP + SSH.NET + BouncyCastle（约 5.7MB）。</summary>
 	FtpTools,
-	/// <summary>Emoji 字体：网页用的 emoji.woff2（emoji.7z），解到 web，不进安装包。</summary>
+	/// <summary>Emoji 字体：网页用的 emoji.woff2（emoji.7z）与面板自绘用的 emoji.ttf，按需解到 web，不进精简包。</summary>
 	EmojiFont,
 }
 
@@ -162,6 +162,12 @@ static class FeatureInstaller {
 	/// <summary>Emoji 字体包（Noto Color Emoji 子集 + OFL），解到 web 目录。</summary>
 	const string EMOJI7Z_URL = "https://github.com/cfwang123/ScreenKit/releases/download/dict-db/emoji.7z";
 	const long EMOJI7Z_BYTES = 1830284L;
+	/// <summary>
+	/// 同一份字体的 SFNT 版，面板自绘用（WPF 读不了 WOFF2 容器）。
+	/// 精简包按需下载；完整包直接用随包的 Assets\emoji.ttf。
+	/// </summary>
+	const string EMOJI_TTF_URL = "https://github.com/cfwang123/ScreenKit/releases/download/dict-db/emoji.ttf";
+	const long EMOJI_TTF_BYTES = 4476516L;
 	/// <summary>解压后占用的磁盘空间（exe + FST）。</summary>
 	const long WETEXT_DISK_BYTES = 3447224L;
 	static readonly string[] FaceBuffaloLFiles = [
@@ -391,7 +397,7 @@ static class FeatureInstaller {
 		FeatureKind.FaceInsight => 326L * 1024 * 1024,
 		FeatureKind.DictDb => DICT7Z_BYTES,
 		FeatureKind.ImeDb => IME7Z_BYTES,
-		FeatureKind.EmojiFont => EMOJI7Z_BYTES,
+		FeatureKind.EmojiFont => EMOJI7Z_BYTES + (hasassetfont() ? 0 : EMOJI_TTF_BYTES),
 		FeatureKind.TranslateOnnx => TRANSLATE7Z_BYTES,
 		_ => 0,
 	};
@@ -1670,14 +1676,24 @@ arabic_dict.txt
 
 	static string EmojiFontPath => Path.Combine(EmojiFontDir, "emoji.woff2");
 
-	/// <summary>手动放到 web 的面板自绘字体；精简包不带，完整包用随包 Assets\emoji.ttf。</summary>
+	/// <summary>面板自绘字体：精简包按需下到 web，完整包用随包 Assets\emoji.ttf。</summary>
 	static string EmojiTtfPath => Path.Combine(EmojiFontDir, "emoji.ttf");
+
+	/// <summary>完整包随带的面板自绘字体；精简包没有这个文件。</summary>
+	static string EmojiAssetTtfPath => Path.Combine(BaseDir, "Assets", "emoji.ttf");
+
+	static bool hasassetfont() => filesize(EmojiAssetTtfPath) > 1024 * 1024;
+
+	static bool panelttfready() =>
+		filesize(EmojiTtfPath) > 1024 * 1024 || hasassetfont();
 
 	static FeatureInstallState probefont() {
 		try {
 			if (!File.Exists(EmojiFontPath)) return FeatureInstallState.Missing;
 			// 字体是固定的 1.7 MB 左右，明显偏小就是没下完整
-			return filesize(EmojiFontPath) > 1024 * 1024
+			if (filesize(EmojiFontPath) <= 1024 * 1024) return FeatureInstallState.Partial;
+			// 网页用 woff2，面板自绘用 ttf（web 下按需装的，或完整包随包的 Assets 版）
+			return panelttfready()
 				? FeatureInstallState.Installed : FeatureInstallState.Partial;
 		}
 		catch { return FeatureInstallState.Missing; }
@@ -1686,11 +1702,27 @@ arabic_dict.txt
 	static async Task installfont(
 		IProgress<string> log, IProgress<InstallProgress> progress, CancellationToken ct) {
 		if (probefont() == FeatureInstallState.Installed) {
-			log?.Report("emoji.woff2 已存在，跳过");
+			log?.Report("emoji.woff2 / 面板字体已就绪，跳过");
 			reportprog(progress, 1, note: "已存在");
 			return;
 		}
 		Directory.CreateDirectory(EmojiFontDir);
+		// 旧版只装了网页字体：不必重下 7z，只补面板自绘用的 ttf
+		if (filesize(EmojiFontPath) > 1024 * 1024) {
+			log?.Report("web/emoji.woff2 已存在，只补面板自绘用的 emoji.ttf");
+			await emojittfbesteffort(log, progress, ct).ConfigureAwait(false);
+			var ttfBytes = filesize(EmojiTtfPath);
+			if (panelttfready()) {
+				reportprog(progress, 1, ttfBytes, ttfBytes, "emoji.ttf", "完成");
+				log?.Report("Emoji 字体完成 (" + FormatBytes(filesize(EmojiFontPath))
+					+ (ttfBytes > 0 ? " + " + FormatBytes(ttfBytes) : "，面板用随包字体") + ")");
+			}
+			else {
+				reportprog(progress, 1, note: "emoji.ttf 未装成");
+				log?.Report("web/emoji.woff2 保持原样，面板用系统字体");
+			}
+			return;
+		}
 		Directory.CreateDirectory(CacheDir);
 		var arc = Path.Combine(CacheDir, "emoji.7z");
 		if (File.Exists(arc)) {
@@ -1721,8 +1753,55 @@ arabic_dict.txt
 		try { Directory.Delete(unpack, true); } catch { }
 		if (filesize(EmojiFontPath) <= 1024 * 1024)
 			throw new InvalidOperationException("解压后缺少 web/emoji.woff2");
+		await emojittfbesteffort(log, progress, ct).ConfigureAwait(false);
 		reportprog(progress, 1, zlen, zlen, "emoji.woff2", "完成");
-		log?.Report("Emoji 字体完成 (" + FormatBytes(filesize(EmojiFontPath)) + ")");
+		var ttfSize = filesize(EmojiTtfPath);
+		log?.Report("Emoji 字体完成 (" + FormatBytes(filesize(EmojiFontPath))
+			+ (ttfSize > 0 ? " + " + FormatBytes(ttfSize)
+				: panelttfready() ? "，面板用随包字体" : "，面板用系统字体") + ")");
+	}
+
+	/// <summary>
+	/// ttf 是面板自绘用的附加项：拿不到就记一行日志，网页字体照常可用，面板退回系统字体。
+	/// 状态会停在「部分安装」，下次再点安装只补这一项。
+	/// </summary>
+	static async Task emojittfbesteffort(
+		IProgress<string> log, IProgress<InstallProgress> progress, CancellationToken ct) {
+		try {
+			await ensureemojittf(log, progress, ct).ConfigureAwait(false);
+		}
+		catch (OperationCanceledException) {
+			throw;
+		}
+		catch (Exception ex) {
+			log?.Report("emoji.ttf 未装成（面板改用系统字体）: " + ex.Message);
+		}
+	}
+
+	/// <summary>补 web/emoji.ttf：已在就跳过；完整包有随包字体也跳过，否则单独下 dict-db 的 emoji.ttf。</summary>
+	static async Task ensureemojittf(
+		IProgress<string> log, IProgress<InstallProgress> progress, CancellationToken ct) {
+		if (filesize(EmojiTtfPath) > 1024 * 1024) {
+			log?.Report("web/emoji.ttf 已存在 (" + FormatBytes(filesize(EmojiTtfPath)) + ")");
+			return;
+		}
+		if (hasassetfont()) {
+			log?.Report("完整包自带 Assets/emoji.ttf，跳过下载");
+			return;
+		}
+		Directory.CreateDirectory(CacheDir);
+		var dst = Path.Combine(CacheDir, "emoji.ttf");
+		if (File.Exists(dst)) {
+			long have = 0;
+			try { have = new FileInfo(dst).Length; } catch { }
+			if (have != EMOJI_TTF_BYTES) {
+				try { File.Delete(dst); } catch { }
+			}
+		}
+		await downloadfirst(ExpandUrls(EMOJI_TTF_URL), dst, log, progress, ct,
+			expectedTotal: EMOJI_TTF_BYTES, overallWeight: 1).ConfigureAwait(false);
+		File.Copy(dst, EmojiTtfPath, true);
+		log?.Report("emoji.ttf → web (" + FormatBytes(filesize(EmojiTtfPath)) + ")");
 	}
 
 	static void uninstallfont(IProgress<string> log) {

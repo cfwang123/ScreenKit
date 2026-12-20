@@ -86,7 +86,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Symbol panel: move circled numbers 21-50 from Enclosed CJK Letters to Circled Numbers
 - Symbol panel: move circled/bracketed numerals and black-square circled numbers 10-80 into Circled Numbers
 - Document reader: open an empty window on launch instead of restoring the previously opened documents
-- Slim package: do not bundle or download the panel emoji TTF; the Emoji font feature installs only the web woff2
+- Slim package: do not bundle emoji.ttf; the Emoji font feature downloads the panel font on demand for the symbol panel
 
 #### Fixed
 
@@ -123,7 +123,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 符号面板：带圈数字 21-50 从「带圈中日韩字母」移到「带圈数字」
 - 符号面板：带括号/带圈汉字一~十及黑底带圈数字 10-80 移入「带圈数字」
 - 文档阅读器：启动后打开空窗口，不再自动恢复上次打开的文档
-- 精简包：不随包也不下载符号面板的 emoji.ttf，Emoji 字体功能只安装网页用的 emoji.woff2
+- 精简包：不随包带符号面板的 emoji.ttf，由「Emoji 字体」功能按需下载
 
 #### 修复
 

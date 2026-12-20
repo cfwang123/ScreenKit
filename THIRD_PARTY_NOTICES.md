@@ -20,7 +20,7 @@ This file summarizes **third-party components** that may be used at build time o
 | [FFmpeg.AutoGen](https://github.com/Ruslan-B/FFmpeg.AutoGen) | FFmpeg P/Invoke | LGPL-3.0-or-later (bindings) |
 | [Vortice.DXGI / Direct3D11](https://github.com/amerkoleci/Vortice.Windows) | DXGI capture | MIT |
 | [Viewer.js](https://github.com/fengyuanchen/viewerjs) 1.11.7 | Chat image zoom (`web/viewer.min.js`, `web/viewer.min.css`) | MIT |
-| [Noto Color Emoji](https://github.com/google/fonts/tree/main/ofl/notocoloremoji) subset | Emoji lookup glyphs. The web lookup page downloads `web/emoji.woff2` through Help → Install features (`dict-db` release `emoji.7z`, about 1.8 MB). The offline symbol panel draws emoji itself (`Infrastructure/EmojiFont.cs`): it uses `web/emoji.ttf` when that file is present (the same font unwrapped to SFNT, because WPF cannot read WOFF2 containers), otherwise the bundled `Assets/emoji.ttf` in the full desktop build, otherwise the system Segoe UI Emoji. The slim package ships neither font | SIL OFL 1.1; the text is in `Assets/emoji-OFL.txt` and `web/emoji-OFL.txt` |
+| [Noto Color Emoji](https://github.com/google/fonts/tree/main/ofl/notocoloremoji) subset | Emoji lookup glyphs. Help → Install features downloads `web/emoji.woff2` (`dict-db` release `emoji.7z`, about 1.8 MB) for Emoji lookup, and `web/emoji.ttf` (the same font unwrapped to SFNT, about 4.3 MB, because WPF cannot read WOFF2 containers) for the offline symbol panel (`Infrastructure/EmojiFont.cs`); the full desktop build bundles `Assets/emoji.ttf` instead of downloading it. The slim package ships neither font | SIL OFL 1.1; the text is in `Assets/emoji-OFL.txt` and `web/emoji-OFL.txt` |
 
 Always verify the license of the **exact package version** you ship.
 

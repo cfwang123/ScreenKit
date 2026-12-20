@@ -411,7 +411,7 @@
       <_SlimJunk Include="$(_SlimOut)\WpfOCR.exe;$(_SlimOut)\WpfOCR.exe.config" />
       <_SlimJunk Include="$(_SlimOut)\web\jname-s.txt;$(_SlimOut)\web\jname-g.txt" />
       <_SlimJunk Include="$(_SlimOut)\web\L.js" />
-      <_SlimJunk Include="$(_SlimOut)\web\emoji.woff2;$(_SlimOut)\web\emoji-OFL.txt" />
+      <_SlimJunk Include="$(_SlimOut)\web\emoji.woff2;$(_SlimOut)\web\emoji.ttf;$(_SlimOut)\web\emoji-OFL.txt" />
       <_SlimJunk Include="$(_SlimOut)\Assets\emoji.ttf" />
     </ItemGroup>
     <Delete Files="@(_SlimJunk)" TreatErrorsAsWarnings="true" Condition="'@(_SlimJunk)' != ''" />
