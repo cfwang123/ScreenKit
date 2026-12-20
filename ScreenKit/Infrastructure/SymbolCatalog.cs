@@ -157,6 +157,7 @@ static class SymbolCatalog {
 	public const char Currency = 'c';
 	public const char Fraction = 'q';
 	public const char Circled = 'o';
+	public const char Seq = 'S';
 	public const char SupSub = 'i';
 	public const char Enclosed = 'l';
 	public const char Math = 'm';
@@ -271,6 +272,7 @@ static class SymbolCatalog {
 		Currency => Loc.T("sym.currency"),
 		Fraction => Loc.T("sym.fraction"),
 		Circled => Loc.T("sym.circled"),
+		Seq => Loc.T("sym.seq"),
 		SupSub => Loc.T("sym.supsub"),
 		Enclosed => Loc.T("sym.enclosed"),
 		Math => Loc.T("sym.math"),
@@ -331,11 +333,12 @@ static class SymbolCatalog {
 			child("runic", Runic, "sym.runic"),
 		};
 		var num = new[] {
-			groupall("all", Number, Fraction, Circled, Enclosed, SupSub, Unit, Currency),
+			groupall("all", Number, Fraction, Circled, Enclosed, Seq, SupSub, Unit, Currency),
 			child("number", Number, "sym.number"),
 			child("fraction", Fraction, "sym.fraction"),
 			child("circled", Circled, "sym.circled"),
 			child("enclosed", Enclosed, "sym.enclosed"),
+			child("seq", Seq, "sym.seq"),
 			child("supsub", SupSub, "sym.supsub"),
 			child("unit", Unit, "sym.unit"),
 			child("currency", Currency, "sym.currency"),

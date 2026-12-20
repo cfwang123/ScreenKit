@@ -5783,16 +5783,16 @@ _	p	ASCII 符号	Basic Latin	下划线	LOW LINE		5168	-1
 ㈜	l	带圈中日韩字母	Enclosed CJK Letters and Months	带括号주	PARENTHESIZED HANGUL CIEUC U		5782	-1
 ㈝	l	带圈中日韩字母	Enclosed CJK Letters and Months	带括号오전	PARENTHESIZED KOREAN CHARACTER OJEON		5783	-1
 ㈞	l	带圈中日韩字母	Enclosed CJK Letters and Months	带括号오후	PARENTHESIZED KOREAN CHARACTER O HU		5784	-1
-㈠	n	带圈中日韩字母	Enclosed CJK Letters and Months	带括号一	PARENTHESIZED IDEOGRAPH ONE		5785	-1
-㈡	n	带圈中日韩字母	Enclosed CJK Letters and Months	带括号二	PARENTHESIZED IDEOGRAPH TWO		5786	-1
-㈢	n	带圈中日韩字母	Enclosed CJK Letters and Months	带括号三	PARENTHESIZED IDEOGRAPH THREE		5787	-1
-㈣	n	带圈中日韩字母	Enclosed CJK Letters and Months	带括号四	PARENTHESIZED IDEOGRAPH FOUR		5788	-1
-㈤	n	带圈中日韩字母	Enclosed CJK Letters and Months	带括号五	PARENTHESIZED IDEOGRAPH FIVE		5789	-1
-㈥	n	带圈中日韩字母	Enclosed CJK Letters and Months	带括号六	PARENTHESIZED IDEOGRAPH SIX		5790	-1
-㈦	n	带圈中日韩字母	Enclosed CJK Letters and Months	带括号七	PARENTHESIZED IDEOGRAPH SEVEN		5791	-1
-㈧	n	带圈中日韩字母	Enclosed CJK Letters and Months	带括号八	PARENTHESIZED IDEOGRAPH EIGHT		5792	-1
-㈨	n	带圈中日韩字母	Enclosed CJK Letters and Months	带括号九	PARENTHESIZED IDEOGRAPH NINE		5793	-1
-㈩	n	带圈中日韩字母	Enclosed CJK Letters and Months	带括号十	PARENTHESIZED IDEOGRAPH TEN		5794	-1
+㈠	o	带圈字母数字	Enclosed Alphanumerics	带括号一	PARENTHESIZED IDEOGRAPH ONE		5785	-1
+㈡	o	带圈字母数字	Enclosed Alphanumerics	带括号二	PARENTHESIZED IDEOGRAPH TWO		5786	-1
+㈢	o	带圈字母数字	Enclosed Alphanumerics	带括号三	PARENTHESIZED IDEOGRAPH THREE		5787	-1
+㈣	o	带圈字母数字	Enclosed Alphanumerics	带括号四	PARENTHESIZED IDEOGRAPH FOUR		5788	-1
+㈤	o	带圈字母数字	Enclosed Alphanumerics	带括号五	PARENTHESIZED IDEOGRAPH FIVE		5789	-1
+㈥	o	带圈字母数字	Enclosed Alphanumerics	带括号六	PARENTHESIZED IDEOGRAPH SIX		5790	-1
+㈦	o	带圈字母数字	Enclosed Alphanumerics	带括号七	PARENTHESIZED IDEOGRAPH SEVEN		5791	-1
+㈧	o	带圈字母数字	Enclosed Alphanumerics	带括号八	PARENTHESIZED IDEOGRAPH EIGHT		5792	-1
+㈨	o	带圈字母数字	Enclosed Alphanumerics	带括号九	PARENTHESIZED IDEOGRAPH NINE		5793	-1
+㈩	o	带圈字母数字	Enclosed Alphanumerics	带括号十	PARENTHESIZED IDEOGRAPH TEN		5794	-1
 ㈪	l	带圈中日韩字母	Enclosed CJK Letters and Months	带括号月	PARENTHESIZED IDEOGRAPH MOON		5795	-1
 ㈫	l	带圈中日韩字母	Enclosed CJK Letters and Months	带括号火	PARENTHESIZED IDEOGRAPH FIRE		5796	-1
 ㈬	l	带圈中日韩字母	Enclosed CJK Letters and Months	带括号水	PARENTHESIZED IDEOGRAPH WATER		5797	-1
@@ -5823,30 +5823,30 @@ _	p	ASCII 符号	Basic Latin	下划线	LOW LINE		5168	-1
 ㉅	l	带圈中日韩字母	Enclosed CJK Letters and Months	带圈汉字KINDERGARTEN	CIRCLED IDEOGRAPH KINDERGARTEN		5822	-1
 ㉆	l	带圈中日韩字母	Enclosed CJK Letters and Months	带圈汉字SCHOOL	CIRCLED IDEOGRAPH SCHOOL		5823	-1
 ㉇	l	带圈中日韩字母	Enclosed CJK Letters and Months	带圈汉字KOTO	CIRCLED IDEOGRAPH KOTO		5824	-1
-㉈	n	带圈中日韩字母	Enclosed CJK Letters and Months	黑底带圈数字ten	CIRCLED NUMBER TEN ON BLACK SQUARE		5825	-1
-㉉	n	带圈中日韩字母	Enclosed CJK Letters and Months	黑底带圈数字twenty	CIRCLED NUMBER TWENTY ON BLACK SQUARE		5826	-1
-㉊	n	带圈中日韩字母	Enclosed CJK Letters and Months	黑底带圈数字thirty	CIRCLED NUMBER THIRTY ON BLACK SQUARE		5827	-1
-㉋	n	带圈中日韩字母	Enclosed CJK Letters and Months	黑底带圈数字forty	CIRCLED NUMBER FORTY ON BLACK SQUARE		5828	-1
-㉌	n	带圈中日韩字母	Enclosed CJK Letters and Months	黑底带圈数字fifty	CIRCLED NUMBER FIFTY ON BLACK SQUARE		5829	-1
-㉍	n	带圈中日韩字母	Enclosed CJK Letters and Months	黑底带圈数字sixty	CIRCLED NUMBER SIXTY ON BLACK SQUARE		5830	-1
-㉎	n	带圈中日韩字母	Enclosed CJK Letters and Months	黑底带圈数字seventy	CIRCLED NUMBER SEVENTY ON BLACK SQUARE		5831	-1
-㉏	n	带圈中日韩字母	Enclosed CJK Letters and Months	黑底带圈数字eighty	CIRCLED NUMBER EIGHTY ON BLACK SQUARE		5832	-1
+㉈	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈数字10	CIRCLED NUMBER TEN ON BLACK SQUARE		5825	-1
+㉉	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈数字20	CIRCLED NUMBER TWENTY ON BLACK SQUARE		5826	-1
+㉊	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈数字30	CIRCLED NUMBER THIRTY ON BLACK SQUARE		5827	-1
+㉋	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈数字40	CIRCLED NUMBER FORTY ON BLACK SQUARE		5828	-1
+㉌	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈数字50	CIRCLED NUMBER FIFTY ON BLACK SQUARE		5829	-1
+㉍	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈数字60	CIRCLED NUMBER SIXTY ON BLACK SQUARE		5830	-1
+㉎	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈数字70	CIRCLED NUMBER SEVENTY ON BLACK SQUARE		5831	-1
+㉏	o	带圈字母数字	Enclosed Alphanumerics	黑底带圈数字80	CIRCLED NUMBER EIGHTY ON BLACK SQUARE		5832	-1
 ㉐	l	带圈中日韩字母	Enclosed CJK Letters and Months		PARTNERSHIP SIGN		5833	-1
-㉑	o	带圈字母数字	Enclosed Alphanumerics	带圈数字twenty one	CIRCLED NUMBER TWENTY ONE		5834	-1
-㉒	o	带圈字母数字	Enclosed Alphanumerics	带圈数字twenty two	CIRCLED NUMBER TWENTY TWO		5835	-1
-㉓	o	带圈字母数字	Enclosed Alphanumerics	带圈数字twenty three	CIRCLED NUMBER TWENTY THREE		5836	-1
-㉔	o	带圈字母数字	Enclosed Alphanumerics	带圈数字twenty four	CIRCLED NUMBER TWENTY FOUR		5837	-1
-㉕	o	带圈字母数字	Enclosed Alphanumerics	带圈数字twenty five	CIRCLED NUMBER TWENTY FIVE		5838	-1
-㉖	o	带圈字母数字	Enclosed Alphanumerics	带圈数字twenty six	CIRCLED NUMBER TWENTY SIX		5839	-1
-㉗	o	带圈字母数字	Enclosed Alphanumerics	带圈数字twenty seven	CIRCLED NUMBER TWENTY SEVEN		5840	-1
-㉘	o	带圈字母数字	Enclosed Alphanumerics	带圈数字twenty eight	CIRCLED NUMBER TWENTY EIGHT		5841	-1
-㉙	o	带圈字母数字	Enclosed Alphanumerics	带圈数字twenty nine	CIRCLED NUMBER TWENTY NINE		5842	-1
-㉚	o	带圈字母数字	Enclosed Alphanumerics	带圈数字thirty	CIRCLED NUMBER THIRTY		5843	-1
-㉛	o	带圈字母数字	Enclosed Alphanumerics	带圈数字thirty one	CIRCLED NUMBER THIRTY ONE		5844	-1
-㉜	o	带圈字母数字	Enclosed Alphanumerics	带圈数字thirty two	CIRCLED NUMBER THIRTY TWO		5845	-1
-㉝	o	带圈字母数字	Enclosed Alphanumerics	带圈数字thirty three	CIRCLED NUMBER THIRTY THREE		5846	-1
-㉞	o	带圈字母数字	Enclosed Alphanumerics	带圈数字thirty four	CIRCLED NUMBER THIRTY FOUR		5847	-1
-㉟	o	带圈字母数字	Enclosed Alphanumerics	带圈数字thirty five	CIRCLED NUMBER THIRTY FIVE		5848	-1
+㉑	o	带圈字母数字	Enclosed Alphanumerics	带圈数字21	CIRCLED NUMBER TWENTY ONE		5834	-1
+㉒	o	带圈字母数字	Enclosed Alphanumerics	带圈数字22	CIRCLED NUMBER TWENTY TWO		5835	-1
+㉓	o	带圈字母数字	Enclosed Alphanumerics	带圈数字23	CIRCLED NUMBER TWENTY THREE		5836	-1
+㉔	o	带圈字母数字	Enclosed Alphanumerics	带圈数字24	CIRCLED NUMBER TWENTY FOUR		5837	-1
+㉕	o	带圈字母数字	Enclosed Alphanumerics	带圈数字25	CIRCLED NUMBER TWENTY FIVE		5838	-1
+㉖	o	带圈字母数字	Enclosed Alphanumerics	带圈数字26	CIRCLED NUMBER TWENTY SIX		5839	-1
+㉗	o	带圈字母数字	Enclosed Alphanumerics	带圈数字27	CIRCLED NUMBER TWENTY SEVEN		5840	-1
+㉘	o	带圈字母数字	Enclosed Alphanumerics	带圈数字28	CIRCLED NUMBER TWENTY EIGHT		5841	-1
+㉙	o	带圈字母数字	Enclosed Alphanumerics	带圈数字29	CIRCLED NUMBER TWENTY NINE		5842	-1
+㉚	o	带圈字母数字	Enclosed Alphanumerics	带圈数字30	CIRCLED NUMBER THIRTY		5843	-1
+㉛	o	带圈字母数字	Enclosed Alphanumerics	带圈数字31	CIRCLED NUMBER THIRTY ONE		5844	-1
+㉜	o	带圈字母数字	Enclosed Alphanumerics	带圈数字32	CIRCLED NUMBER THIRTY TWO		5845	-1
+㉝	o	带圈字母数字	Enclosed Alphanumerics	带圈数字33	CIRCLED NUMBER THIRTY THREE		5846	-1
+㉞	o	带圈字母数字	Enclosed Alphanumerics	带圈数字34	CIRCLED NUMBER THIRTY FOUR		5847	-1
+㉟	o	带圈字母数字	Enclosed Alphanumerics	带圈数字35	CIRCLED NUMBER THIRTY FIVE		5848	-1
 ㉠	l	带圈中日韩字母	Enclosed CJK Letters and Months	带圈谚文kiyeok	CIRCLED HANGUL KIYEOK		5849	-1
 ㉡	l	带圈中日韩字母	Enclosed CJK Letters and Months	带圈谚文nieun	CIRCLED HANGUL NIEUN		5850	-1
 ㉢	l	带圈中日韩字母	Enclosed CJK Letters and Months	带圈谚文tikeut	CIRCLED HANGUL TIKEUT		5851	-1
@@ -5879,16 +5879,16 @@ _	p	ASCII 符号	Basic Latin	下划线	LOW LINE		5168	-1
 ㉽	l	带圈中日韩字母	Enclosed CJK Letters and Months		CIRCLED KOREAN CHARACTER JUEUI		5878	-1
 ㉾	l	带圈中日韩字母	Enclosed CJK Letters and Months	带圈谚文ieung u	CIRCLED HANGUL IEUNG U		5879	-1
 ㉿	l	带圈中日韩字母	Enclosed CJK Letters and Months		KOREAN STANDARD SYMBOL		5880	-1
-㊀	n	带圈中日韩字母	Enclosed CJK Letters and Months	带圈汉字ONE	CIRCLED IDEOGRAPH ONE		5881	-1
-㊁	n	带圈中日韩字母	Enclosed CJK Letters and Months	带圈汉字TWO	CIRCLED IDEOGRAPH TWO		5882	-1
-㊂	n	带圈中日韩字母	Enclosed CJK Letters and Months	带圈汉字THREE	CIRCLED IDEOGRAPH THREE		5883	-1
-㊃	n	带圈中日韩字母	Enclosed CJK Letters and Months	带圈汉字FOUR	CIRCLED IDEOGRAPH FOUR		5884	-1
-㊄	n	带圈中日韩字母	Enclosed CJK Letters and Months	带圈汉字FIVE	CIRCLED IDEOGRAPH FIVE		5885	-1
-㊅	n	带圈中日韩字母	Enclosed CJK Letters and Months	带圈汉字SIX	CIRCLED IDEOGRAPH SIX		5886	-1
-㊆	n	带圈中日韩字母	Enclosed CJK Letters and Months	带圈汉字SEVEN	CIRCLED IDEOGRAPH SEVEN		5887	-1
-㊇	n	带圈中日韩字母	Enclosed CJK Letters and Months	带圈汉字EIGHT	CIRCLED IDEOGRAPH EIGHT		5888	-1
-㊈	n	带圈中日韩字母	Enclosed CJK Letters and Months	带圈汉字NINE	CIRCLED IDEOGRAPH NINE		5889	-1
-㊉	n	带圈中日韩字母	Enclosed CJK Letters and Months	带圈汉字TEN	CIRCLED IDEOGRAPH TEN		5890	-1
+㊀	o	带圈字母数字	Enclosed Alphanumerics	带圈汉字一	CIRCLED IDEOGRAPH ONE		5881	-1
+㊁	o	带圈字母数字	Enclosed Alphanumerics	带圈汉字二	CIRCLED IDEOGRAPH TWO		5882	-1
+㊂	o	带圈字母数字	Enclosed Alphanumerics	带圈汉字三	CIRCLED IDEOGRAPH THREE		5883	-1
+㊃	o	带圈字母数字	Enclosed Alphanumerics	带圈汉字四	CIRCLED IDEOGRAPH FOUR		5884	-1
+㊄	o	带圈字母数字	Enclosed Alphanumerics	带圈汉字五	CIRCLED IDEOGRAPH FIVE		5885	-1
+㊅	o	带圈字母数字	Enclosed Alphanumerics	带圈汉字六	CIRCLED IDEOGRAPH SIX		5886	-1
+㊆	o	带圈字母数字	Enclosed Alphanumerics	带圈汉字七	CIRCLED IDEOGRAPH SEVEN		5887	-1
+㊇	o	带圈字母数字	Enclosed Alphanumerics	带圈汉字八	CIRCLED IDEOGRAPH EIGHT		5888	-1
+㊈	o	带圈字母数字	Enclosed Alphanumerics	带圈汉字九	CIRCLED IDEOGRAPH NINE		5889	-1
+㊉	o	带圈字母数字	Enclosed Alphanumerics	带圈汉字十	CIRCLED IDEOGRAPH TEN		5890	-1
 ㊊	l	带圈中日韩字母	Enclosed CJK Letters and Months	带圈汉字MOON	CIRCLED IDEOGRAPH MOON		5891	-1
 ㊋	l	带圈中日韩字母	Enclosed CJK Letters and Months	带圈汉字FIRE	CIRCLED IDEOGRAPH FIRE		5892	-1
 ㊌	l	带圈中日韩字母	Enclosed CJK Letters and Months	带圈汉字WATER	CIRCLED IDEOGRAPH WATER		5893	-1
@@ -5928,21 +5928,21 @@ _	p	ASCII 符号	Basic Latin	下划线	LOW LINE		5168	-1
 ㊮	l	带圈中日韩字母	Enclosed CJK Letters and Months	带圈汉字RESOURCE	CIRCLED IDEOGRAPH RESOURCE		5927	-1
 ㊯	l	带圈中日韩字母	Enclosed CJK Letters and Months	带圈汉字ALLIANCE	CIRCLED IDEOGRAPH ALLIANCE		5928	-1
 ㊰	l	带圈中日韩字母	Enclosed CJK Letters and Months	带圈汉字NIGHT	CIRCLED IDEOGRAPH NIGHT		5929	-1
-㊱	o	带圈字母数字	Enclosed Alphanumerics	带圈数字thirty six	CIRCLED NUMBER THIRTY SIX		5930	-1
-㊲	o	带圈字母数字	Enclosed Alphanumerics	带圈数字thirty seven	CIRCLED NUMBER THIRTY SEVEN		5931	-1
-㊳	o	带圈字母数字	Enclosed Alphanumerics	带圈数字thirty eight	CIRCLED NUMBER THIRTY EIGHT		5932	-1
-㊴	o	带圈字母数字	Enclosed Alphanumerics	带圈数字thirty nine	CIRCLED NUMBER THIRTY NINE		5933	-1
-㊵	o	带圈字母数字	Enclosed Alphanumerics	带圈数字forty	CIRCLED NUMBER FORTY		5934	-1
-㊶	o	带圈字母数字	Enclosed Alphanumerics	带圈数字forty one	CIRCLED NUMBER FORTY ONE		5935	-1
-㊷	o	带圈字母数字	Enclosed Alphanumerics	带圈数字forty two	CIRCLED NUMBER FORTY TWO		5936	-1
-㊸	o	带圈字母数字	Enclosed Alphanumerics	带圈数字forty three	CIRCLED NUMBER FORTY THREE		5937	-1
-㊹	o	带圈字母数字	Enclosed Alphanumerics	带圈数字forty four	CIRCLED NUMBER FORTY FOUR		5938	-1
-㊺	o	带圈字母数字	Enclosed Alphanumerics	带圈数字forty five	CIRCLED NUMBER FORTY FIVE		5939	-1
-㊻	o	带圈字母数字	Enclosed Alphanumerics	带圈数字forty six	CIRCLED NUMBER FORTY SIX		5940	-1
-㊼	o	带圈字母数字	Enclosed Alphanumerics	带圈数字forty seven	CIRCLED NUMBER FORTY SEVEN		5941	-1
-㊽	o	带圈字母数字	Enclosed Alphanumerics	带圈数字forty eight	CIRCLED NUMBER FORTY EIGHT		5942	-1
-㊾	o	带圈字母数字	Enclosed Alphanumerics	带圈数字forty nine	CIRCLED NUMBER FORTY NINE		5943	-1
-㊿	o	带圈字母数字	Enclosed Alphanumerics	带圈数字fifty	CIRCLED NUMBER FIFTY		5944	-1
+㊱	o	带圈字母数字	Enclosed Alphanumerics	带圈数字36	CIRCLED NUMBER THIRTY SIX		5930	-1
+㊲	o	带圈字母数字	Enclosed Alphanumerics	带圈数字37	CIRCLED NUMBER THIRTY SEVEN		5931	-1
+㊳	o	带圈字母数字	Enclosed Alphanumerics	带圈数字38	CIRCLED NUMBER THIRTY EIGHT		5932	-1
+㊴	o	带圈字母数字	Enclosed Alphanumerics	带圈数字39	CIRCLED NUMBER THIRTY NINE		5933	-1
+㊵	o	带圈字母数字	Enclosed Alphanumerics	带圈数字40	CIRCLED NUMBER FORTY		5934	-1
+㊶	o	带圈字母数字	Enclosed Alphanumerics	带圈数字41	CIRCLED NUMBER FORTY ONE		5935	-1
+㊷	o	带圈字母数字	Enclosed Alphanumerics	带圈数字42	CIRCLED NUMBER FORTY TWO		5936	-1
+㊸	o	带圈字母数字	Enclosed Alphanumerics	带圈数字43	CIRCLED NUMBER FORTY THREE		5937	-1
+㊹	o	带圈字母数字	Enclosed Alphanumerics	带圈数字44	CIRCLED NUMBER FORTY FOUR		5938	-1
+㊺	o	带圈字母数字	Enclosed Alphanumerics	带圈数字45	CIRCLED NUMBER FORTY FIVE		5939	-1
+㊻	o	带圈字母数字	Enclosed Alphanumerics	带圈数字46	CIRCLED NUMBER FORTY SIX		5940	-1
+㊼	o	带圈字母数字	Enclosed Alphanumerics	带圈数字47	CIRCLED NUMBER FORTY SEVEN		5941	-1
+㊽	o	带圈字母数字	Enclosed Alphanumerics	带圈数字48	CIRCLED NUMBER FORTY EIGHT		5942	-1
+㊾	o	带圈字母数字	Enclosed Alphanumerics	带圈数字49	CIRCLED NUMBER FORTY NINE		5943	-1
+㊿	o	带圈字母数字	Enclosed Alphanumerics	带圈数字50	CIRCLED NUMBER FIFTY		5944	-1
 ㋀	l	带圈中日韩字母	Enclosed CJK Letters and Months		IDEOGRAPHIC TELEGRAPH SYMBOL FOR JANUARY		5945	-1
 ㋁	l	带圈中日韩字母	Enclosed CJK Letters and Months		IDEOGRAPHIC TELEGRAPH SYMBOL FOR FEBRUARY		5946	-1
 ㋂	l	带圈中日韩字母	Enclosed CJK Letters and Months		IDEOGRAPHIC TELEGRAPH SYMBOL FOR MARCH		5947	-1
@@ -6095,31 +6095,31 @@ _	p	ASCII 符号	Basic Latin	下划线	LOW LINE		5168	-1
 ㍕	K	中日韩兼容字符	CJK Compatibility		SQUARE REMU		6094	-1
 ㍖	K	中日韩兼容字符	CJK Compatibility		SQUARE RENTOGEN		6095	-1
 ㍗	K	中日韩兼容字符	CJK Compatibility		SQUARE WATTO		6096	-1
-㍘	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR ZERO		6097	-1
-㍙	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR ONE		6098	-1
-㍚	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR TWO		6099	-1
-㍛	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR THREE		6100	-1
-㍜	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR FOUR		6101	-1
-㍝	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR FIVE		6102	-1
-㍞	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR SIX		6103	-1
-㍟	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR SEVEN		6104	-1
-㍠	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR EIGHT		6105	-1
-㍡	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR NINE		6106	-1
-㍢	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR TEN		6107	-1
-㍣	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR ELEVEN		6108	-1
-㍤	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR TWELVE		6109	-1
-㍥	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR THIRTEEN		6110	-1
-㍦	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR FOURTEEN		6111	-1
-㍧	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR FIFTEEN		6112	-1
-㍨	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR SIXTEEN		6113	-1
-㍩	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR SEVENTEEN		6114	-1
-㍪	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR EIGHTEEN		6115	-1
-㍫	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR NINETEEN		6116	-1
-㍬	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR TWENTY		6117	-1
-㍭	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR TWENTY-ONE		6118	-1
-㍮	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR TWENTY-TWO		6119	-1
-㍯	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR TWENTY-THREE		6120	-1
-㍰	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR TWENTY-FOUR		6121	-1
+㍘	K	中日韩兼容字符	CJK Compatibility	0点	IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR ZERO		6097	-1
+㍙	S	序号	Serial Numbers	1点	IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR ONE	序号 时间 点 电报	6098	-1
+㍚	S	序号	Serial Numbers	2点	IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR TWO	序号 时间 点 电报	6099	-1
+㍛	S	序号	Serial Numbers	3点	IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR THREE	序号 时间 点 电报	6100	-1
+㍜	S	序号	Serial Numbers	4点	IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR FOUR	序号 时间 点 电报	6101	-1
+㍝	S	序号	Serial Numbers	5点	IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR FIVE	序号 时间 点 电报	6102	-1
+㍞	S	序号	Serial Numbers	6点	IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR SIX	序号 时间 点 电报	6103	-1
+㍟	S	序号	Serial Numbers	7点	IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR SEVEN	序号 时间 点 电报	6104	-1
+㍠	S	序号	Serial Numbers	8点	IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR EIGHT	序号 时间 点 电报	6105	-1
+㍡	S	序号	Serial Numbers	9点	IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR NINE	序号 时间 点 电报	6106	-1
+㍢	S	序号	Serial Numbers	10点	IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR TEN	序号 时间 点 电报	6107	-1
+㍣	S	序号	Serial Numbers	11点	IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR ELEVEN	序号 时间 点 电报	6108	-1
+㍤	S	序号	Serial Numbers	12点	IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR TWELVE	序号 时间 点 电报	6109	-1
+㍥	S	序号	Serial Numbers	13点	IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR THIRTEEN	序号 时间 点 电报	6110	-1
+㍦	S	序号	Serial Numbers	14点	IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR FOURTEEN	序号 时间 点 电报	6111	-1
+㍧	S	序号	Serial Numbers	15点	IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR FIFTEEN	序号 时间 点 电报	6112	-1
+㍨	S	序号	Serial Numbers	16点	IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR SIXTEEN	序号 时间 点 电报	6113	-1
+㍩	S	序号	Serial Numbers	17点	IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR SEVENTEEN	序号 时间 点 电报	6114	-1
+㍪	S	序号	Serial Numbers	18点	IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR EIGHTEEN	序号 时间 点 电报	6115	-1
+㍫	S	序号	Serial Numbers	19点	IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR NINETEEN	序号 时间 点 电报	6116	-1
+㍬	S	序号	Serial Numbers	20点	IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR TWENTY	序号 时间 点 电报	6117	-1
+㍭	S	序号	Serial Numbers	21点	IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR TWENTY-ONE	序号 时间 点 电报	6118	-1
+㍮	S	序号	Serial Numbers	22点	IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR TWENTY-TWO	序号 时间 点 电报	6119	-1
+㍯	S	序号	Serial Numbers	23点	IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR TWENTY-THREE	序号 时间 点 电报	6120	-1
+㍰	S	序号	Serial Numbers	24点	IDEOGRAPHIC TELEGRAPH SYMBOL FOR HOUR TWENTY-FOUR	序号 时间 点 电报	6121	-1
 ㍱	u	计量单位	Units	百帕	SQUARE HPA		6122	-1
 ㍲	u	计量单位	Units	十（da）	SQUARE DA		6123	-1
 ㍳	u	计量单位	Units	天文单位	SQUARE AU		6124	-1
@@ -6231,37 +6231,37 @@ _	p	ASCII 符号	Basic Latin	下划线	LOW LINE		5168	-1
 ㏝	u	计量单位	Units	韦伯	SQUARE WB		6230	-1
 ㏞	u	计量单位	Units	伏特每米	SQUARE V OVER M		6231	-1
 ㏟	u	计量单位	Units	安培每米	SQUARE A OVER M		6232	-1
-㏠	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY ONE		6233	-1
-㏡	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY TWO		6234	-1
-㏢	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY THREE		6235	-1
-㏣	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY FOUR		6236	-1
-㏤	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY FIVE		6237	-1
-㏥	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY SIX		6238	-1
-㏦	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY SEVEN		6239	-1
-㏧	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY EIGHT		6240	-1
-㏨	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY NINE		6241	-1
-㏩	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY TEN		6242	-1
-㏪	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY ELEVEN		6243	-1
-㏫	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY TWELVE		6244	-1
-㏬	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY THIRTEEN		6245	-1
-㏭	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY FOURTEEN		6246	-1
-㏮	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY FIFTEEN		6247	-1
-㏯	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY SIXTEEN		6248	-1
-㏰	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY SEVENTEEN		6249	-1
-㏱	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY EIGHTEEN		6250	-1
-㏲	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY NINETEEN		6251	-1
-㏳	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY TWENTY		6252	-1
-㏴	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY TWENTY-ONE		6253	-1
-㏵	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY TWENTY-TWO		6254	-1
-㏶	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY TWENTY-THREE		6255	-1
-㏷	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY TWENTY-FOUR		6256	-1
-㏸	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY TWENTY-FIVE		6257	-1
-㏹	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY TWENTY-SIX		6258	-1
-㏺	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY TWENTY-SEVEN		6259	-1
-㏻	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY TWENTY-EIGHT		6260	-1
-㏼	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY TWENTY-NINE		6261	-1
-㏽	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY THIRTY		6262	-1
-㏾	K	中日韩兼容字符	CJK Compatibility		IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY THIRTY-ONE		6263	-1
+㏠	S	序号	Serial Numbers	1号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY ONE	序号 日期 号 电报	6233	-1
+㏡	S	序号	Serial Numbers	2号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY TWO	序号 日期 号 电报	6234	-1
+㏢	S	序号	Serial Numbers	3号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY THREE	序号 日期 号 电报	6235	-1
+㏣	S	序号	Serial Numbers	4号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY FOUR	序号 日期 号 电报	6236	-1
+㏤	S	序号	Serial Numbers	5号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY FIVE	序号 日期 号 电报	6237	-1
+㏥	S	序号	Serial Numbers	6号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY SIX	序号 日期 号 电报	6238	-1
+㏦	S	序号	Serial Numbers	7号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY SEVEN	序号 日期 号 电报	6239	-1
+㏧	S	序号	Serial Numbers	8号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY EIGHT	序号 日期 号 电报	6240	-1
+㏨	S	序号	Serial Numbers	9号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY NINE	序号 日期 号 电报	6241	-1
+㏩	S	序号	Serial Numbers	10号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY TEN	序号 日期 号 电报	6242	-1
+㏪	S	序号	Serial Numbers	11号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY ELEVEN	序号 日期 号 电报	6243	-1
+㏫	S	序号	Serial Numbers	12号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY TWELVE	序号 日期 号 电报	6244	-1
+㏬	S	序号	Serial Numbers	13号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY THIRTEEN	序号 日期 号 电报	6245	-1
+㏭	S	序号	Serial Numbers	14号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY FOURTEEN	序号 日期 号 电报	6246	-1
+㏮	S	序号	Serial Numbers	15号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY FIFTEEN	序号 日期 号 电报	6247	-1
+㏯	S	序号	Serial Numbers	16号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY SIXTEEN	序号 日期 号 电报	6248	-1
+㏰	S	序号	Serial Numbers	17号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY SEVENTEEN	序号 日期 号 电报	6249	-1
+㏱	S	序号	Serial Numbers	18号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY EIGHTEEN	序号 日期 号 电报	6250	-1
+㏲	S	序号	Serial Numbers	19号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY NINETEEN	序号 日期 号 电报	6251	-1
+㏳	S	序号	Serial Numbers	20号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY TWENTY	序号 日期 号 电报	6252	-1
+㏴	S	序号	Serial Numbers	21号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY TWENTY-ONE	序号 日期 号 电报	6253	-1
+㏵	S	序号	Serial Numbers	22号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY TWENTY-TWO	序号 日期 号 电报	6254	-1
+㏶	S	序号	Serial Numbers	23号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY TWENTY-THREE	序号 日期 号 电报	6255	-1
+㏷	S	序号	Serial Numbers	24号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY TWENTY-FOUR	序号 日期 号 电报	6256	-1
+㏸	S	序号	Serial Numbers	25号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY TWENTY-FIVE	序号 日期 号 电报	6257	-1
+㏹	S	序号	Serial Numbers	26号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY TWENTY-SIX	序号 日期 号 电报	6258	-1
+㏺	S	序号	Serial Numbers	27号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY TWENTY-SEVEN	序号 日期 号 电报	6259	-1
+㏻	S	序号	Serial Numbers	28号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY TWENTY-EIGHT	序号 日期 号 电报	6260	-1
+㏼	S	序号	Serial Numbers	29号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY TWENTY-NINE	序号 日期 号 电报	6261	-1
+㏽	S	序号	Serial Numbers	30号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY THIRTY	序号 日期 号 电报	6262	-1
+㏾	S	序号	Serial Numbers	31号	IDEOGRAPHIC TELEGRAPH SYMBOL FOR DAY THIRTY-ONE	序号 日期 号 电报	6263	-1
 ㏿	u	计量单位	Units	伽	SQUARE GAL		6264	-1
 ︐	p	竖排标点	Vertical Forms	竖排逗号	PRESENTATION FORM FOR VERTICAL COMMA		6265	-1
 ︑	p	竖排标点	Vertical Forms	竖排顿号	PRESENTATION FORM FOR VERTICAL IDEOGRAPHIC COMMA		6266	-1

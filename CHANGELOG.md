@@ -70,6 +70,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Symbol panel: add English, common Chinese and common Japanese punctuation subcategories under Punctuation & Symbols
 - Symbol panel: add CJK Compatibility subcategory under Text and move those characters into it
 - Symbol panel: add Runic category under Text
+- Symbol panel: add Serial Numbers category under Numbers & Units
 
 #### Changed
 
@@ -82,6 +83,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Symbol panel: reopening restores the last category and scroll position
 - Symbol panel: merge Emoji/Pictographs supplement into Emoji and Tai Xuan Jing symbols into Hexagrams
 - Symbol panel: move circled numbers 21-50 from Enclosed CJK Letters to Circled Numbers
+- Symbol panel: move circled/bracketed numerals and black-square circled numbers 10-80 into Circled Numbers
 
 #### Fixed
 
@@ -101,6 +103,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 符号面板：标点与符号下新增英文标点、中文常用标点、日文常用标点三个子分类
 - 符号面板：文字下新增「中日韩兼容字符」子分类，相关字符从符号移入
 - 符号面板：文字下新增卢恩文分类（83 个字母）
+- 符号面板：数字与单位下新增「序号」分类（1-24 点、1-31 号）
 
 #### 变更
 
@@ -113,6 +116,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 符号面板：重新打开时恢复上次关闭的分类和滚动位置
 - 符号面板：Emoji / 象形补充并入表情，太玄经符号并入卦象
 - 符号面板：带圈数字 21-50 从「带圈中日韩字母」移到「带圈数字」
+- 符号面板：带括号/带圈汉字一~十及黑底带圈数字 10-80 移入「带圈数字」
 
 #### 修复
 

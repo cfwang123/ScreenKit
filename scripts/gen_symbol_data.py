@@ -238,7 +238,9 @@ def reclass(cp, ch, cat):
             if unicodedata.category(ch) == "No":
                 return "o", None, None
             return "l", None, None
-        if 0x3251 <= cp <= 0x325F or 0x32B1 <= cp <= 0x32BF:
+        if (0x3220 <= cp <= 0x3229 or 0x3248 <= cp <= 0x324F
+                or 0x3251 <= cp <= 0x325F or 0x3280 <= cp <= 0x3289
+                or 0x32B1 <= cp <= 0x32BF):
             return "o", None, None
         return None
     if any(a <= cp <= b for a, b in PLAY_RANGES) or 0x1FA00 <= cp <= 0x1FA6F:
@@ -360,6 +362,21 @@ def extra_cat(cp):
     return "p" if unicodedata.category(chr(cp)).startswith("P") else "y"
 
 
+TELEGRAPH_NUMS = {w: i for i, w in enumerate(
+    "ZERO ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE TEN ELEVEN TWELVE THIRTEEN "
+    "FOURTEEN FIFTEEN SIXTEEN SEVENTEEN EIGHTEEN NINETEEN".split())}
+for _tens, _base in (("TWENTY", 20), ("THIRTY", 30), ("FORTY", 40), ("FIFTY", 50),
+                     ("SIXTY", 60), ("SEVENTY", 70), ("EIGHTY", 80), ("NINETY", 90)):
+    TELEGRAPH_NUMS[_tens] = _base
+    for _i, _w in enumerate("ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE".split(), 1):
+        TELEGRAPH_NUMS[_tens + "-" + _w] = _base + _i
+CN_NUMS = dict(zip("ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE TEN".split(), "一二三四五六七八九十"))
+
+
+def wordnum(s):
+    return TELEGRAPH_NUMS.get(s.replace(" ", "-"))
+
+
 def derived_zh(cp, ch, en):
     if cp in OVERRIDE:
         return OVERRIDE[cp]
@@ -367,6 +384,11 @@ def derived_zh(cp, ch, en):
         return ZH[cp]
     if cp in UNIT_ZH:
         return UNIT_ZH[cp]
+    m = re.match(r"IDEOGRAPHIC TELEGRAPH SYMBOL FOR (HOUR|DAY) (.+)$", en)
+    if m:
+        num = wordnum(m.group(2))
+        if num is not None:
+            return str(num) + ("点" if m.group(1) == "HOUR" else "号")
     # 全角/半角：拆出基本字符再套名字
     nfkc = unicodedata.normalize("NFKC", ch)
     if 0xFF00 <= cp <= 0xFFEF and len(nfkc) == 1 and nfkc != ch:
@@ -393,13 +415,15 @@ def derived_zh(cp, ch, en):
         return "带圈" + ("片假名" if m.group(1) == "KATAKANA" else "谚文") + m.group(2).lower()
     m = re.match(r"CIRCLED IDEOGRAPH (.+)", en)
     if m:
-        return "带圈汉字" + m.group(1)
+        return "带圈汉字" + CN_NUMS.get(m.group(1), m.group(1))
     m = re.match(r"CIRCLED NUMBER (.+?) ON BLACK SQUARE", en)
     if m:
-        return "黑底带圈数字" + m.group(1).lower()
+        num = wordnum(m.group(1))
+        return "黑底带圈数字" + (str(num) if num is not None else m.group(1).lower())
     m = re.match(r"CIRCLED NUMBER (.+)", en)
     if m:
-        return "带圈数字" + m.group(1).lower()
+        num = wordnum(m.group(1))
+        return "带圈数字" + (str(num) if num is not None else m.group(1).lower())
     # 1F100 带圈字母数字补充
     m = re.match(r"DIGIT (ZERO|ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN|EIGHT|NINE) (FULL STOP|COMMA)", en)
     if m:
@@ -1087,6 +1111,17 @@ def main():
     for e in entries:
         if e[1] == "y" and e[2] == "中日韩兼容字符":
             e[1] = "K"
+
+    # 序号：电报时间点 1-24 点、日期 1-31 号单列
+    for e in entries:
+        if len(e[0]) == 1 and e[1] == "K":
+            cp = ord(e[0])
+            if 0x3359 <= cp <= 0x3370:
+                e[1], e[2], e[3] = "S", "序号", "Serial Numbers"
+                e[6] = "序号 时间 点 电报"
+            elif 0x33E0 <= cp <= 0x33FE:
+                e[1], e[2], e[3] = "S", "序号", "Serial Numbers"
+                e[6] = "序号 日期 号 电报"
 
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         imgi = 0
