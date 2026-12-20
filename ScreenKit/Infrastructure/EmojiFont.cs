@@ -5,7 +5,7 @@ namespace ScreenKit;
 
 /// <summary>
 /// emoji 自绘：遍历字体 COLR 图层 + CPAL 调色板，用 WPF 几何画彩色字形。
-/// 优先用「安装功能」放到 web\emoji.ttf 的字体（COLR v1），其次开发目录的 Assets\emoji.ttf，
+/// 优先用 web\emoji.ttf（手动放的），其次完整包随带的 Assets\emoji.ttf（开发目录也是这份），
 /// 都没有时回退到系统 Segoe UI Emoji（COLR v0）。
 /// 不依赖位图图集，任意尺寸都清晰；两边都没有时返回 null，调用方回退到文本渲染。
 /// </summary>
@@ -129,7 +129,7 @@ static class EmojiFont {
 	}
 
 	/// <summary>
-	/// 字体候选：安装功能下载的 web\emoji.ttf 优先，其次开发目录的 Assets\emoji.ttf，
+	/// 字体候选：web\emoji.ttf 优先，其次完整包随带的 Assets\emoji.ttf，
 	/// 最后是系统 / 用户安装的 Segoe UI Emoji。前两个是同一份字体，整形表与之对应。
 	/// </summary>
 	static IEnumerable<(string path, bool bundled)> candidates() {

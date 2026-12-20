@@ -37,6 +37,7 @@
     <None Include="Assets\app.ico" CopyToOutputDirectory="PreserveNewest" Link="Assets\app.ico" />
     <None Include="Assets\cast.ico" CopyToOutputDirectory="PreserveNewest" Link="Assets\cast.ico" Condition="Exists('Assets\cast.ico')" />
     <None Include="Assets\emoji-OFL.txt" CopyToOutputDirectory="PreserveNewest" Link="Assets\emoji-OFL.txt" Condition="Exists('Assets\emoji-OFL.txt')" />
+    <!-- 面板 emoji 自绘字体：完整包随包，精简包在 PackageSlimRelease 里排除 -->
     <None Include="Assets\emoji.ttf" CopyToOutputDirectory="PreserveNewest" Link="Assets\emoji.ttf" Condition="Exists('Assets\emoji.ttf')" />
     <None Include="..\LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\LICENSE')" />
     <None Include="..\THIRD_PARTY_NOTICES.md" Link="THIRD_PARTY_NOTICES.md" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\THIRD_PARTY_NOTICES.md')" />
@@ -335,7 +336,7 @@
       <_SlimRoot Remove="$(OutputPath)WpfOCR.x86.exe.config" />
       <_SlimRoot Remove="$(OutputPath)WpfOCR.exe" />
       <_SlimRoot Remove="$(OutputPath)WpfOCR.exe.config" />
-      <_SlimAssets Include="$(OutputPath)Assets\**\*.*" Condition="Exists('$(OutputPath)Assets')" />
+      <_SlimAssets Include="$(OutputPath)Assets\**\*.*" Exclude="$(OutputPath)Assets\emoji.ttf" Condition="Exists('$(OutputPath)Assets')" />
       <_SlimWeb Include="$(OutputPath)web\**\*.*" Condition="Exists('$(OutputPath)web')" />
       <!-- 发布包只要合成后的 web\tools.js，不要 web\tools 里的各工具脚本和阅读器上传的书 -->
       <_SlimWeb Remove="$(OutputPath)web\tools\**\*.*" />
@@ -348,8 +349,6 @@
       <!-- emoji 字体不进精简包：帮助 → 安装功能 里按需下载；开发机上仍有 web/ 副本 -->
       <_SlimWeb Remove="$(OutputPath)web\emoji.woff2" />
       <_SlimWeb Remove="$(OutputPath)web\emoji-OFL.txt" />
-      <!-- 面板 emoji 自绘用的 ttf 也不进精简包（缺字体时用系统 Segoe UI Emoji） -->
-      <_SlimAssets Remove="$(OutputPath)Assets\emoji.ttf" />
       <_SlimLang Include="$(OutputPath)lang\*.toml" Condition="Exists('$(OutputPath)lang')" />
       <!-- USB AOA 驱动与 SOAP 调试示例 WSDL：随包发布（net48 输出已有） -->
       <_SlimInf Include="$(OutputPath)winusb-aoa.inf" Condition="Exists('$(OutputPath)winusb-aoa.inf')" />
