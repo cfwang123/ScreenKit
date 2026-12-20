@@ -81,6 +81,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Symbol panel: two-level category navigation with 5 groups and 47 child items, item counts, and search scoped to the selected category
 - Symbol panel: reopening restores the last category and scroll position
 - Symbol panel: merge Emoji/Pictographs supplement into Emoji and Tai Xuan Jing symbols into Hexagrams
+- Symbol panel: move circled numbers 21-50 from Enclosed CJK Letters to Circled Numbers
 
 #### Fixed
 
@@ -111,6 +112,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 符号面板：改为两列两级分类导航（5 个一级组、47 个二级子项），分类显示符号数量，搜索只筛选当前分类
 - 符号面板：重新打开时恢复上次关闭的分类和滚动位置
 - 符号面板：Emoji / 象形补充并入表情，太玄经符号并入卦象
+- 符号面板：带圈数字 21-50 从「带圈中日韩字母」移到「带圈数字」
 
 #### 修复
 

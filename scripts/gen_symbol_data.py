@@ -238,6 +238,8 @@ def reclass(cp, ch, cat):
             if unicodedata.category(ch) == "No":
                 return "o", None, None
             return "l", None, None
+        if 0x3251 <= cp <= 0x325F or 0x32B1 <= cp <= 0x32BF:
+            return "o", None, None
         return None
     if any(a <= cp <= b for a, b in PLAY_RANGES) or 0x1FA00 <= cp <= 0x1FA6F:
         return "j", None, None
