@@ -7188,6 +7188,7 @@ INSERT INTO ja_word(reading,text,rank) VALUES('きょう','今日',1);";
 		st.Touch(a);
 		st.RememberTabs(new[] { a, b, c }, 2);
 		st.Save();
+		DataStore.Reset();
 		var back = MdReadState.Load();
 		if (back.Tabs.Count != 3 || back.Tabs[0] != a || back.ActiveTab != 2) {
 			Err($"FAIL: 存读不一致 tabs={back.Tabs.Count} active={back.ActiveTab}");
@@ -7195,10 +7196,13 @@ INSERT INTO ja_word(reading,text,rank) VALUES('きょう','今日',1);";
 		}
 		Out($"state: tabs={string.Join(",", back.Tabs.Select(Path.GetFileName))} active={back.ActiveTab}");
 
-		// —— 恢复：重开窗口应带出上次的标签 ——
+		// —— 恢复：与主窗一致先 RestoreLastSession 再 Show，选出上次看的中间那个标签 ——
+		st.RememberTabs(new[] { a, b, c }, 1);
+		st.Save();
+		DataStore.Reset();
 		var w = new MdReadWindow(cfg);
-		w.Show();
 		w.RestoreLastSession();
+		w.Show();
 		var tick = Environment.TickCount;
 		while (Environment.TickCount - tick < 8000) {
 			pump();
@@ -7206,6 +7210,19 @@ INSERT INTO ja_word(reading,text,rank) VALUES('きょう','今日',1);";
 		}
 		if (w.TabCount != 3) { Err($"FAIL: 恢复后标签数 {w.TabCount} ≠ 3"); bad++; }
 		else Out($"restore: tabs={w.TabCount} status={w.CurrentStatus}");
+		if (!string.Equals(w.CurrentPath, b, StringComparison.OrdinalIgnoreCase)) {
+			Err($"FAIL: 恢复后当前标签是 {Path.GetFileName(w.CurrentPath)}，应为 {Path.GetFileName(b)}");
+			bad++;
+		}
+		// 切换标签立即写盘，不依赖关窗
+		w.SelectTab(2);
+		DataStore.Reset();
+		var switched = MdReadState.Load();
+		if (switched.ActiveTab != 2 || switched.Tabs.Count != 3) {
+			Err($"FAIL: 切标签后状态没更新 active={switched.ActiveTab} tabs={switched.Tabs.Count}");
+			bad++;
+		}
+		else Out($"switch: active={switched.ActiveTab}");
 		// 菜单里要真有东西：恢复后历史应至少列出这 3 个文件
 		var hist = w.HistoryPaths;
 		Out($"history menu: {hist.Count} 项 {string.Join(",", hist.Select(Path.GetFileName))}");
@@ -7239,6 +7256,20 @@ INSERT INTO ja_word(reading,text,rank) VALUES('きょう','今日',1);";
 			try { nw.Close(); } catch { }
 			pump();
 		}
+		var ctab = w.TabCount;
+		w.CloseTab(ctab - 1);
+		var ctick = Environment.TickCount;
+		while (Environment.TickCount - ctick < 2000) {
+			pump();
+			if (w.TabCount == ctab - 1) break;
+		}
+		DataStore.Reset();
+		var closed = MdReadState.Load();
+		if (closed.Tabs.Count != ctab - 1) {
+			Err($"FAIL: 关标签后状态没更新 tabs={closed.Tabs.Count} 应为 {ctab - 1}");
+			bad++;
+		}
+		else Out($"close tab: saved tabs={closed.Tabs.Count}");
 		try { w.Close(); } catch { }
 		pump();
 		DataStore.UsePath(null);
@@ -11516,8 +11547,3 @@ sealed class CliZeroStream : Stream {
 	public override void SetLength(long value) => throw new NotSupportedException();
 	public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
 }
-
-
-
-
-

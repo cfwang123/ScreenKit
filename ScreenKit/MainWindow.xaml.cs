@@ -1336,6 +1336,7 @@ public partial class MainWindow : Window {
 			opt.SnapAnnFont = ImageUtil.NormSnapAnnFont(ImageUtil.CurrentSnapAnnFont);
 			savewindowbounds();
 			savestartup();
+			try { mdReadWin?.SaveState(); } catch { }
 			try { dicthost?.SaveSelSize(opt); } catch { }
 			savettsprefs();
 			saveasrprefs();

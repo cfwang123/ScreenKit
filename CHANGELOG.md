@@ -90,6 +90,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 
 - Symbol panel: fix clicking a symbol not inserting in WezTerm; symbols are now delivered as window messages
 - Symbol panel: move dingbat circled digits (black circled 1-10 and sans-serif variants) into the circled numbers category
+- Document reader: restore the last active tab after restart and save tab changes on switch, close, and app exit
 
 ### 中文
 
@@ -124,6 +125,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 
 - 符号输入面板：修复在 WezTerm 下点击符号无法输入，符号改为窗口消息送入
 - 符号面板：装饰符号区的带圈数字（黑底带圈 1-10 及无衬线变体）归入带圈数字分类
+- 文档阅读器：重启后按上次选中的标签恢复，切换或关闭标签及退出程序时也保存标签状态
 
 ## v1.0.45 (2026-12-17)
 
