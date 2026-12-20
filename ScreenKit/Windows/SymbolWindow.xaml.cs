@@ -359,7 +359,8 @@ public partial class SymbolWindow : Window {
 		if (x < 4) x = 4;
 		if (y + h > lgrid.ActualHeight - 4) y = p.Y - h - 10;
 		if (y < 4) y = 4;
-		lbtip.Margin = new Thickness(x, y, 0, 0);
+		Canvas.SetLeft(lbtip, x);
+		Canvas.SetTop(lbtip, y);
 		lbtip.Visibility = Visibility.Visible;
 	}
 
