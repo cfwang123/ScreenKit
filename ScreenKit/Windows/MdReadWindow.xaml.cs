@@ -39,10 +39,7 @@ public partial class MdReadWindow : Window {
 	string findtext = "";
 	/// <summary>窗口还没显示时攒下的待开文件。</summary>
 	readonly List<string> pending = new();
-	/// <summary>窗口还没显示时收到的恢复请求，Loaded 后按 ActiveTab 恢复。</summary>
-	List<string> restorfiles;
-	int restoractive;
-	/// <summary>历史文件与上次的标签，存 mdread.json。</summary>
+	/// <summary>历史文件，存 data.json 的 mdread 段。</summary>
 	MdReadState state = new();
 	/// <summary>state 是否已经从磁盘读过；没读过就写会把别人的历史抹掉。</summary>
 	bool stateloaded;
@@ -77,7 +74,7 @@ public partial class MdReadWindow : Window {
 		Closed += (_, _) => livelist.Remove(this);
 	}
 
-	/// <summary>拆出来的子窗口：不进历史恢复，标签关完自动关窗。</summary>
+	/// <summary>拆出来的子窗口：不写历史，标签关完自动关窗。</summary>
 	MdReadWindow(OcrOptions o, bool isSecondary) : this(o) {
 		secondary = isSecondary;
 	}
@@ -94,22 +91,6 @@ public partial class MdReadWindow : Window {
 		}
 		opendrop(list.ToArray());
 	}
-
-	/// <summary>把上次关窗时开着的标签恢复回来；只开第一个，其余按需重建。</summary>
-	public void RestoreLastSession() {
-		loadstate();
-		var files = state.Tabs.Where(File.Exists).ToList();
-		if (files.Count == 0) return;
-		if (!IsLoaded) {
-			restorfiles = files;
-			restoractive = state.ActiveTab;
-			return;
-		}
-		openrestored(files, state.ActiveTab);
-	}
-
-	/// <summary>主窗退出走 Environment.Exit，不会触发 Closed；退出前调用这里把标签状态写盘。</summary>
-	internal void SaveState() => remember();
 
 	/// <summary>读一次磁盘上的状态；只读一次，读过后就只在本进程里攒。</summary>
 	void loadstate() {
@@ -154,17 +135,8 @@ public partial class MdReadWindow : Window {
 		activatetab(tabs[i]);
 	}
 
-	/// <summary>自测用：关第 i 个标签。</summary>
-	internal void CloseTab(int i) {
-		if (i < 0 || i >= tabs.Count) return;
-		closetab(tabs[i]);
-	}
-
 	/// <summary>自测用：当前标签顺序。</summary>
 	internal List<string> TabPaths => tabs.Select(t => t.Path).ToList();
-
-	/// <summary>自测用：当前标签路径。</summary>
-	internal string CurrentPath => cur?.Path ?? "";
 
 	/// <summary>自测用：「历史文件」菜单里的路径。</summary>
 	internal List<string> HistoryPaths =>
@@ -554,12 +526,6 @@ public partial class MdReadWindow : Window {
 			catch { }
 		};
 		Loaded += (_, _) => {
-			if (restorfiles != null) {
-				var files = restorfiles;
-				var active = restoractive;
-				restorfiles = null;
-				openrestored(files, active);
-			}
 			if (pending.Count > 0) {
 				var queued = pending.ToArray();
 				pending.Clear();
@@ -663,27 +629,14 @@ public partial class MdReadWindow : Window {
 		if (bad > 0) lbstat.Text = string.Format(Loc.T("mdread.bad.part"), opened, bad);
 	}
 
-	/// <summary>恢复上次的标签：一次建齐，选中上次看的那个。</summary>
-	void openrestored(List<string> files, int active) {
-		var opened = 0;
-		foreach (var f in files) {
-			if (openone(f)) opened++;
-		}
-		if (opened == 0) return;
-		updatetabs();
-		activatetab(tabs[Math.Min(Math.Max(0, active), tabs.Count - 1)]);
-	}
-
-	/// <summary>记住当前标签与历史，写 mdread.json。子窗口不写，免得把主窗状态盖掉。</summary>
+	/// <summary>记住历史并更新菜单。子窗口不写，免得把主窗历史盖掉。</summary>
 	void remember() {
 		if (secondary) return;
 		try {
-			// 没读过磁盘就写，会把上次的历史和标签覆盖成空的
+			// 没读过磁盘就写，会把上次的历史覆盖成空的
 			loadstate();
 			state.History.RemoveAll(p => !File.Exists(p));
 			foreach (var t in tabs) state.Touch(t.Path);
-			var active = cur == null ? 0 : Math.Max(0, tabs.IndexOf(cur));
-			state.RememberTabs(tabs.Select(t => t.Path), active);
 			state.Save();
 			buildhistorymenu();
 		}
@@ -791,7 +744,6 @@ public partial class MdReadWindow : Window {
 		showtabstate();
 		ensureviewer(t);
 		showpage(t);
-		remember();
 	}
 
 	void ensureviewer(Tab t) {
@@ -1370,7 +1322,6 @@ public partial class MdReadWindow : Window {
 			cur = null;
 			Title = Loc.T("mdread.title");
 			showempty();
-			remember();
 			// 拖出来的子窗标签关完就自己关，别留个空窗
 			if (secondary) Close();
 			return;
@@ -1385,7 +1336,6 @@ public partial class MdReadWindow : Window {
 		Title = Loc.T("mdread.title");
 		updatetabs();
 		showempty();
-		remember();
 	}
 
 	void dispose(Tab t) {

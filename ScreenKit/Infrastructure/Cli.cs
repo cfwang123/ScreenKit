@@ -7147,8 +7147,8 @@ INSERT INTO ja_word(reading,text,rank) VALUES('きょう','今日',1);";
 	}
 
 	/// <summary>
-	/// 标签状态自测：历史文件菜单、上次标签恢复、跨窗拆分与合并。
-	/// 只用临时文件，不动 exe 旁的 mdread.json。
+	/// 标签状态自测：历史文件菜单、重启后空窗口、跨窗拆分与合并。
+	/// 只用临时文件，不动 exe 旁的 data.json。
 	/// </summary>
 	static int testmdtabs(OcrOptions cfg) {
 		var dir = Path.Combine(Path.GetTempPath(), "ScreenKit_mdtabs");
@@ -7182,51 +7182,42 @@ INSERT INTO ja_word(reading,text,rank) VALUES('きょう','今日',1);";
 		}
 		Out($"history: count={st.History.Count} cap={st2.History.Count}/{MdReadState.HISTORY_MAX}");
 
-		// —— 存读：标签与选中项要能原样回来。走 data.json 的 mdread 段，指到临时文件 ——
+		// —— 存读：历史要能原样回来。走 data.json 的 mdread 段，指到临时文件 ——
 		var file = Path.Combine(dir, "data.json");
 		DataStore.UsePath(file);
 		st.Touch(a);
-		st.RememberTabs(new[] { a, b, c }, 2);
 		st.Save();
 		DataStore.Reset();
 		var back = MdReadState.Load();
-		if (back.Tabs.Count != 3 || back.Tabs[0] != a || back.ActiveTab != 2) {
-			Err($"FAIL: 存读不一致 tabs={back.Tabs.Count} active={back.ActiveTab}");
+		if (back.History.Count != 3 || back.History[0] != a) {
+			Err($"FAIL: 存读不一致 history={back.History.Count}");
 			bad++;
 		}
-		Out($"state: tabs={string.Join(",", back.Tabs.Select(Path.GetFileName))} active={back.ActiveTab}");
+		Out($"state: history={string.Join(",", back.History.Select(Path.GetFileName))}");
 
-		// —— 恢复：与主窗一致先 RestoreLastSession 再 Show，选出上次看的中间那个标签 ——
-		st.RememberTabs(new[] { a, b, c }, 1);
-		st.Save();
+		// —— 重启后打开阅读器：不恢复上次文档，只有空窗口和历史菜单 ——
 		DataStore.Reset();
 		var w = new MdReadWindow(cfg);
-		w.RestoreLastSession();
 		w.Show();
 		var tick = Environment.TickCount;
-		while (Environment.TickCount - tick < 8000) {
+		while (Environment.TickCount - tick < 2000) {
 			pump();
-			if (w.CurrentReady && w.TabCount == 3) break;
+			if (w.IsLoaded) break;
 		}
-		if (w.TabCount != 3) { Err($"FAIL: 恢复后标签数 {w.TabCount} ≠ 3"); bad++; }
-		else Out($"restore: tabs={w.TabCount} status={w.CurrentStatus}");
-		if (!string.Equals(w.CurrentPath, b, StringComparison.OrdinalIgnoreCase)) {
-			Err($"FAIL: 恢复后当前标签是 {Path.GetFileName(w.CurrentPath)}，应为 {Path.GetFileName(b)}");
-			bad++;
-		}
-		// 切换标签立即写盘，不依赖关窗
-		w.SelectTab(2);
-		DataStore.Reset();
-		var switched = MdReadState.Load();
-		if (switched.ActiveTab != 2 || switched.Tabs.Count != 3) {
-			Err($"FAIL: 切标签后状态没更新 active={switched.ActiveTab} tabs={switched.Tabs.Count}");
-			bad++;
-		}
-		else Out($"switch: active={switched.ActiveTab}");
-		// 菜单里要真有东西：恢复后历史应至少列出这 3 个文件
+		if (w.TabCount != 0) { Err($"FAIL: 新窗口不该自动打开文档 tabs={w.TabCount}"); bad++; }
+		else Out("restore: empty window");
+		// 历史菜单里要真有东西
 		var hist = w.HistoryPaths;
 		Out($"history menu: {hist.Count} 项 {string.Join(",", hist.Select(Path.GetFileName))}");
 		if (hist.Count < 3) { Err($"FAIL: 历史菜单只有 {hist.Count} 项"); bad++; }
+		w.OpenFiles(new[] { a, b, c });
+		var otick = Environment.TickCount;
+		while (Environment.TickCount - otick < 8000) {
+			pump();
+			if (w.CurrentReady && w.TabCount == 3) break;
+		}
+		if (w.TabCount != 3) { Err($"FAIL: 打开后标签数 {w.TabCount} ≠ 3"); bad++; }
+		else Out($"open: tabs={w.TabCount} status={w.CurrentStatus}");
 
 		// —— 条内排序 ——
 		var before = string.Join(",", w.TabPaths.Select(Path.GetFileName));
@@ -7256,20 +7247,6 @@ INSERT INTO ja_word(reading,text,rank) VALUES('きょう','今日',1);";
 			try { nw.Close(); } catch { }
 			pump();
 		}
-		var ctab = w.TabCount;
-		w.CloseTab(ctab - 1);
-		var ctick = Environment.TickCount;
-		while (Environment.TickCount - ctick < 2000) {
-			pump();
-			if (w.TabCount == ctab - 1) break;
-		}
-		DataStore.Reset();
-		var closed = MdReadState.Load();
-		if (closed.Tabs.Count != ctab - 1) {
-			Err($"FAIL: 关标签后状态没更新 tabs={closed.Tabs.Count} 应为 {ctab - 1}");
-			bad++;
-		}
-		else Out($"close tab: saved tabs={closed.Tabs.Count}");
 		try { w.Close(); } catch { }
 		pump();
 		DataStore.UsePath(null);

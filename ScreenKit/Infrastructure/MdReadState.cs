@@ -4,7 +4,7 @@ using ScreenKit.Json;
 namespace ScreenKit;
 
 /// <summary>
-/// 文档阅读器的历史文件与上次打开的标签。存在 data.json 的 mdread 段，
+/// 文档阅读器的历史文件。存在 data.json 的 mdread 段，
 /// 不进 config.toml：这是界面状态，跟着阅读器走。
 /// </summary>
 sealed class MdReadState {
@@ -13,12 +13,6 @@ sealed class MdReadState {
 
 	/// <summary>历史文件，最近的在前，最多 <see cref="HISTORY_MAX"/> 条。</summary>
 	public List<string> History { get; set; } = new();
-
-	/// <summary>上次关闭窗口时开着的文件，按标签顺序；下次开窗按它恢复。</summary>
-	public List<string> Tabs { get; set; } = new();
-
-	/// <summary>上次看的是第几个标签（0-based）。</summary>
-	public int ActiveTab { get; set; }
 
 	/// <summary>菜单「历史文件」最多显示几条。</summary>
 	public const int HISTORY_MAX = 10;
@@ -36,8 +30,6 @@ sealed class MdReadState {
 			}
 			st ??= new MdReadState();
 			st.History = clean(st.History, HISTORY_MAX);
-			st.Tabs = clean(st.Tabs, int.MaxValue);
-			if (st.ActiveTab < 0) st.ActiveTab = 0;
 			return st;
 		}
 		catch {
@@ -68,12 +60,6 @@ sealed class MdReadState {
 		History.Insert(0, path);
 		if (History.Count > HISTORY_MAX)
 			History.RemoveRange(HISTORY_MAX, History.Count - HISTORY_MAX);
-	}
-
-	/// <summary>记下当前开着的标签与选中的那个。</summary>
-	public void RememberTabs(IEnumerable<string> paths, int active) {
-		Tabs = clean(paths?.ToList(), int.MaxValue);
-		ActiveTab = Math.Max(0, active);
 	}
 
 	/// <summary>去掉空项和重复项（按顺序保留第一次出现），截到 max 条。</summary>

@@ -1336,7 +1336,6 @@ public partial class MainWindow : Window {
 			opt.SnapAnnFont = ImageUtil.NormSnapAnnFont(ImageUtil.CurrentSnapAnnFont);
 			savewindowbounds();
 			savestartup();
-			try { mdReadWin?.SaveState(); } catch { }
 			try { dicthost?.SaveSelSize(opt); } catch { }
 			savettsprefs();
 			saveasrprefs();
@@ -4864,12 +4863,7 @@ public partial class MainWindow : Window {
 		opentoolwin(ref glyphModWin, () => new GlyphModWindow(), "menu.glyphmod");
 
 	void openmdread() =>
-		opentoolwin(ref mdReadWin, () => {
-			// 上次关窗时开着哪些文件就恢复哪些
-			var w = new MdReadWindow(opt);
-			w.RestoreLastSession();
-			return w;
-		}, "menu.mdread");
+		opentoolwin(ref mdReadWin, () => new MdReadWindow(opt), "menu.mdread");
 
 	// 热键：窗口已在最前面则隐藏；没显示、最小化或压在其他窗口后面则显示并置顶。
 	void togglemdread() {
