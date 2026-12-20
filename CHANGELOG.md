@@ -8,6 +8,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 
 ## Versions / 版本索引
 
+- [v1.0.46 (2026-12-21)](#v1046-2026-12-21)
 - [v1.0.45 (2026-12-17)](#v1045-2026-12-17)
 - [v1.0.44 (2026-12-09)](#v1044-2026-12-09)
 - [v1.0.43 (2026-12-06)](#v1043-2026-12-06)
@@ -55,13 +56,13 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - [v1.0.1 (2026-08-07)](#v101-2026-08-07)
 - [v1.0.0 (2026-08-01)](#v100-2026-08-01)
 
-## unreleased
+## v1.0.46 (2026-12-21)
 
 ### English
 
 #### Added
 
-- Symbol panel: two-level category navigation with many new categories and counts, scoped search, hover descriptions, and an emoji-capable font selector that previews the chosen font and lists only single-glyph symbols; it no longer closes on outside clicks or Esc, restores the last category and scroll position, fixes WezTerm insertion, and uses Noto Color Emoji (downloaded on demand in the slim package)
+- Symbol panel: two-level category navigation with many new categories and counts, scoped search, hover descriptions, and an emoji-capable font selector that previews the chosen font and lists only single-glyph symbols; it no longer closes on outside clicks or Esc, restores the last category and scroll position, and uses Noto Color Emoji (downloaded on demand in the slim package)
 
 #### Changed
 
@@ -71,7 +72,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 
 #### 新增
 
-- 符号面板：改为两列两级分类导航，新增大量分类并显示数量，支持分类内搜索、悬停说明，以及选择支持 emoji 的字体后按该字体预览并只列出单个字形的符号；面板不再点外部或按 Esc 关闭，重开恢复上次分类和滚动位置，修复 WezTerm 输入，emoji 改用 Noto Color Emoji（精简包按需下载）
+- 符号面板：改为两列两级分类导航，新增大量分类并显示数量，支持分类内搜索、悬停说明，以及选择支持 emoji 的字体后按该字体预览并只列出单个字形的符号；面板不再点外部或按 Esc 关闭，重开恢复上次分类和滚动位置，emoji 改用 Noto Color Emoji（精简包按需下载）
 
 #### 变更
 
