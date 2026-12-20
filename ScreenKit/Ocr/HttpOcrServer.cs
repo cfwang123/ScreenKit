@@ -1176,7 +1176,7 @@ sealed partial class HttpOcrServer : IDisposable {
 	/// 只留画得出 emoji 的字体：按字形表查几个有代表性的码位。只有 U+2600 那类符号、
 	/// 没有增补平面 emoji 的字体（Segoe UI Symbol、各种等线）不算，免得列表里混一堆用不了的字形。
 	/// </summary>
-	static string[] emojifonts() {
+	internal static string[] emojifonts() {
 		lock (fontlock) {
 			var now = Environment.TickCount;
 			if (emjNames != null && unchecked(now - lastemj) < FONTCACHEMS) return emjNames;

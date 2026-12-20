@@ -72,7 +72,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Symbol panel: add Runic category under Text
 - Symbol panel: add Serial Numbers category under Numbers & Units
 - Symbol panel: show Chinese/English description when hovering a symbol
-- Symbol panel: add a font selector beside the search box; picking a font shows and previews only the symbols that font supports
+- Symbol panel: add an emoji-capable font selector beside the search box (same font list as the web tools); picking a font previews symbols in it and shows only the symbols that font supports
 
 #### Changed
 
@@ -110,7 +110,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 符号面板：文字下新增卢恩文分类（83 个字母）
 - 符号面板：数字与单位下新增「序号」分类（1-24 点、1-31 号）
 - 符号面板：悬停符号时显示中英文说明文字
-- 符号面板：搜索框旁新增字体选择，选中字体后只显示该字体支持的符号并用该字体预览
+- 符号面板：搜索框旁新增字体选择，只列支持 emoji 的字体（与网页工具一致），选中后按该字体预览并只显示它支持的符号
 
 #### 变更
 

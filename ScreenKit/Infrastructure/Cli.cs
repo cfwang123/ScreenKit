@@ -9037,18 +9037,46 @@ INSERT INTO ja_word(reading,text,rank) VALUES('きょう','今日',1);";
 				savepng(hr, hoverpng);
 				Out($"hover {first.Tip} -> {hoverpng}");
 			}
-			var fname = "Segoe UI Symbol";
-			var fsel = SymbolCatalog.Groups[0].Children[0].Sel;
-			var before = SymbolCatalog.Count(fsel);
+			var emjfonts = HttpOcrServer.emojifonts();
+			Out("emoji fonts=" + emjfonts.Length + " " + string.Join(", ", emjfonts));
+			var combo = typeof(SymbolWindow).GetField("efont", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)?.GetValue(w) as System.Windows.Controls.ComboBox;
+			if (emjfonts.Length == 0 || combo == null || combo.Items.Count != emjfonts.Length + 1) {
+				Err("emoji font list mismatch");
+				return 1;
+			}
+			var fname = emjfonts[0];
 			var cps = GlyphCoverage.ForFont(fname);
+			SymSel fsel = null;
+			var fgi = -1;
+			var fci = -1;
+			var before = 0;
+			for (var g = 0; g < SymbolCatalog.Groups.Count && fsel == null; g++) {
+				var grp = SymbolCatalog.Groups[g];
+				for (var c = 0; c < grp.Children.Length; c++) {
+					var cs = grp.Children[c].Sel;
+					var n0 = SymbolCatalog.Count(cs);
+					var n1 = SymbolCatalog.Count(cs, cps);
+					if (n1 > 0 && n1 < n0) {
+						fsel = cs;
+						fgi = g;
+						fci = c;
+						before = n0;
+						break;
+					}
+				}
+			}
+			if (fsel == null) {
+				Err("no partially supported category for " + fname);
+				return 1;
+			}
 			var want = SymbolCatalog.Count(fsel, cps);
 			w.SelectFont(fname);
-			w.SelectGroup("emoji", 0);
+			w.SelectGroup(SymbolCatalog.Groups[fgi].Id, fci);
 			w.UpdateLayout();
 			w.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle);
 			w.UpdateLayout();
 			var view = typeof(SymbolWindow).GetField("view", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(w) as List<SymEntry>;
-			Out($"font={fname} cps={cps.Count} items={view?.Count ?? -1} want={want} before={before}");
+			Out($"font={fname} cps={cps.Count} group={SymbolCatalog.Groups[fgi].Id}/{fci} items={view?.Count ?? -1} want={want} before={before}");
 			if (cps.Count == 0 || want <= 0 || want >= before || (view?.Count ?? -1) != want) {
 				Err("font filter mismatch");
 				return 1;

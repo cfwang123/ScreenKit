@@ -152,13 +152,7 @@ public partial class SymbolWindow : Window {
 			FontFamily = new FontFamily("Segoe UI, Microsoft YaHei UI"),
 			Tag = "",
 		});
-		var names = new SortedSet<string>(StringComparer.CurrentCultureIgnoreCase);
-		foreach (var f in Fonts.SystemFontFamilies) {
-			var name = (f.Source ?? "").Trim();
-			if (name.Length == 0 || name[0] == '@') continue;
-			names.Add(name);
-		}
-		foreach (var name in names)
+		foreach (var name in HttpOcrServer.emojifonts())
 			efont.Items.Add(new ComboBoxItem {
 				Content = name,
 				FontFamily = new FontFamily(name),
