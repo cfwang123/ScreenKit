@@ -18,7 +18,8 @@ sealed class SymbolGrid : UserControl {
 	readonly Canvas outer;
 	readonly Surface surface;
 	readonly Typeface faceui;
-	readonly Typeface facesym;
+	Typeface facesym;
+	bool customfont;
 	readonly SolidColorBrush brushmuted;
 	readonly SolidColorBrush brushtext;
 	readonly SolidColorBrush brushsel;
@@ -128,6 +129,17 @@ sealed class SymbolGrid : UserControl {
 		rebuildy();
 		applysize();
 		pin();
+		surface.InvalidateVisual();
+	}
+
+	public void SetFont(string family) {
+		var name = (family ?? "").Trim();
+		customfont = name.Length > 0;
+		facesym = new Typeface(
+			new FontFamily(customfont ? name : "Segoe UI Emoji, Segoe UI Symbol, Segoe UI"),
+			FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);
+		symtexts.Clear();
+		clearhover();
 		surface.InvalidateVisual();
 	}
 
@@ -397,17 +409,18 @@ sealed class SymbolGrid : UserControl {
 				else if (ReferenceEquals(it, hovit)) dc.DrawRoundedRectangle(brushhov, null, rect, 4, 4);
 				if (showfav && SymbolCatalog.IsFav(it.Text))
 					dc.DrawRoundedRectangle(null, pengold, new Rect(x + 0.75, yloc + 0.75, w - 1.5, ROW_H - 1.5), 4, 4);
-				var pic = it.Pic;
-				if (pic != null) {
-					var ix = x + (w - PIC_SIZE) / 2;
-					var iy = yloc + (ROW_H - PIC_SIZE) / 2;
-					dc.DrawImage(pic, new Rect(ix, iy, PIC_SIZE, PIC_SIZE));
+				if (!customfont) {
+					var pic = it.Pic;
+					if (pic != null) {
+						var ix = x + (w - PIC_SIZE) / 2;
+						var iy = yloc + (ROW_H - PIC_SIZE) / 2;
+						dc.DrawImage(pic, new Rect(ix, iy, PIC_SIZE, PIC_SIZE));
+						continue;
+					}
 				}
-				else {
-					var ft = symtext(it.Text);
-					if (ft != null)
-						dc.DrawText(ft, new Point(x + (w - ft.Width) / 2, yloc + (ROW_H - ft.Height) / 2));
-				}
+				var ft = symtext(it.Text);
+				if (ft != null)
+					dc.DrawText(ft, new Point(x + (w - ft.Width) / 2, yloc + (ROW_H - ft.Height) / 2));
 			}
 		}
 	}

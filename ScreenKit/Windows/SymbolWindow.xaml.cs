@@ -36,6 +36,8 @@ public partial class SymbolWindow : Window {
 	int curChild = 0;
 	int cellcols = 12;
 	SymEntry tiptentry;
+	string symfont = "";
+	HashSet<int> fontcps;
 
 	public SymbolWindow() {
 		InitializeComponent();
@@ -54,6 +56,8 @@ public partial class SymbolWindow : Window {
 		};
 		esearch.LostKeyboardFocus += (_, _) => restorenonactivate();
 		Deactivated += (_, _) => restorenonactivate();
+		fillfonts();
+		efont.SelectionChanged += onfontchanged;
 		SizeChanged += (_, _) => {
 			var n = calcCols();
 			if (n == cellcols) return;
@@ -133,12 +137,56 @@ public partial class SymbolWindow : Window {
 		}
 	}
 
+	public void SelectFont(string name) {
+		name = (name ?? "").Trim();
+		for (var i = 0; i < efont.Items.Count; i++) {
+			if ((efont.Items[i] as ComboBoxItem)?.Tag as string != name) continue;
+			efont.SelectedIndex = i;
+			return;
+		}
+	}
+
+	void fillfonts() {
+		efont.Items.Add(new ComboBoxItem {
+			Content = Loc.T("sym.font.default"),
+			FontFamily = new FontFamily("Segoe UI, Microsoft YaHei UI"),
+			Tag = "",
+		});
+		var names = new SortedSet<string>(StringComparer.CurrentCultureIgnoreCase);
+		foreach (var f in Fonts.SystemFontFamilies) {
+			var name = (f.Source ?? "").Trim();
+			if (name.Length == 0 || name[0] == '@') continue;
+			names.Add(name);
+		}
+		foreach (var name in names)
+			efont.Items.Add(new ComboBoxItem {
+				Content = name,
+				FontFamily = new FontFamily(name),
+				Tag = name,
+			});
+		efont.SelectedIndex = 0;
+	}
+
+	void onfontchanged(object sender, SelectionChangedEventArgs e) {
+		var item = efont.SelectedItem as ComboBoxItem;
+		symfont = item?.Tag as string ?? "";
+		fontcps = symfont.Length == 0 ? null : GlyphCoverage.ForFont(symfont);
+		efont.FontFamily = item?.FontFamily ?? new FontFamily("Segoe UI, Microsoft YaHei UI");
+		hidetip();
+		if (lst != null) lst.SetFont(symfont);
+		buildnav();
+		paint(false);
+	}
+
 	void applylang() {
 		Title = Loc.T("sym.title");
 		lbsearchhint.Text = Loc.T("sym.ph");
 		lbhint.Text = Loc.T("sym.hint");
 		lbnone.Text = Loc.T("sym.none");
 		l2hint.Text = Loc.T("sym.fixedhint");
+		if (efont.Items.Count > 0 && efont.Items[0] is ComboBoxItem first)
+			first.Content = Loc.T("sym.font.default");
+		efont.ToolTip = Loc.T("sym.font");
 		buildnav();
 	}
 
@@ -181,7 +229,7 @@ public partial class SymbolWindow : Window {
 			for (var j = 0; j < g.Children.Length; j++) {
 				var idx = j;
 				var c = g.Children[idx];
-				l2panel.Children.Add(navbtn(c.Label, $"symbol.cat.{g.Id}.{c.Id}", "syml2", SymbolCatalog.Count(c.Sel), curChild == idx, () => {
+				l2panel.Children.Add(navbtn(c.Label, $"symbol.cat.{g.Id}.{c.Id}", "syml2", SymbolCatalog.Count(c.Sel, fontcps), curChild == idx, () => {
 					curChild = idx;
 					paint(false);
 				}));
@@ -284,7 +332,7 @@ public partial class SymbolWindow : Window {
 		var q = esearch.Text ?? "";
 		var searching = q.Trim().Length > 0;
 		var sel = selected();
-		view = SymbolCatalog.Filter(q, sel);
+		view = SymbolCatalog.Filter(q, sel, fontcps);
 		var rows = SymbolCatalog.Rows(view, cellcols, !searching && !sel.HasSub);
 		lst.SetRows(rows, cellcols, !sel.FavOnly);
 		lbcount.Text = SymbolCatalog.CountText(view.Count, searching);
@@ -416,7 +464,7 @@ public partial class SymbolWindow : Window {
 			var lp = (int)l.ToInt64();
 			var sx = (short)(lp & 0xFFFF);
 			var sy = (short)((lp >> 16) & 0xFFFF);
-			if (overboxpt(esearch, sx, sy)) {
+			if (overboxpt(esearch, sx, sy) || overboxpt(efont, sx, sy)) {
 				clearnoactivate();
 				handled = true;
 				return (IntPtr)MA_ACTIVATE;

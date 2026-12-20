@@ -9037,6 +9037,29 @@ INSERT INTO ja_word(reading,text,rank) VALUES('きょう','今日',1);";
 				savepng(hr, hoverpng);
 				Out($"hover {first.Tip} -> {hoverpng}");
 			}
+			var fname = "Segoe UI Symbol";
+			var fsel = SymbolCatalog.Groups[0].Children[0].Sel;
+			var before = SymbolCatalog.Count(fsel);
+			var cps = GlyphCoverage.ForFont(fname);
+			var want = SymbolCatalog.Count(fsel, cps);
+			w.SelectFont(fname);
+			w.SelectGroup("emoji", 0);
+			w.UpdateLayout();
+			w.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle);
+			w.UpdateLayout();
+			var view = typeof(SymbolWindow).GetField("view", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(w) as List<SymEntry>;
+			Out($"font={fname} cps={cps.Count} items={view?.Count ?? -1} want={want} before={before}");
+			if (cps.Count == 0 || want <= 0 || want >= before || (view?.Count ?? -1) != want) {
+				Err("font filter mismatch");
+				return 1;
+			}
+			var fontpng = png.EndsWith(".png", StringComparison.OrdinalIgnoreCase)
+				? png.Substring(0, png.Length - 4) + "-font.png"
+				: png + "-font.png";
+			var fr = new RenderTargetBitmap(wd, ht, 96, 96, PixelFormats.Pbgra32);
+			fr.Render(w);
+			savepng(fr, fontpng);
+			Out($"font panel -> {fontpng}");
 			return 0;
 		}
 		catch (Exception ex) {

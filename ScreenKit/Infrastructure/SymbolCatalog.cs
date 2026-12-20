@@ -419,7 +419,9 @@ static class SymbolCatalog {
 
 	public static List<SymEntry> Filter(string query, char cat) => Filter(query, SymSel.Of(cat));
 
-	public static List<SymEntry> Filter(string query, SymSel sel) {
+	public static List<SymEntry> Filter(string query, SymSel sel) => Filter(query, sel, null);
+
+	public static List<SymEntry> Filter(string query, SymSel sel, HashSet<int> fontcps) {
 		ensure();
 		var q = (query ?? "").Trim();
 		var items = new List<SymEntry>();
@@ -428,17 +430,19 @@ static class SymbolCatalog {
 			var seenText = new HashSet<string>(StringComparer.Ordinal);
 			foreach (var it in all) {
 				if (!sel.Match(it)) continue;
+				if (!fontcovers(it, fontcps)) continue;
 				if (dedup && !seenText.Add(it.Text)) continue;
 				items.Add(it);
 			}
 			return items;
 		}
 		var terms = q.ToLowerInvariant().Split(new[] { ' ', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
-		if (terms.Length == 0) return Filter("", sel);
+		if (terms.Length == 0) return Filter("", sel, fontcps);
 		var hits = new List<(SymEntry it, int score)>();
 		var hitText = new HashSet<string>(StringComparer.Ordinal);
 		foreach (var it in all) {
 			if (!sel.Match(it)) continue;
+			if (!fontcovers(it, fontcps)) continue;
 			var worst = 9;
 			foreach (var t in terms) {
 				var sc = score(it, t);
@@ -465,16 +469,32 @@ static class SymbolCatalog {
 		return items;
 	}
 
-	public static int Count(SymSel sel) {
+	public static int Count(SymSel sel) => Count(sel, null);
+
+	public static int Count(SymSel sel, HashSet<int> fontcps) {
 		ensure();
 		var seen = sel.Dedup ? new HashSet<string>(StringComparer.Ordinal) : null;
 		var n = 0;
 		foreach (var it in all) {
 			if (!sel.Match(it)) continue;
+			if (!fontcovers(it, fontcps)) continue;
 			if (seen != null && !seen.Add(it.Text)) continue;
 			n++;
 		}
 		return n;
+	}
+
+	static bool fontcovers(SymEntry it, HashSet<int> cps) {
+		if (cps == null) return true;
+		var text = it.Text;
+		for (var i = 0; i < text.Length; i++) {
+			var cp = (int)text[i];
+			if (char.IsHighSurrogate(text[i]) && i + 1 < text.Length && char.IsLowSurrogate(text[i + 1]))
+				cp = char.ConvertToUtf32(text[i], text[++i]);
+			if (cp is 0x200D or 0xFE0E or 0xFE0F) continue;
+			if (!cps.Contains(cp)) return false;
+		}
+		return true;
 	}
 
 	static int score(SymEntry it, string t) {
