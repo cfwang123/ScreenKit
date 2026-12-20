@@ -71,6 +71,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - Symbol panel: add CJK Compatibility subcategory under Text and move those characters into it
 - Symbol panel: add Runic category under Text
 - Symbol panel: add Serial Numbers category under Numbers & Units
+- Symbol panel: show Chinese/English description when hovering a symbol
 
 #### Changed
 
@@ -104,6 +105,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 符号面板：文字下新增「中日韩兼容字符」子分类，相关字符从符号移入
 - 符号面板：文字下新增卢恩文分类（83 个字母）
 - 符号面板：数字与单位下新增「序号」分类（1-24 点、1-31 号）
+- 符号面板：悬停符号时显示中英文说明文字
 
 #### 变更
 

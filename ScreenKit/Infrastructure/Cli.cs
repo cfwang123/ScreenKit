@@ -9011,6 +9011,22 @@ INSERT INTO ja_word(reading,text,rank) VALUES('きょう','今日',1);";
 			rtb.Render(w);
 			savepng(rtb, png);
 			Out($"panel {wd}x{ht} -> {png}");
+			var hoverpng = png.EndsWith(".png", StringComparison.OrdinalIgnoreCase)
+				? png.Substring(0, png.Length - 4) + "-hover.png"
+				: png + "-hover.png";
+			var lst = typeof(SymbolWindow).GetField("lst", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(w) as SymbolGrid;
+			var first = SymbolCatalog.Filter("", SymbolCatalog.Emoji).FirstOrDefault();
+			var hovev = typeof(SymbolGrid).GetField("HoverChanged", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(lst) as Action<SymEntry, Point>;
+			if (hovev != null && first != null) {
+				hovev(first, new Point(16, 34));
+				w.UpdateLayout();
+				w.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle);
+				w.UpdateLayout();
+				var hr = new RenderTargetBitmap(wd, ht, 96, 96, PixelFormats.Pbgra32);
+				hr.Render(w);
+				savepng(hr, hoverpng);
+				Out($"hover {first.Tip} -> {hoverpng}");
+			}
 			return 0;
 		}
 		catch (Exception ex) {
@@ -11500,7 +11516,6 @@ sealed class CliZeroStream : Stream {
 	public override void SetLength(long value) => throw new NotSupportedException();
 	public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
 }
-
 
 
 

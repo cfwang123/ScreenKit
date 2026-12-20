@@ -19,6 +19,7 @@ public partial class SymbolWindow : Window {
 	const uint SWP_SHOWWINDOW = 0x0040;
 	const int GRP_FAV = -2;
 	const int GRP_ALL = -1;
+	const double TIP_MAXW = 280;
 	static readonly IntPtr HwndTopmost = new(-1);
 	static int lastGroup = 0;
 	static int lastChild = 0;
@@ -34,6 +35,7 @@ public partial class SymbolWindow : Window {
 	int curGroup = 0;
 	int curChild = 0;
 	int cellcols = 12;
+	SymEntry tiptentry;
 
 	public SymbolWindow() {
 		InitializeComponent();
@@ -44,6 +46,7 @@ public partial class SymbolWindow : Window {
 		lgrid.Children.Insert(0, lst);
 		lst.EntryClicked += it => insert(it);
 		lst.FavChanged += () => paint(true);
+		lst.HoverChanged += onhoverchanged;
 		SourceInitialized += (_, _) => initwin();
 		Closed += (_, _) => {
 			savestate();
@@ -73,6 +76,7 @@ public partial class SymbolWindow : Window {
 			HidePanel();
 			return;
 		}
+		hidetip();
 		_ = new WindowInteropHelper(this).EnsureHandle();
 		target = GetForegroundWindow();
 		if (target == self) target = IntPtr.Zero;
@@ -94,6 +98,7 @@ public partial class SymbolWindow : Window {
 
 	public void HidePanel() {
 		if (!IsVisible) return;
+		hidetip();
 		savestate();
 		var wasactive = IsActive;
 		restorenonactivate();
@@ -331,6 +336,37 @@ public partial class SymbolWindow : Window {
 		}
 		if (!TextInjector.TypeText(text))
 			try { CaptureLog.Info("SymbolWindow insert fail: " + it.En); } catch { }
+	}
+
+	void onhoverchanged(SymEntry it, Point pt) {
+		if (it == null || string.IsNullOrEmpty(it.Tip)) {
+			hidetip();
+			return;
+		}
+		if (!ReferenceEquals(it, tiptentry)) {
+			tiptentry = it;
+			lbtiptext.Text = it.Tip;
+			lbtip.Visibility = Visibility.Visible;
+			lbtip.Measure(new Size(TIP_MAXW, double.PositiveInfinity));
+		}
+		var w = lbtip.DesiredSize.Width;
+		var h = lbtip.DesiredSize.Height;
+		if (w <= 0 || h <= 0) return;
+		var p = lst.TranslatePoint(pt, lgrid);
+		double x = p.X + 14;
+		double y = p.Y + 20;
+		if (x + w > lgrid.ActualWidth - 4) x = p.X - w - 10;
+		if (x < 4) x = 4;
+		if (y + h > lgrid.ActualHeight - 4) y = p.Y - h - 10;
+		if (y < 4) y = 4;
+		lbtip.Margin = new Thickness(x, y, 0, 0);
+		lbtip.Visibility = Visibility.Visible;
+	}
+
+	void hidetip() {
+		if (tiptentry == null && lbtip.Visibility != Visibility.Visible) return;
+		tiptentry = null;
+		lbtip.Visibility = Visibility.Collapsed;
 	}
 
 	void position() {

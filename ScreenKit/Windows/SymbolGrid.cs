@@ -44,6 +44,7 @@ sealed class SymbolGrid : UserControl {
 	public event Action<SymEntry> EntryClicked;
 	public event Action FavChanged;
 	public event Action<bool> MenuToggled;
+	public event Action<SymEntry, Point> HoverChanged;
 
 	public SymbolGrid() {
 		Focusable = false;
@@ -87,6 +88,7 @@ sealed class SymbolGrid : UserControl {
 		scroll.ScrollChanged += (_, e) => {
 			pin();
 			applyscroll();
+			if (e.VerticalChange != 0) clearhover();
 			if (e.VerticalChange != 0 || e.ExtentHeightChange != 0 || e.ViewportHeightChange != 0 || e.ViewportWidthChange != 0)
 				surface.InvalidateVisual();
 		};
@@ -122,9 +124,7 @@ sealed class SymbolGrid : UserControl {
 		rows = newrows ?? new List<SymRow>();
 		cols = Math.Max(1, newcols);
 		showfav = favborder;
-		hovrow = -1;
-		hovcol = -1;
-		hovit = null;
+		clearhover();
 		rebuildy();
 		applysize();
 		pin();
@@ -317,26 +317,33 @@ sealed class SymbolGrid : UserControl {
 	void onmove(object sender, MouseEventArgs e) {
 		var p = e.GetPosition(surface);
 		var it = hit(p);
-		if (ReferenceEquals(it, hovit)) return;
-		hovit = it;
-		if (it == null) {
-			hovrow = -1;
-			hovcol = -1;
+		if (!ReferenceEquals(it, hovit)) {
+			hovit = it;
+			if (it == null) {
+				hovrow = -1;
+				hovcol = -1;
+			}
+			else {
+				hovrow = hitrow(p.Y);
+				var w = cellw();
+				hovcol = w > 0 ? (int)(p.X / w) : -1;
+			}
+			surface.InvalidateVisual();
 		}
-		else {
-			hovrow = hitrow(p.Y);
-			var w = cellw();
-			hovcol = w > 0 ? (int)(p.X / w) : -1;
-		}
-		surface.InvalidateVisual();
+		try { HoverChanged?.Invoke(it, p); } catch { }
 	}
 
 	void onleave(object sender, MouseEventArgs e) {
+		clearhover();
+	}
+
+	void clearhover() {
 		if (hovit == null && hovrow < 0) return;
 		hovit = null;
 		hovrow = -1;
 		hovcol = -1;
 		surface.InvalidateVisual();
+		try { HoverChanged?.Invoke(null, default); } catch { }
 	}
 
 	FormattedText headertext(string s) {
