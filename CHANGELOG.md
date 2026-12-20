@@ -61,77 +61,21 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 
 #### Added
 
-- Symbol panel: added a Greek alphabet category after Pinyin, with uppercase, lowercase and accented letters
-- Symbol panel: add categories for units, currency, fractions, circled numbers, math, arrows, shapes, box drawing, technical symbols, and playing cards/mahjong
-- Symbol panel: merge chess into the cards category as Games; add categories for super/subscripts, enclosed text, hexagrams, zodiac, weather, and stars
-- Symbol panel: add a Phonetics category with IPA symbols (vowels, consonants, modifiers) plus English phonetics in British DJ (48) and American KK (41) sets
-- Symbol panel: add English letters category under Text with Latin variants (basic a-z/A-Z excluded)
-- Symbol panel: add Math Alphanumerics, Braille, Domino Tiles and Egyptian Hieroglyphs categories
-- Symbol panel: add English, common Chinese and common Japanese punctuation subcategories under Punctuation & Symbols
-- Symbol panel: add CJK Compatibility subcategory under Text and move those characters into it
-- Symbol panel: add Runic category under Text
-- Symbol panel: add Serial Numbers category under Numbers & Units
-- Symbol panel: show Chinese/English description when hovering a symbol
-- Symbol panel: add an emoji-capable font selector beside the search box (same font list as the web tools); picking a font previews symbols in it and shows only the symbols that font draws as a single glyph; sequences split into two glyphs are hidden
+- Symbol panel: two-level category navigation with many new categories and counts, scoped search, hover descriptions, and an emoji-capable font selector that previews the chosen font and lists only single-glyph symbols; it no longer closes on outside clicks or Esc, restores the last category and scroll position, fixes WezTerm insertion, and uses Noto Color Emoji (downloaded on demand in the slim package)
 
 #### Changed
 
-- Symbol panel no longer closes on outside click or Esc, nor steals keystrokes; only the hotkey, close button or Alt+F4 closes it, and only the search box takes search input
-- Symbol panel: Japanese kana are now grouped by type (plain, small, voiced, semi-voiced) instead of interleaved by code point
-- Symbol panel: merge circled digits into a single group under Circled Numbers
-- Symbol panel: English letters now hold fullwidth Latin letters, super/subscript letters and regional indicators; add supplementary phonetics, fullwidth digits and halfwidth kana
-- Symbol panel: add Fullwidth ASCII category under Text and move fullwidth Latin letters, digits and symbols into it
-- Symbol panel: two-level category navigation with 5 groups and 47 child items, item counts, and search scoped to the selected category
-- Symbol panel: reopening restores the last category and scroll position
-- Symbol panel: merge Emoji/Pictographs supplement into Emoji and Tai Xuan Jing symbols into Hexagrams
-- Symbol panel: move circled numbers 21-50 from Enclosed CJK Letters to Circled Numbers
-- Symbol panel: move circled/bracketed numerals and black-square circled numbers 10-80 into Circled Numbers
 - Document reader: open an empty window on launch instead of restoring the previously opened documents
-- Slim package: do not bundle emoji.ttf; the Emoji font feature downloads the panel font on demand for the symbol panel
-
-#### Fixed
-
-- Symbol panel: fix clicking a symbol not inserting in WezTerm; symbols are now delivered as window messages
-- Symbol panel: move dingbat circled digits (black circled 1-10 and sans-serif variants) into the circled numbers category
-- Symbol panel: the full build renders emoji with the same Noto Color Emoji font as the Emoji lookup default instead of the system Segoe UI Emoji
 
 ### 中文
 
 #### 新增
 
-- 符号输入面板：拼音之后新增希腊字母分类，收录大小写及常见带重音变体
-- 符号输入面板：新增单位、货币、分数、带圈数字、数学、箭头、形状、制表符、技术符号、扑克麻将分类
-- 符号输入面板：棋类并入扑克麻将成为棋牌分类，新增上下标、带圈文字、卦象、星座、天气、星形装饰分类
-- 符号输入面板：新增音标符号分类，收录 IPA 国际音标与修饰字母，以及英式 DJ（48 个）和美式 KK（41 个）英语音标
-- 符号面板：文字新增英文字母分类，收录拉丁字母各种变体（不含基本 a-z、A-Z）
-- 符号面板：新增数学字母、盲文、多米诺牌、埃及圣书体分类
-- 符号面板：标点与符号下新增英文标点、中文常用标点、日文常用标点三个子分类
-- 符号面板：文字下新增「中日韩兼容字符」子分类，相关字符从符号移入
-- 符号面板：文字下新增卢恩文分类（83 个字母）
-- 符号面板：数字与单位下新增「序号」分类（1-24 点、1-31 号）
-- 符号面板：悬停符号时显示中英文说明文字
-- 符号面板：搜索框旁新增字体选择，只列支持 emoji 的字体（与网页工具一致），选中后按该字体预览，只显示它画成单个字形的符号，拆成两个字形的不显示
+- 符号面板：改为两列两级分类导航，新增大量分类并显示数量，支持分类内搜索、悬停说明，以及选择支持 emoji 的字体后按该字体预览并只列出单个字形的符号；面板不再点外部或按 Esc 关闭，重开恢复上次分类和滚动位置，修复 WezTerm 输入，emoji 改用 Noto Color Emoji（精简包按需下载）
 
 #### 变更
 
-- 符号面板不再点外部或 Esc 自动关闭，也不再抢输入；仅快捷键、关闭按钮或 Alt+F4 关闭，点搜索框才输入搜索词
-- 符号输入面板：日文假名改为按类型连续排列（清音、小假名、浊音、半浊音），不再按码位把小假名和浊音插在清音中间
-- 符号面板：带圈数字分类合并为一组，不再分带圈补充和装饰符号
-- 符号面板：英文字母改为全角英文字母、字母上下标与区域指示符；音标补入音标符号补充，数字补入全角数字，日文假名补入半角假名
-- 符号面板：文字下新增「全角ASCII」分类，全角英文、数字、符号统一移入
-- 符号面板：改为两列两级分类导航（5 个一级组、47 个二级子项），分类显示符号数量，搜索只筛选当前分类
-- 符号面板：重新打开时恢复上次关闭的分类和滚动位置
-- 符号面板：Emoji / 象形补充并入表情，太玄经符号并入卦象
-- 符号面板：带圈数字 21-50 从「带圈中日韩字母」移到「带圈数字」
-- 符号面板：带括号/带圈汉字一~十及黑底带圈数字 10-80 移入「带圈数字」
 - 文档阅读器：启动后打开空窗口，不再自动恢复上次打开的文档
-- 精简包：不随包带符号面板的 emoji.ttf，由「Emoji 字体」功能按需下载
-
-#### 修复
-
-- 符号输入面板：修复在 WezTerm 下点击符号无法输入，符号改为窗口消息送入
-- 符号面板：装饰符号区的带圈数字（黑底带圈 1-10 及无衬线变体）归入带圈数字分类
-- 符号面板：完整包中 emoji 改用与 Emoji 查询“默认”相同的 Noto Color Emoji 字体，不再使用系统 Segoe UI Emoji
 
 ## v1.0.45 (2026-12-17)
 
