@@ -4,31 +4,79 @@ using System.Text;
 namespace ScreenKit;
 
 /// <summary>
-/// emoji 自绘：遍历字体 COLR 图层 + CPAL 调色板，用 WPF 几何画彩色字形。
-/// 优先用 web\emoji.ttf（精简包按需安装的），其次随包 Assets\emoji.ttf（完整包带），
+/// 默认 emoji 自绘入口：优先用 web\emoji.ttf（精简包按需安装的），其次随包 Assets\emoji.ttf（完整包带），
 /// 都没有时回退到系统 Segoe UI Emoji（COLR v0）。
-/// 不依赖位图图集，任意尺寸都清晰；两边都没有时返回 null，调用方回退到文本渲染。
 /// </summary>
 static class EmojiFont {
+	static readonly EmojiFace def = new();
+
+	public static ImageSource Get(string text, int px) => def.Get(text, px);
+
+	public static bool Ready => def.Ready;
+
+	public static string Source => def.Source;
+
+	public static string ProbeGlyph(int gid) => def.ProbeGlyph(gid);
+
+	public static bool CanDraw(string text) => def.CanDraw(text);
+
+	public static void Reset() => def.Reset();
+
+	public static int Probe(string text, out int gid) => def.Probe(text, out gid);
+
+	public static HashSet<int> Unsupported => def.Unsupported;
+}
+
+/// <summary>
+/// emoji 自绘：遍历字体 COLR 图层 + CPAL 调色板，用 WPF 几何画彩色字形。
+/// 不依赖位图图集，任意尺寸都清晰；没有彩色表时返回 null，调用方回退到文本渲染。
+/// </summary>
+sealed class EmojiFace {
 	// 字形空间：GetGlyphOutline(emSize=1) 得到的是 upem 归一化后的坐标，基线为 0。
-	static bool tried;
-	static GlyphTypeface face;
-	static byte[] raw;
-	static int upem = 1024;
-	static int colr = -1, cpal = -1, bgl = -1, layerList = -1;
-	static int cpalColors, cpalColorOff;
-	static int colrVer;
-	static Dictionary<int, int> basePaint;      // COLR v1：基字形 gid -> Paint 绝对偏移
-	static Dictionary<int, int> v0base;         // COLR v0：基字形 gid -> (首层索引 << 16) | 层数
-	static int v0layers = -1;                   // COLR v0：LayerRecord 数组起始
-	static Dictionary<string, int> shaped;      // 码位序列 -> 整形后的 gid（构建期 uharfbuzz 生成）
-	static bool bundled;                        // 当前用的是随包 emoji.ttf（整形表与之对应）
-	static readonly Dictionary<string, ImageSource> cache = new(StringComparer.Ordinal);
-	static readonly Dictionary<int, Geometry> geoms = new();
-	static double advanceEm = 1.245;
+	bool tried;
+	GlyphTypeface face;
+	byte[] raw;
+	int upem = 1024;
+	int colr = -1, cpal = -1, bgl = -1, layerList = -1;
+	int cpalColors, cpalColorOff;
+	int colrVer;
+	Dictionary<int, int> basePaint;      // COLR v1：基字形 gid -> Paint 绝对偏移
+	Dictionary<int, int> v0base;         // COLR v0：基字形 gid -> (首层索引 << 16) | 层数
+	int v0layers = -1;                   // COLR v0：LayerRecord 数组起始
+	Dictionary<string, int> shaped;      // 码位序列 -> 整形后的 gid（构建期 uharfbuzz 生成）
+	bool bundled;                        // 当前用的是随包 emoji.ttf（整形表与之对应）
+	readonly Dictionary<string, ImageSource> cache = new(StringComparer.Ordinal);
+	readonly Dictionary<long, ImageSource> gcache = new();
+	readonly Dictionary<int, Geometry> geoms = new();
+	double advanceEm = 1.245;
+
+	public EmojiFace() { }
+
+	/// <summary>按指定字体的 COLR/CPAL 表创建，用于预览所选字体（如 Segoe UI Emoji）的彩色字形。</summary>
+	public EmojiFace(GlyphTypeface gt) {
+		tried = true;
+		if (gt == null) return;
+		try {
+			var path = gt.FontUri?.LocalPath;
+			if (string.IsNullOrEmpty(path) || !File.Exists(path)) return;
+			raw = File.ReadAllBytes(path);
+			if (raw.Length >= 4 && raw[0] == 't' && raw[1] == 't' && raw[2] == 'c' && raw[3] == 'f') {
+				raw = null;
+				return;
+			}
+			face = gt;
+			tried = true;
+			parse();
+		}
+		catch (Exception ex) {
+			face = null;
+			raw = null;
+			try { CaptureLog.Info("emoji font " + gt.FontUri + ": " + ex.Message); } catch { }
+		}
+	}
 
 	/// <summary>自绘入口。text 可以是单个 emoji，也可以是 ZWJ 组合；字体内没有时返回 null。</summary>
-	public static ImageSource Get(string text, int px) {
+	public ImageSource Get(string text, int px) {
 		if (string.IsNullOrEmpty(text) || px < 4) return null;
 		ensure();
 		if (face == null) return null;
@@ -47,17 +95,37 @@ static class EmojiFont {
 		return img;
 	}
 
-	public static bool Ready {
+	/// <summary>按整形后的字形 id 直接自绘，用于所选字体预览。</summary>
+	public ImageSource GetGid(int gid, int px) {
+		if (gid <= 0 || px < 4) return null;
+		ensure();
+		if (face == null) return null;
+		var key = ((long)gid << 20) | (uint)px;
+		lock (gcache) {
+			if (gcache.TryGetValue(key, out var hit)) return hit;
+		}
+		ImageSource img = null;
+		try {
+			img = drawGlyph(gid, px);
+		}
+		catch (Exception ex) {
+			try { CaptureLog.Info("emoji draw " + gid + ": " + ex.Message); } catch { }
+		}
+		lock (gcache) gcache[key] = img;
+		return img;
+	}
+
+	public bool Ready {
 		get { ensure(); return face != null; }
 	}
 
 	/// <summary>当前使用的字体来源：assets（随包 emoji.ttf）/ system（Segoe UI Emoji）/ none。</summary>
-	public static string Source {
+	public string Source {
 		get { ensure(); return face == null ? "none" : bundled ? "assets" : "system"; }
 	}
 
 	/// <summary>测试用：直接取某个字形轮廓的包围盒（em 单位）。</summary>
-	public static string ProbeGlyph(int gid) {
+	public string ProbeGlyph(int gid) {
 		ensure();
 		var g = geometry(gid);
 		return g == null ? "none" : string.Format("x={0:0.###}..{1:0.###} y={2:0.###}..{3:0.###}",
@@ -65,7 +133,7 @@ static class EmojiFont {
 	}
 
 	/// <summary>字体里有没有这个字形的彩色图层：只查表不画几何，面板加载时用它筛掉画不出的 emoji。</summary>
-	public static bool CanDraw(string text) {
+	public bool CanDraw(string text) {
 		if (string.IsNullOrEmpty(text)) return false;
 		ensure();
 		if (face == null) return false;
@@ -82,8 +150,9 @@ static class EmojiFont {
 	}
 
 	/// <summary>装/卸 web\emoji.ttf 之后重新挑字体，之前缓存的图和几何全部作废。</summary>
-	public static void Reset() {
+	public void Reset() {
 		lock (cache) cache.Clear();
+		lock (gcache) gcache.Clear();
 		lock (geoms) geoms.Clear();
 		shaped = null;
 		basePaint = null;
@@ -100,13 +169,13 @@ static class EmojiFont {
 	}
 
 	/// <summary>测试用：返回 gid 和图层数（0 表示没画出来）。</summary>
-	public static int Probe(string text, out int gid) {
+	public int Probe(string text, out int gid) {
 		ensure();
 		gid = face == null ? 0 : shape(text);
 		return gid;
 	}
 
-	static void ensure() {
+	void ensure() {
 		if (tried) return;
 		tried = true;
 		foreach (var (path, isBundled) in candidates()) {
@@ -143,14 +212,16 @@ static class EmojiFont {
 			yield return (Path.Combine(local, "Microsoft", "Windows", "Fonts", "seguiemj.ttf"), false);
 	}
 
-#region 表解析
-	static int U16(byte[] b, int o) => (b[o] << 8) | b[o + 1];
-	static int I16(byte[] b, int o) => (short)U16(b, o);
-	static uint U32(byte[] b, int o) => (uint)((b[o] << 24) | (b[o + 1] << 16) | (b[o + 2] << 8) | b[o + 3]);
-	static int U24(byte[] b, int o) => (b[o] << 16) | (b[o + 1] << 8) | b[o + 2];
-	static double F2(byte[] b, int o) => I16(b, o) / 16384.0;
+	public HashSet<int> Unsupported { get; } = new();
 
-	static void parse() {
+#region 表解析
+	int U16(byte[] b, int o) => (b[o] << 8) | b[o + 1];
+	int I16(byte[] b, int o) => (short)U16(b, o);
+	uint U32(byte[] b, int o) => (uint)((b[o] << 24) | (b[o + 1] << 16) | (b[o + 2] << 8) | b[o + 3]);
+	int U24(byte[] b, int o) => (b[o] << 16) | (b[o + 1] << 8) | b[o + 2];
+	double F2(byte[] b, int o) => I16(b, o) / 16384.0;
+
+	void parse() {
 		var b = raw;
 		var n = U16(b, 4);
 		var head = -1;
@@ -211,7 +282,7 @@ static class EmojiFont {
 		setadvance();
 	}
 
-	static void setadvance() {
+	void setadvance() {
 		try {
 			var aw = face.AdvanceWidths;
 			if (aw != null && aw.Count > 0) {
@@ -222,7 +293,7 @@ static class EmojiFont {
 		catch { }
 	}
 
-	static Color paletteColor(int index) {
+	Color paletteColor(int index) {
 		if (index == 0xFFFF) return Colors.Black;
 		if (index < 0 || index >= cpalColors) return Colors.Black;
 		var o = cpalColorOff + 4 * index;
@@ -234,10 +305,10 @@ static class EmojiFont {
 #region 整形
 	/// <summary>取字形：先查构建期整形表（ZWJ/肤色组合），没命中用 cmap 的首个码位。
 	/// 整形表的 gid 只对应随包 emoji.ttf，回退到系统字体时不适用。</summary>
-	static ushort shape(string text) {
-		if (bundled && shaped != null && shaped.TryGetValue(key(text), out var g)) return (ushort)g;
+	int shape(string text) {
+		if (bundled && shaped != null && shaped.TryGetValue(key(text), out var g)) return g;
 		var cp = char.ConvertToUtf32(text, 0);
-		return face.CharacterToGlyphMap.TryGetValue(cp, out var g2) ? g2 : (ushort)0;
+		return face.CharacterToGlyphMap.TryGetValue(cp, out var g2) ? g2 : 0;
 	}
 
 	static string key(string text) {
@@ -253,7 +324,7 @@ static class EmojiFont {
 		return sb.ToString();
 	}
 
-	static void loadshaped() {
+	void loadshaped() {
 		shaped = new Dictionary<string, int>(600, StringComparer.Ordinal);
 		try {
 			using var st = Assembly.GetExecutingAssembly()
@@ -275,7 +346,7 @@ static class EmojiFont {
 #endregion
 
 #region 绘制
-	static ImageSource drawGlyph(int gid, int px) {
+	ImageSource drawGlyph(int gid, int px) {
 		var d = colrVer == 0 ? drawV0(gid) : drawPaint(paintOfBase(gid), 0, null);
 		if (d == null) return null;
 		// 字体坐标（y 向上）-> 屏幕：缩放 + 翻转，再居中到 px 见方的画布
@@ -295,10 +366,10 @@ static class EmojiFont {
 		return new DrawingImage(root);
 	}
 
-	static int paintOfBase(int gid) => basePaint != null && basePaint.TryGetValue(gid, out var p) ? p : -1;
+	int paintOfBase(int gid) => basePaint != null && basePaint.TryGetValue(gid, out var p) ? p : -1;
 
 	/// <summary>COLR v0（系统 Segoe UI Emoji）：逐层字形的纯色叠加。</summary>
-	static Drawing drawV0(int gid) {
+	Drawing drawV0(int gid) {
 		if (v0base == null || v0layers < 0 || !v0base.TryGetValue(gid, out var rec)) return null;
 		var first = rec >> 16;
 		var n = rec & 0xFFFF;
@@ -320,7 +391,7 @@ static class EmojiFont {
 	/// 把一段 Paint 图变成 Drawing。shape 是当前被填色的轮廓：纯色/渐变只能填在 shape 上，
 	/// 遇到 PaintGlyph 会换成自己的字形轮廓，遇到变换则带着 shape 一起进子坐标空间。
 	/// </summary>
-	static Drawing drawPaint(int off, int depth, Geometry shape) {
+	Drawing drawPaint(int off, int depth, Geometry shape) {
 		if (off < 0 || off >= raw.Length || depth > 16) return null;
 		var b = raw;
 		switch (b[off]) {
@@ -392,20 +463,17 @@ static class EmojiFont {
 		}
 	}
 
-	/// <summary>测试用：绘制时遇到过的未支持 Paint format。</summary>
-	public static readonly HashSet<int> Unsupported = new();
-
-	static Drawing wrap(Drawing d, Matrix m) {
+	Drawing wrap(Drawing d, Matrix m) {
 		if (d == null) return null;
 		var g = new DrawingGroup { Transform = new MatrixTransform(m) };
 		g.Children.Add(d);
 		return g;
 	}
 
-	static double Fixed(byte[] b, int o) => (int)U32(b, o) / 65536.0;
+	double Fixed(byte[] b, int o) => (int)U32(b, o) / 65536.0;
 
 	/// <summary>PaintSolid / PaintLinearGradient / PaintRadialGradient → Brush。</summary>
-	static Brush brushOf(int off) {
+	Brush brushOf(int off) {
 		if (off < 0 || off >= raw.Length) return null;
 		var b = raw;
 		switch (b[off]) {
@@ -448,7 +516,7 @@ static class EmojiFont {
 		}
 	}
 
-	static bool fillStops(GradientBrush br, int line) {
+	bool fillStops(GradientBrush br, int line) {
 		var b = raw;
 		var extend = b[line];
 		var n = U16(b, line + 1);
@@ -467,7 +535,7 @@ static class EmojiFont {
 		return n > 0;
 	}
 
-	static Geometry geometry(int gid) {
+	Geometry geometry(int gid) {
 		lock (geoms) {
 			if (geoms.TryGetValue(gid, out var hit)) return hit;
 		}

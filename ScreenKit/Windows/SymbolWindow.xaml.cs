@@ -167,7 +167,7 @@ public partial class SymbolWindow : Window {
 		fontglyphs = symfont.Length == 0 ? null : new FontGlyphs(symfont);
 		efont.FontFamily = item?.FontFamily ?? new FontFamily("Segoe UI, Microsoft YaHei UI");
 		hidetip();
-		if (lst != null) lst.SetFont(symfont);
+		if (lst != null) lst.SetFont(symfont, fontglyphs);
 		buildnav();
 		paint(false);
 	}

@@ -20,6 +20,9 @@ sealed class SymbolGrid : UserControl {
 	readonly Typeface faceui;
 	Typeface facesym;
 	bool customfont;
+	FontGlyphs fontglyphs;
+	EmojiFace colorface;
+	bool colorchecked;
 	readonly SolidColorBrush brushmuted;
 	readonly SolidColorBrush brushtext;
 	readonly SolidColorBrush brushsel;
@@ -132,12 +135,15 @@ sealed class SymbolGrid : UserControl {
 		surface.InvalidateVisual();
 	}
 
-	public void SetFont(string family) {
+	public void SetFont(string family, FontGlyphs glyphs = null) {
 		var name = (family ?? "").Trim();
 		customfont = name.Length > 0;
 		facesym = new Typeface(
 			new FontFamily(customfont ? name : "Segoe UI Emoji, Segoe UI Symbol, Segoe UI"),
 			FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);
+		fontglyphs = glyphs;
+		colorface = null;
+		colorchecked = false;
 		symtexts.Clear();
 		clearhover();
 		surface.InvalidateVisual();
@@ -376,6 +382,18 @@ sealed class SymbolGrid : UserControl {
 		return ft;
 	}
 
+	ImageSource colorpic(string text) {
+		if (fontglyphs == null) return null;
+		if (!colorchecked) {
+			colorchecked = true;
+			try { colorface = new EmojiFace(fontglyphs.FaceGlyph); } catch { colorface = null; }
+			if (colorface != null && !colorface.Ready) colorface = null;
+		}
+		if (colorface == null) return null;
+		if (!fontglyphs.TryGlyph(text, out var gid)) return null;
+		return colorface.GetGid(gid, (int)PIC_SIZE);
+	}
+
 	internal void paint(DrawingContext dc) {
 		var vw = surface.Width;
 		var vh = surface.Height;
@@ -411,6 +429,15 @@ sealed class SymbolGrid : UserControl {
 					dc.DrawRoundedRectangle(null, pengold, new Rect(x + 0.75, yloc + 0.75, w - 1.5, ROW_H - 1.5), 4, 4);
 				if (!customfont) {
 					var pic = it.Pic;
+					if (pic != null) {
+						var ix = x + (w - PIC_SIZE) / 2;
+						var iy = yloc + (ROW_H - PIC_SIZE) / 2;
+						dc.DrawImage(pic, new Rect(ix, iy, PIC_SIZE, PIC_SIZE));
+						continue;
+					}
+				}
+				else {
+					var pic = colorpic(it.Text);
 					if (pic != null) {
 						var ix = x + (w - PIC_SIZE) / 2;
 						var iy = yloc + (ROW_H - PIC_SIZE) / 2;

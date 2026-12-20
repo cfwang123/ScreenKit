@@ -6,11 +6,14 @@ namespace ScreenKit;
 sealed class FontGlyphs {
 	HashSet<int> cps = new();
 	Typeface face;
+	GlyphTypeface glyph;
 	RunProps props;
 	Source source;
 	ParProps para;
 	TextFormatter formatter;
-	readonly Dictionary<string, bool> shaped = new(StringComparer.Ordinal);
+	readonly Dictionary<string, int> shaped = new(StringComparer.Ordinal);
+
+	public GlyphTypeface FaceGlyph => glyph;
 
 	public int Count => cps.Count;
 
@@ -29,6 +32,7 @@ sealed class FontGlyphs {
 				}
 			}
 			if (gt == null) return;
+			glyph = gt;
 			var map = gt.CharacterToGlyphMap;
 			cps = new HashSet<int>(map.Keys);
 			props = new RunProps(face) { PixelsPerDip = 1 };
@@ -39,9 +43,13 @@ sealed class FontGlyphs {
 		catch { }
 	}
 
-	public bool Covers(string text) {
-		if (string.IsNullOrEmpty(text) || cps.Count == 0) return false;
+	public bool Covers(string text) => TryGlyph(text, out _);
+
+	public bool TryGlyph(string text, out int gid) {
+		gid = 0;
+		if (string.IsNullOrEmpty(text) || cps.Count == 0 || glyph == null) return false;
 		var n = 0;
+		var first = -1;
 		for (var i = 0; i < text.Length; i++) {
 			var cp = (int)text[i];
 			if (char.IsHighSurrogate(text[i]) && i + 1 < text.Length && char.IsLowSurrogate(text[i + 1]))
@@ -49,33 +57,46 @@ sealed class FontGlyphs {
 			n++;
 			if (cp is 0x200D or 0xFE0E or 0xFE0F) continue;
 			if (!cps.Contains(cp)) return false;
+			if (first < 0) first = cp;
 		}
-		return n <= 1 || shapeone(text);
+		if (n <= 1) {
+			if (first < 0) return false;
+			if (!glyph.CharacterToGlyphMap.TryGetValue(first, out var single) || single == 0) return false;
+			gid = single;
+			return true;
+		}
+		if (!shaped.TryGetValue(text, out var hit)) {
+			hit = shapegid(text);
+			shaped[text] = hit;
+		}
+		if (hit <= 0) return false;
+		gid = hit;
+		return true;
 	}
 
-	bool shapeone(string text) {
-		if (shaped.TryGetValue(text, out var ok)) return ok;
-		ok = false;
+	int shapegid(string text) {
 		try {
 			source.Text = text;
 			var line = formatter.FormatLine(source, 0, 10000, para, null);
-			if (line != null) {
-				var n = 0;
-				foreach (var igr in line.GetIndexedGlyphRuns()) {
-					var gr = igr?.GlyphRun;
-					if (gr?.GlyphIndices == null) continue;
-					var adv = gr.AdvanceWidths;
-					for (var i = 0; i < gr.GlyphIndices.Count; i++) {
-						var w = adv != null && i < adv.Count ? adv[i] : 1;
-						if (w > 0.01) n++;
-					}
+			if (line == null) return -1;
+			var n = 0;
+			var gid = -1;
+			foreach (var igr in line.GetIndexedGlyphRuns()) {
+				var gr = igr?.GlyphRun;
+				if (gr?.GlyphIndices == null) continue;
+				var adv = gr.AdvanceWidths;
+				for (var i = 0; i < gr.GlyphIndices.Count; i++) {
+					var w = adv != null && i < adv.Count ? adv[i] : 1;
+					if (w <= 0.01) continue;
+					n++;
+					gid = gr.GlyphIndices[i];
 				}
-				ok = n == 1;
 			}
+			return n == 1 ? gid : -1;
 		}
-		catch { ok = false; }
-		shaped[text] = ok;
-		return ok;
+		catch {
+			return -1;
+		}
 	}
 
 	sealed class RunProps : TextRunProperties {

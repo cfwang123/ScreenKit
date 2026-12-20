@@ -56,6 +56,20 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - [v1.0.1 (2026-08-07)](#v101-2026-08-07)
 - [v1.0.0 (2026-08-01)](#v100-2026-08-01)
 
+## unreleased
+
+### English
+
+#### Fixed
+
+- Symbol panel: color emoji fonts selected in the font box (such as Segoe UI Emoji) are now previewed in color instead of monochrome glyphs
+
+### 中文
+
+#### 修复
+
+- 符号面板：字体选择里的彩色 emoji 字体（如 Segoe UI Emoji）现在按彩色预览，不再显示黑白字形
+
 ## v1.0.46 (2026-12-21)
 
 ### English

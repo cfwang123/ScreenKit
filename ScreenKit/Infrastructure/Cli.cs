@@ -9055,12 +9055,26 @@ INSERT INTO ja_word(reading,text,rank) VALUES('きょう','今日',1);";
 				Err("font shaping mismatch");
 				return 1;
 			}
+			var cf = new EmojiFace(fg.FaceGlyph);
+			var color_ok = fg.TryGlyph("\U0001F600", out var egid) && cf.GetGid(egid, 18) != null
+				&& fg.TryGlyph(keycap, out var kgid) && cf.GetGid(kgid, 18) != null;
+			Out($"color {fname}: ready={cf.Ready} smile/keycap={color_ok}");
+			if (fname == "Segoe UI Emoji" && (!cf.Ready || !color_ok)) {
+				Err("color emoji mismatch");
+				return 1;
+			}
 			var sy = emjfonts.FirstOrDefault(n => n == "Segoe UI Symbol");
 			if (sy != null) {
 				var sg = new FontGlyphs(sy);
 				Out($"two-glyph test {sy}: zwj={sg.Covers(zwj)} flag={sg.Covers(flag)} vs={sg.Covers(vs)} vs0={sg.Covers("\u263A")} keycap={sg.Covers(keycap)} smile={sg.Covers("\U0001F600")}");
 				if (sg.Covers(zwj) || sg.Covers(flag) || !sg.Covers(vs) || !sg.Covers(keycap) || !sg.Covers("\U0001F600")) {
 					Err("segui symbol shaping mismatch");
+					return 1;
+				}
+				var scf = new EmojiFace(sg.FaceGlyph);
+				Out($"color {sy}: ready={scf.Ready}");
+				if (scf.Ready) {
+					Err("symbol font should be monochrome");
 					return 1;
 				}
 			}
