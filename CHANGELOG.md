@@ -91,6 +91,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 
 - Symbol panel: fix clicking a symbol not inserting in WezTerm; symbols are now delivered as window messages
 - Symbol panel: move dingbat circled digits (black circled 1-10 and sans-serif variants) into the circled numbers category
+- Symbol panel: render emoji with the same Noto Color Emoji font as the Emoji lookup default instead of the system Segoe UI Emoji
 
 ### 中文
 
@@ -126,6 +127,7 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 
 - 符号输入面板：修复在 WezTerm 下点击符号无法输入，符号改为窗口消息送入
 - 符号面板：装饰符号区的带圈数字（黑底带圈 1-10 及无衬线变体）归入带圈数字分类
+- 符号面板：emoji 改用与 Emoji 查询“默认”相同的 Noto Color Emoji 字体，不再使用系统 Segoe UI Emoji
 
 ## v1.0.45 (2026-12-17)
 

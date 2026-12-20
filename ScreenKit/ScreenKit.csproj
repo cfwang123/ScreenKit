@@ -37,6 +37,7 @@
     <None Include="Assets\app.ico" CopyToOutputDirectory="PreserveNewest" Link="Assets\app.ico" />
     <None Include="Assets\cast.ico" CopyToOutputDirectory="PreserveNewest" Link="Assets\cast.ico" Condition="Exists('Assets\cast.ico')" />
     <None Include="Assets\emoji-OFL.txt" CopyToOutputDirectory="PreserveNewest" Link="Assets\emoji-OFL.txt" Condition="Exists('Assets\emoji-OFL.txt')" />
+    <None Include="Assets\emoji.ttf" CopyToOutputDirectory="PreserveNewest" Link="Assets\emoji.ttf" Condition="Exists('Assets\emoji.ttf')" />
     <None Include="..\LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\LICENSE')" />
     <None Include="..\THIRD_PARTY_NOTICES.md" Link="THIRD_PARTY_NOTICES.md" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\THIRD_PARTY_NOTICES.md')" />
     <!-- WeText C++ ITN：processor_pipe + 中文 FST（需事先编译/拷贝到 ScreenKit/wetext） -->

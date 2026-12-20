@@ -1679,13 +1679,19 @@ arabic_dict.txt
 	/// <summary>面板自绘用的 SFNT 版（WPF 读不了 WOFF2 容器），与 woff2 是同一份字体。</summary>
 	static string EmojiTtfPath => Path.Combine(EmojiFontDir, "emoji.ttf");
 
+	/// <summary>完整包随带的面板自绘字体；精简包没有这个文件。</summary>
+	static string EmojiAssetTtfPath => Path.Combine(BaseDir, "Assets", "emoji.ttf");
+
+	static bool panelttfready() =>
+		filesize(EmojiTtfPath) > 1024 * 1024 || filesize(EmojiAssetTtfPath) > 1024 * 1024;
+
 	static FeatureInstallState probefont() {
 		try {
 			if (!File.Exists(EmojiFontPath)) return FeatureInstallState.Missing;
 			// 字体是固定的 1.7 MB 左右，明显偏小就是没下完整
 			if (filesize(EmojiFontPath) <= 1024 * 1024) return FeatureInstallState.Partial;
-			// 网页用 woff2，面板自绘还要同目录的 ttf，缺了算部分安装
-			return filesize(EmojiTtfPath) > 1024 * 1024
+			// 网页用 woff2，面板自绘用 ttf（web 下补装的，或完整包自带的 Assets 版）
+			return panelttfready()
 				? FeatureInstallState.Installed : FeatureInstallState.Partial;
 		}
 		catch { return FeatureInstallState.Missing; }
@@ -1694,7 +1700,7 @@ arabic_dict.txt
 	static async Task installfont(
 		IProgress<string> log, IProgress<InstallProgress> progress, CancellationToken ct) {
 		if (probefont() == FeatureInstallState.Installed) {
-			log?.Report("emoji.woff2 / emoji.ttf 已存在，跳过");
+			log?.Report("emoji.woff2 / 面板字体已就绪，跳过");
 			reportprog(progress, 1, note: "已存在");
 			return;
 		}
@@ -1750,7 +1756,8 @@ arabic_dict.txt
 		reportprog(progress, 1, zlen, zlen, "emoji.woff2", "完成");
 		var ttfBytes = filesize(EmojiTtfPath);
 		log?.Report("Emoji 字体完成 (" + FormatBytes(filesize(EmojiFontPath))
-			+ (ttfBytes > 0 ? " + " + FormatBytes(ttfBytes) : "，面板用系统字体") + ")");
+			+ (ttfBytes > 0 ? " + " + FormatBytes(ttfBytes)
+				: panelttfready() ? "，面板用随包字体" : "，面板用系统字体") + ")");
 	}
 
 	/// <summary>
@@ -1775,6 +1782,10 @@ arabic_dict.txt
 		IProgress<string> log, IProgress<InstallProgress> progress, CancellationToken ct) {
 		if (filesize(EmojiTtfPath) > 1024 * 1024) {
 			log?.Report("emoji.ttf 已存在 (" + FormatBytes(filesize(EmojiTtfPath)) + ")");
+			return;
+		}
+		if (filesize(EmojiAssetTtfPath) > 1024 * 1024) {
+			log?.Report("面板 emoji 用随包 Assets/emoji.ttf，跳过下载");
 			return;
 		}
 		Directory.CreateDirectory(CacheDir);
