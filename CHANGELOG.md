@@ -56,6 +56,20 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - [v1.0.1 (2026-08-07)](#v101-2026-08-07)
 - [v1.0.0 (2026-08-01)](#v100-2026-08-01)
 
+## unreleased
+
+### English
+
+#### Changed
+
+- Symbol panel: text and symbols are always drawn in the default font and are no longer hidden; the emoji font selector now applies to the Emoji group only
+
+### 中文
+
+#### 变更
+
+- 符号面板：文字和符号始终用默认字体绘制且不再隐藏，emoji 字体选择只作用于表情分组
+
 ## v1.0.46 (2026-12-21)
 
 ### English
@@ -3176,7 +3190,6 @@ Each version has matching **English** and **中文** sections. GitHub Release no
 - 修复 PerMonitorV2 DPI 裁剪问题和副屏 DXGI 黑屏/拉伸问题。
 - OCR 忙碌状态不再阻止应用新截取的图片。
 - 修复屏幕录制 WASAPI 静音填充导致的音画不同步。
-
 
 
 

@@ -18,6 +18,7 @@ sealed class SymbolGrid : UserControl {
 	readonly Canvas outer;
 	readonly Surface surface;
 	readonly Typeface faceui;
+	readonly Typeface facedef;
 	Typeface facesym;
 	bool customfont;
 	FontGlyphs fontglyphs;
@@ -53,6 +54,7 @@ sealed class SymbolGrid : UserControl {
 	public SymbolGrid() {
 		Focusable = false;
 		faceui = new Typeface(new FontFamily("Segoe UI, Microsoft YaHei UI"), FontStyles.Normal, FontWeights.SemiBold, FontStretches.Normal);
+		facedef = new Typeface(new FontFamily("Segoe UI, Microsoft YaHei UI"), FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);
 		facesym = new Typeface(new FontFamily("Segoe UI Emoji, Segoe UI Symbol, Segoe UI"), FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);
 		brushmuted = frozen(0x71, 0x80, 0x96);
 		brushtext = frozen(0x1A, 0x20, 0x2C);
@@ -373,12 +375,13 @@ sealed class SymbolGrid : UserControl {
 		return ft;
 	}
 
-	FormattedText symtext(string s) {
+	FormattedText symtext(string s, bool emoji) {
 		if (string.IsNullOrEmpty(s)) return null;
-		if (symtexts.TryGetValue(s, out var ft)) return ft;
+		var key = (emoji ? "e:" : "d:") + s;
+		if (symtexts.TryGetValue(key, out var ft)) return ft;
 		if (symtexts.Count > 4096) symtexts.Clear();
-		ft = new FormattedText(s, CultureInfo.CurrentUICulture, FlowDirection.LeftToRight, facesym, SYM_FS, brushtext, pixelsPerDip);
-		symtexts[s] = ft;
+		ft = new FormattedText(s, CultureInfo.CurrentUICulture, FlowDirection.LeftToRight, emoji ? facesym : facedef, SYM_FS, brushtext, pixelsPerDip);
+		symtexts[key] = ft;
 		return ft;
 	}
 
@@ -427,8 +430,8 @@ sealed class SymbolGrid : UserControl {
 				else if (ReferenceEquals(it, hovit)) dc.DrawRoundedRectangle(brushhov, null, rect, 4, 4);
 				if (showfav && SymbolCatalog.IsFav(it.Text))
 					dc.DrawRoundedRectangle(null, pengold, new Rect(x + 0.75, yloc + 0.75, w - 1.5, ROW_H - 1.5), 4, 4);
-				if (!customfont) {
-					var pic = it.Pic;
+				if (it.IsEmoji) {
+					var pic = customfont ? colorpic(it.Text) : it.Pic;
 					if (pic != null) {
 						var ix = x + (w - PIC_SIZE) / 2;
 						var iy = yloc + (ROW_H - PIC_SIZE) / 2;
@@ -436,16 +439,7 @@ sealed class SymbolGrid : UserControl {
 						continue;
 					}
 				}
-				else {
-					var pic = colorpic(it.Text);
-					if (pic != null) {
-						var ix = x + (w - PIC_SIZE) / 2;
-						var iy = yloc + (ROW_H - PIC_SIZE) / 2;
-						dc.DrawImage(pic, new Rect(ix, iy, PIC_SIZE, PIC_SIZE));
-						continue;
-					}
-				}
-				var ft = symtext(it.Text);
+				var ft = symtext(it.Text, it.IsEmoji);
 				if (ft != null)
 					dc.DrawText(ft, new Point(x + (w - ft.Width) / 2, yloc + (ROW_H - ft.Height) / 2));
 			}

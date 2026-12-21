@@ -233,7 +233,6 @@ public partial class App : System.Windows.Application {
 		}
 
 		ChatRoom.PurgeUploads();
-		GlyphCoverage.Start();
 		initcuda();
 		installcrashtrap();
 

@@ -16,6 +16,7 @@ sealed class SymEntry : INotifyPropertyChanged {
 	public int Ord { get; private set; }
 	public int Img { get; private set; } = -1;
 	public string Tip { get; private set; }
+	public bool IsEmoji => SymbolCatalog.IsEmojiCat(Cat);
 	public string Group => Loc.IsZh ? GroupZh : GroupEn;
 	public bool IsFav => SymbolCatalog.IsFav(Text);
 	internal string Lzh;
@@ -186,7 +187,6 @@ static class SymbolCatalog {
 
 	static readonly object gate = new();
 	static List<SymEntry> all;
-	static int hidden;
 	static readonly object favgate = new();
 	static HashSet<string> favs;
 	static string FavPath => Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "symbol-fav.txt");
@@ -238,21 +238,15 @@ static class SymbolCatalog {
 		}
 	}
 
-	/// <summary>本机画不出来、已被面板略过的条数。</summary>
-	public static int HiddenCount {
-		get {
-			ensure();
-			return hidden;
-		}
-	}
-
-	/// <summary>换了 emoji 字体之后重新载入，下次取列表时再筛一遍。</summary>
+	/// <summary>换了 emoji 字体之后重新载入。</summary>
 	public static void Invalidate() {
 		lock (gate) {
 			all = null;
-			hidden = 0;
 		}
 	}
+
+	public static bool IsEmojiCat(char c) =>
+		c is Emoji or Weather or Zodiac or Play or Domino;
 
 	public static string CatName(char c) => c switch {
 		Fav => Loc.T("sym.fav"),
@@ -385,8 +379,7 @@ static class SymbolCatalog {
 		if (all != null) return;
 		lock (gate) {
 			if (all != null) return;
-			var list = new List<SymEntry>(6500);
-			var skip = 0;
+			var list = new List<SymEntry>(8200);
 			try {
 				var asm = Assembly.GetExecutingAssembly();
 				using var st = asm.GetManifestResourceStream("ScreenKit.Resources.symbol-data.tsv");
@@ -397,10 +390,6 @@ static class SymbolCatalog {
 						if (line.Length == 0) continue;
 						var f = line.Split('\t');
 						if (f.Length < 7 || f[0].Length == 0) continue;
-						if (!canshow(f[0])) {
-							skip++;
-							continue;
-						}
 						list.Add(SymEntry.parse(f, list.Count));
 					}
 				}
@@ -409,13 +398,8 @@ static class SymbolCatalog {
 				try { CaptureLog.Info("SymbolCatalog load: " + ex.Message); } catch { }
 			}
 			all = list;
-			hidden = skip;
-			if (skip > 0)
-				try { CaptureLog.Info($"SymbolCatalog: 略过 {skip} 个本机没有字形的符号"); } catch { }
 		}
 	}
-
-	static bool canshow(string text) => EmojiFont.CanDraw(text) || GlyphCoverage.Covers(text);
 
 	public static List<SymEntry> Filter(string query, char cat) => Filter(query, SymSel.Of(cat));
 
@@ -484,7 +468,8 @@ static class SymbolCatalog {
 		return n;
 	}
 
-	static bool fontcovers(SymEntry it, FontGlyphs font) => font == null || font.Covers(it.Text);
+	static bool fontcovers(SymEntry it, FontGlyphs font) =>
+		font == null || !it.IsEmoji || font.Covers(it.Text);
 
 	static int score(SymEntry it, string t) {
 		if (it.Lzh == t || it.Len == t) return 5;

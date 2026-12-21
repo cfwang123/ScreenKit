@@ -132,7 +132,7 @@ sealed class EmojiFace {
 			g.Bounds.Left, g.Bounds.Right, g.Bounds.Top, g.Bounds.Bottom);
 	}
 
-	/// <summary>字体里有没有这个字形的彩色图层：只查表不画几何，面板加载时用它筛掉画不出的 emoji。</summary>
+	/// <summary>字体里有没有这个字形的彩色图层：只查表不画几何。</summary>
 	public bool CanDraw(string text) {
 		if (string.IsNullOrEmpty(text)) return false;
 		ensure();
